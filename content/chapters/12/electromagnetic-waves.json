@@ -1,0 +1,222 @@
+{
+  "cls": "12",
+  "slug": "electromagnetic-waves",
+  "status": "ready",
+  "sim": "emwave",
+  "hook": {
+    "question": "What do radio, microwaves, light and X-rays have in common?",
+    "body": "Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays look nothing alike. Yet they are all the same thing: electric and magnetic fields oscillating together and travelling through space at $3\\times10^8$ m/s. Only their wavelength differs."
+  },
+  "concept": {
+    "intro": "A charging capacitor, then an electromagnetic wave travelling through space with its electric and magnetic fields drawn along it, above the whole spectrum.",
+    "steps": [
+      {
+        "id": "displacement-current",
+        "title": "A changing electric field acts like a current.",
+        "body": "While the capacitor charges, no charge crosses the gap, yet a magnetic field circles the gap just as it circles the wires. The changing electric field between the plates acts as a current: $I_d = \\varepsilon_0\\,d\\Phi_E/dt$.",
+        "scene": {
+          "mode": "capacitor"
+        }
+      },
+      {
+        "id": "self-sustaining",
+        "title": "Changing fields make each other.",
+        "body": "Scroll to bring in the magnetic field beside the electric one. A changing $\\vec E$ makes $\\vec B$, and a changing $\\vec B$ makes $\\vec E$: together they travel on their own, with no wire needed.",
+        "scene": {
+          "mode": "wave",
+          "grow": true
+        }
+      },
+      {
+        "id": "transverse",
+        "title": "E, B and the direction of travel are at right angles.",
+        "body": "$\\vec E$ oscillates up and down, $\\vec B$ side to side, and the wave moves along the third direction. Both fields rise and fall together, with $B_0 = E_0/c$.",
+        "scene": {
+          "mode": "wave"
+        }
+      },
+      {
+        "id": "speed",
+        "title": "The speed is set by two constants.",
+        "body": "From electricity and magnetism alone Maxwell found the speed $c = 1/\\sqrt{\\mu_0\\varepsilon_0} = 3.00\\times10^8$ m/s: the measured speed of light. Light is an electromagnetic wave.",
+        "scene": {
+          "mode": "wave"
+        }
+      },
+      {
+        "id": "spectrum",
+        "title": "The electromagnetic spectrum.",
+        "body": "Scroll from radio waves to gamma rays. The frequency rises, the wavelength shrinks by fifteen powers of ten, and the band's name changes; the speed stays the same.",
+        "scene": {
+          "mode": "wave",
+          "sweep": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "An electromagnetic wave. Change its frequency over sixteen powers of ten and watch the wavelength and the band; change its strength and see $B_0 = E_0/c$ and the intensity.",
+    "tasks": [
+      "What frequency gives a wavelength of 1 m? Which band is it in?",
+      "Find the frequency range of visible light. What is the photon energy at each end?",
+      "Double $E_0$. What happens to $B_0$ and to the intensity?",
+      "Why can the drawing not show the wavelength to scale across the whole spectrum?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Displacement current",
+      "tex": "i_d = \\varepsilon_0\\,\\dfrac{d\\Phi_E}{dt}"
+    },
+    {
+      "name": "Speed of electromagnetic waves",
+      "tex": "c = \\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}} \\approx 3\\times10^8\\ \\text{m/s}"
+    },
+    {
+      "name": "Field amplitudes",
+      "tex": "\\dfrac{E_0}{B_0} = c"
+    },
+    {
+      "name": "Wavelength and frequency",
+      "tex": "c = \\nu\\lambda"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "EM waves need a medium",
+      "wrong": "Like sound, light needs a medium to travel through.",
+      "right": "Electromagnetic waves travel through a vacuum; that is how sunlight reaches us."
+    },
+    {
+      "kind": "trap",
+      "title": "Faster waves",
+      "wrong": "In a vacuum, X-rays travel faster than radio waves because they have more energy.",
+      "right": "Every electromagnetic wave travels at $c$ in a vacuum. Frequency changes the wavelength, not the speed."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "An FM radio station broadcasts at 100 MHz. What is the wavelength of its waves?",
+      "given": [
+        "$\\nu = 1.0\\times10^8$ Hz",
+        "$c = 3.0\\times10^8$ m/s"
+      ],
+      "steps": [
+        {
+          "tex": "\\lambda = \\dfrac{c}{\\nu}",
+          "why": "All electromagnetic waves travel at $c$ in a vacuum."
+        },
+        {
+          "tex": "\\lambda = \\dfrac{3.0\\times10^8}{1.0\\times10^8}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\lambda = 3.0\\ \\text{m}",
+          "why": "Radio wavelengths are metres long."
+        }
+      ],
+      "answer": "$\\lambda = 3.0$ m."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Green light has a wavelength of 500 nm. What is its frequency?",
+      "answer": 600000000000000.0,
+      "unit": "Hz",
+      "hint": "$\\nu = c/\\lambda$, with $\\lambda$ in metres.",
+      "solution": [
+        {
+          "tex": "\\nu = \\dfrac{3.0\\times10^8}{500\\times10^{-9}}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\nu = 6.0\\times10^{14}\\ \\text{Hz}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "An electromagnetic wave has an electric field amplitude of 30 V/m. Find its magnetic field amplitude.",
+      "answer": 1e-07,
+      "unit": "T",
+      "hint": "$E_0/B_0 = c$.",
+      "solution": [
+        {
+          "tex": "B_0 = \\dfrac{E_0}{c} = \\dfrac{30}{3.0\\times10^8}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "B_0 = 1.0\\times10^{-7}\\ \\text{T}",
+          "why": "Work it out."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "In a vacuum, electromagnetic waves of different frequencies travel:",
+      "options": [
+        "faster at higher frequency",
+        "all at the speed c",
+        "faster at larger amplitude",
+        "not at all"
+      ],
+      "answer": 1,
+      "explain": "$c = 1/\\sqrt{\\mu_0\\varepsilon_0}$ for every frequency."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which has the longest wavelength?",
+      "options": [
+        "X-rays",
+        "ultraviolet",
+        "microwaves",
+        "visible light"
+      ],
+      "answer": 2,
+      "explain": "Microwaves (mm to cm) are longer than visible light (hundreds of nm)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In an electromagnetic wave, $\\vec E$ and $\\vec B$ are:",
+      "options": [
+        "parallel to each other",
+        "perpendicular to each other and to the direction of travel",
+        "both along the direction of travel",
+        "antiparallel"
+      ],
+      "answer": 1,
+      "explain": "The wave is transverse."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The displacement current is caused by:",
+      "options": [
+        "moving charges",
+        "a changing electric field",
+        "a changing magnetic field",
+        "a steady current"
+      ],
+      "answer": 1,
+      "explain": "$i_d = \\varepsilon_0\\,d\\Phi_E/dt$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "What is the wavelength of a 3.0 GHz microwave, in cm?",
+      "answer": 10,
+      "unit": "cm",
+      "explain": "$\\lambda = c/\\nu = 3\\times10^8/3\\times10^9 = 0.10$ m $= 10$ cm."
+    }
+  ],
+  "summary": {
+    "points": [
+      "A changing electric field acts as a current (displacement current) and makes a magnetic field.",
+      "Changing $\\vec E$ and $\\vec B$ sustain each other as a transverse wave travelling at $c = 1/\\sqrt{\\mu_0\\varepsilon_0}$.",
+      "$\\vec E$, $\\vec B$ and the direction of travel are mutually perpendicular, with $E_0/B_0 = c$.",
+      "The spectrum runs from radio to gamma rays; all are the same kind of wave with different wavelengths."
+    ],
+    "answer": "They are all electromagnetic waves: oscillating electric and magnetic fields, at right angles, travelling through empty space at $c = 3\\times10^8$ m/s. The only difference is wavelength, from metres for radio to less than a nucleus for gamma rays. That difference decides how they are made, what they pass through, and what they can do."
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "cls": "12",
+  "slug": "alternating-current",
+  "status": "ready",
+  "sim": "lcr",
+  "hook": {
+    "question": "Why do power lines carry electricity at very high voltage?",
+    "body": "Power lines lose energy as heat at a rate $I^2R$. Sending the same power at a much higher voltage needs a much smaller current, so the losses fall sharply. Transformers step the voltage up for the journey and back down before it reaches your home."
+  },
+  "concept": {
+    "intro": "Rotating phasors for the voltage and current, with their sine waves traced out beside them; then a transformer. The values come from the reactances and impedance of the circuit.",
+    "steps": [
+      {
+        "id": "ac",
+        "title": "Alternating current.",
+        "body": "The source voltage is the vertical part of a rotating arrow, a phasor. As it turns, the voltage traces out a sine wave, reversing every half cycle.",
+        "scene": {
+          "parts": "V"
+        }
+      },
+      {
+        "id": "rms",
+        "title": "rms values.",
+        "body": "The peak is $V_0$, but the steady voltage that would heat a resistor at the same rate is $V_0/\\sqrt2$: the rms value. Household 230 V is an rms value; the peak is about 325 V.",
+        "scene": {
+          "parts": "R",
+          "rms": true
+        }
+      },
+      {
+        "id": "resistor",
+        "title": "Resistor: voltage and current in step.",
+        "body": "In a resistor the current phasor lies along the voltage phasor: both waves rise and fall together.",
+        "scene": {
+          "parts": "R"
+        }
+      },
+      {
+        "id": "inductor",
+        "title": "Inductor: current lags.",
+        "body": "In an inductor the current phasor trails the voltage by a quarter turn: the current peaks a quarter cycle after the voltage.",
+        "scene": {
+          "parts": "L"
+        }
+      },
+      {
+        "id": "capacitor",
+        "title": "Capacitor: current leads.",
+        "body": "In a capacitor the current phasor runs a quarter turn ahead: the current is largest when the voltage is changing fastest.",
+        "scene": {
+          "parts": "C"
+        }
+      },
+      {
+        "id": "lcr",
+        "title": "LCR circuit and resonance.",
+        "body": "Scroll to sweep the frequency. At 159 Hz, $V_L$ and $V_C$ cancel exactly, the impedance drops to $R$, and the current peaks in step with the voltage: resonance.",
+        "scene": {
+          "parts": "RLC",
+          "sweep": true
+        }
+      },
+      {
+        "id": "transformer",
+        "title": "The transformer.",
+        "body": "Two coils on one iron core. Scroll to add turns to the secondary: its voltage grows in proportion, $V_s/V_p = N_s/N_p$.",
+        "scene": {
+          "mode": "transformer"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "A series LCR circuit on a 10 V rms source. Change the frequency and the parts; the phasors, the waves and the resonance curve all follow from $Z = \\sqrt{R^2 + (X_L - X_C)^2}$.",
+    "tasks": [
+      "Find the resonant frequency by watching the current. Check it against $f_0 = 1/2\\pi\\sqrt{LC}$.",
+      "At resonance, compare $V_L$ and $V_C$ with the source voltage. Can they really be larger?",
+      "Remove the capacitor. How does the current change with frequency now?",
+      "Make $R$ smaller. What happens to the height and the width of the resonance peak?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Alternating voltage",
+      "tex": "v = v_m \\sin\\omega t"
+    },
+    {
+      "name": "rms values",
+      "tex": "I_{\\text{rms}} = \\dfrac{I_m}{\\sqrt2}, \\qquad V_{\\text{rms}} = \\dfrac{V_m}{\\sqrt2}"
+    },
+    {
+      "name": "Reactances",
+      "tex": "X_L = \\omega L, \\qquad X_C = \\dfrac{1}{\\omega C}"
+    },
+    {
+      "name": "Impedance of series LCR",
+      "tex": "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\tan\\phi = \\dfrac{X_L - X_C}{R}"
+    },
+    {
+      "name": "Resonance",
+      "tex": "\\omega_0 = \\dfrac{1}{\\sqrt{LC}}"
+    },
+    {
+      "name": "Average power",
+      "tex": "P = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi",
+      "note": "$\\cos\\phi$ is the power factor."
+    },
+    {
+      "name": "Ideal transformer",
+      "tex": "\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p} = \\dfrac{I_p}{I_s}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "AC averages to zero, so no power",
+      "wrong": "The average of an alternating current over a cycle is zero, so it delivers no power.",
+      "right": "Power depends on $I^2$, which is always positive. Its average is $I_{\\text{rms}}^2 R$."
+    },
+    {
+      "kind": "trap",
+      "title": "Transformers on DC",
+      "wrong": "A transformer can step up a steady DC voltage.",
+      "right": "It needs a changing flux, so it works only with AC (or a changing current)."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A series circuit has $R = 30$ Ω, $X_L = 80$ Ω and $X_C = 40$ Ω, connected to 220 V rms. Find the impedance, the current and the average power.",
+      "given": [
+        "$R = 30$ Ω",
+        "$X_L = 80$ Ω",
+        "$X_C = 40$ Ω",
+        "$V_{\\text{rms}} = 220$ V"
+      ],
+      "steps": [
+        {
+          "tex": "Z = \\sqrt{R^2 + (X_L - X_C)^2} = \\sqrt{900 + 1600} = 50\\ \\Omega",
+          "why": "Impedance of a series LCR circuit."
+        },
+        {
+          "tex": "I_{\\text{rms}} = \\dfrac{220}{50} = 4.4\\ \\text{A}",
+          "why": "Ohm's law for AC."
+        },
+        {
+          "tex": "\\cos\\phi = \\dfrac{R}{Z} = 0.6,\\quad P = 220 \\times 4.4 \\times 0.6 \\approx 581\\ \\text{W}",
+          "why": "Only the resistor uses power on average."
+        }
+      ],
+      "answer": "$Z = 50$ Ω, $I = 4.4$ A, $P \\approx 581$ W."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "The mains supply is 230 V rms. What is its peak voltage?",
+      "answer": 325,
+      "unit": "V",
+      "hint": "$V_m = \\sqrt2\\,V_{\\text{rms}}$.",
+      "solution": [
+        {
+          "tex": "V_m = 1.414 \\times 230",
+          "why": "Work it out."
+        },
+        {
+          "tex": "V_m \\approx 325\\ \\text{V}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Find the resonant frequency of a circuit with $L = 0.10$ H and $C = 10$ μF.",
+      "answer": 159,
+      "unit": "Hz",
+      "hint": "$f_0 = 1/2\\pi\\sqrt{LC}$.",
+      "solution": [
+        {
+          "tex": "\\sqrt{LC} = \\sqrt{0.10 \\times 10\\times10^{-6}} = 1.0\\times10^{-3}\\ \\text{s}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "f_0 = \\dfrac{1}{2\\pi \\times 10^{-3}} \\approx 159\\ \\text{Hz}",
+          "why": "Work it out."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "In a purely inductive circuit, the current:",
+      "options": [
+        "leads the voltage by 90°",
+        "lags the voltage by 90°",
+        "is in phase with the voltage",
+        "is 180° out of phase"
+      ],
+      "answer": 1,
+      "explain": "The inductor opposes changes in current."
+    },
+    {
+      "type": "mcq",
+      "prompt": "At resonance, the impedance of a series LCR circuit is:",
+      "options": [
+        "maximum",
+        "equal to $R$",
+        "zero",
+        "infinite"
+      ],
+      "answer": 1,
+      "explain": "$X_L = X_C$, so they cancel."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The power factor of a purely capacitive circuit is:",
+      "options": [
+        "1",
+        "0",
+        "0.5",
+        "−1"
+      ],
+      "answer": 1,
+      "explain": "$\\phi = 90°$, so $\\cos\\phi = 0$: no average power."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In a step-up transformer:",
+      "options": [
+        "the secondary has more turns",
+        "the secondary has fewer turns",
+        "the secondary current is larger",
+        "it works on DC"
+      ],
+      "answer": 0,
+      "explain": "$V_s/V_p = N_s/N_p$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A transformer has 200 turns on the primary and 4000 on the secondary. The input is 220 V. Find the output voltage.",
+      "answer": 4400,
+      "unit": "V",
+      "explain": "$V_s = V_p N_s/N_p = 220 \\times 20 = 4400$ V."
+    }
+  ],
+  "summary": {
+    "points": [
+      "AC follows $v = v_m\\sin\\omega t$; rms values are $1/\\sqrt2$ of the peaks.",
+      "$X_L = \\omega L$ (current lags); $X_C = 1/\\omega C$ (current leads).",
+      "Series LCR: $Z = \\sqrt{R^2 + (X_L - X_C)^2}$; resonance at $\\omega_0 = 1/\\sqrt{LC}$; power $V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi$.",
+      "A transformer changes voltage in the ratio of its turns, $V_s/V_p = N_s/N_p$, on AC only."
+    ],
+    "answer": "Power lines waste energy as heat at a rate $I^2R$. For the same power $P = VI$, raising the voltage lets you send a smaller current, and the losses fall with the square of the current: ten times the voltage, one hundredth of the loss. Transformers make this possible, stepping up to hundreds of kilovolts for the journey and back down to 230 V for your home."
+  }
+}

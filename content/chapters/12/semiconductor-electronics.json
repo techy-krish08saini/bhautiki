@@ -1,0 +1,241 @@
+{
+  "cls": "12",
+  "slug": "semiconductor-electronics",
+  "status": "ready",
+  "sim": "diode",
+  "hook": {
+    "question": "How does a diode let current through in only one direction?",
+    "body": "A diode is a crystal of silicon with one side doped to have spare electrons (n-type) and the other to have spare holes (p-type). Where they meet, a thin depletion layer forms, with an electric field of its own. Push current one way and the layer shrinks and current flows; push the other way and the layer widens and blocks it."
+  },
+  "concept": {
+    "intro": "Energy bands, a silicon crystal with its free electrons and holes, a p–n junction whose depletion layer follows the applied voltage, and rectifiers.",
+    "steps": [
+      {
+        "id": "bands",
+        "title": "Energy bands.",
+        "body": "In a metal the bands overlap and electrons move freely. In an insulator a wide gap leaves none free. A semiconductor has a small gap: a few electrons are always lifted across it.",
+        "scene": {
+          "mode": "bands"
+        }
+      },
+      {
+        "id": "intrinsic",
+        "title": "Pure semiconductors.",
+        "body": "Scroll to warm pure silicon. Heat frees electrons, each leaving a hole behind, and their number roughly doubles every 10 K. Electrons and holes both carry current.",
+        "scene": {
+          "mode": "crystal",
+          "heat": true
+        }
+      },
+      {
+        "id": "doping",
+        "title": "Doping: n-type and p-type.",
+        "body": "A few phosphorus atoms each bring one more electron than silicon needs: a free electron (n-type). Boron brings one fewer, leaving a hole (p-type).",
+        "scene": {
+          "mode": "crystal",
+          "dope": "n"
+        }
+      },
+      {
+        "id": "junction",
+        "title": "The p–n junction.",
+        "body": "Where p meets n, electrons and holes cross and cancel, leaving a depletion layer of fixed ions with a built-in field. That field stops any more crossing.",
+        "scene": {
+          "mode": "junction"
+        }
+      },
+      {
+        "id": "forward",
+        "title": "Forward bias: current flows.",
+        "body": "Scroll to raise the forward voltage. The depletion layer narrows and, past about 0.7 V, holes and electrons stream across: the current rises steeply.",
+        "scene": {
+          "mode": "junction",
+          "ramp": "forward"
+        }
+      },
+      {
+        "id": "reverse",
+        "title": "Reverse bias: almost nothing.",
+        "body": "Scroll to reverse the battery. The depletion layer widens and only a tiny leakage current, picoamperes, flows.",
+        "scene": {
+          "mode": "junction",
+          "ramp": "reverse"
+        }
+      },
+      {
+        "id": "rectifier",
+        "title": "Rectifiers turn AC into DC.",
+        "body": "Scroll: one diode passes only the positive halves (half-wave); a bridge of four passes both halves the same way (full-wave).",
+        "scene": {
+          "mode": "rectifier",
+          "kind": "cycle"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "A silicon p–n junction on an adjustable battery. Watch the depletion layer and the carriers respond, read the current from $I = I_s(e^{V/V_T} - 1)$, then see what a half-wave and a full-wave rectifier do to AC.",
+    "tasks": [
+      "Find the forward voltage where the current reaches 1 mA. How much more voltage gives 10 mA?",
+      "Reverse the battery to −5 V. How wide is the depletion layer, and what current flows?",
+      "Why does the depletion layer narrow in forward bias?",
+      "Compare the output of the two rectifiers. Which would be easier to smooth into steady DC?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Intrinsic semiconductor",
+      "tex": "n_e = n_h = n_i"
+    },
+    {
+      "name": "Mass-action law",
+      "tex": "n_e\\, n_h = n_i^2"
+    },
+    {
+      "name": "Dynamic resistance of a diode",
+      "tex": "r_d = \\dfrac{\\Delta V}{\\Delta I}"
+    },
+    {
+      "name": "Rectifier output frequency",
+      "tex": "f_{\\text{half-wave}} = f, \\qquad f_{\\text{full-wave}} = 2f"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "p-type is positive",
+      "wrong": "A p-type semiconductor carries a positive charge.",
+      "right": "It is electrically neutral. Each hole comes with a fixed negative acceptor ion."
+    },
+    {
+      "kind": "trap",
+      "title": "No current in reverse bias",
+      "wrong": "In reverse bias, exactly zero current flows.",
+      "right": "A tiny leakage current flows, and at a large enough reverse voltage the diode breaks down."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Pure silicon has $n_i = 1.5\\times10^{16}$ m⁻³. It is doped with $1.0\\times10^{22}$ m⁻³ donor atoms. Find the electron and hole concentrations.",
+      "given": [
+        "$n_i = 1.5\\times10^{16}$ m⁻³",
+        "$N_D = 1.0\\times10^{22}$ m⁻³"
+      ],
+      "steps": [
+        {
+          "tex": "n_e \\approx N_D = 1.0\\times10^{22}\\ \\text{m}^{-3}",
+          "why": "Each donor gives one free electron, far more than the intrinsic ones."
+        },
+        {
+          "tex": "n_h = \\dfrac{n_i^2}{n_e} = \\dfrac{(1.5\\times10^{16})^2}{1.0\\times10^{22}}",
+          "why": "Mass-action law."
+        },
+        {
+          "tex": "n_h = 2.25\\times10^{10}\\ \\text{m}^{-3}",
+          "why": "Holes become a tiny minority."
+        }
+      ],
+      "answer": "$n_e \\approx 1.0\\times10^{22}$ m⁻³ and $n_h \\approx 2.3\\times10^{10}$ m⁻³: an n-type semiconductor."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A full-wave rectifier runs on 50 Hz mains. What is the frequency of the ripple in its output?",
+      "answer": 100,
+      "unit": "Hz",
+      "hint": "Both halves of each cycle give an output pulse.",
+      "solution": [
+        {
+          "tex": "f_{\\text{out}} = 2f_{\\text{in}}",
+          "why": "Full-wave rectification."
+        },
+        {
+          "tex": "f_{\\text{out}} = 100\\ \\text{Hz}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "The current in a forward-biased diode rises from 10 mA to 30 mA when the voltage rises from 0.70 V to 0.74 V. Find its dynamic resistance.",
+      "answer": 2,
+      "unit": "Ω",
+      "hint": "$r_d = \\Delta V/\\Delta I$.",
+      "solution": [
+        {
+          "tex": "r_d = \\dfrac{0.04}{0.020}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "r_d = 2.0\\ \\Omega",
+          "why": "Work it out."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Doping silicon with phosphorus (5 valence electrons) makes it:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "an insulator"
+      ],
+      "answer": 1,
+      "explain": "Each phosphorus atom gives a spare electron."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In forward bias, the depletion layer:",
+      "options": [
+        "widens",
+        "narrows",
+        "stays the same",
+        "becomes p-type"
+      ],
+      "answer": 1,
+      "explain": "The applied voltage opposes the built-in field."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The majority carriers in a p-type semiconductor are:",
+      "options": [
+        "electrons",
+        "holes",
+        "positive ions",
+        "protons"
+      ],
+      "answer": 1,
+      "explain": "Acceptor atoms create holes."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which has overlapping valence and conduction bands?",
+      "options": [
+        "an insulator",
+        "a semiconductor",
+        "a metal",
+        "pure silicon"
+      ],
+      "answer": 2,
+      "explain": "No gap, so electrons move freely."
+    },
+    {
+      "type": "numerical",
+      "prompt": "In a doped semiconductor $n_i = 1.5\\times10^{16}$ m⁻³ and $n_e = 5.0\\times10^{22}$ m⁻³. Find $n_h$, in m⁻³.",
+      "answer": 4500000000.0,
+      "unit": "m⁻³",
+      "explain": "$n_h = n_i^2/n_e = 2.25\\times10^{32}/5.0\\times10^{22} = 4.5\\times10^9$ m⁻³."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Energy bands: metals overlap, insulators have a wide gap, semiconductors a small one.",
+      "Doping adds electrons (n-type) or holes (p-type); always $n_en_h = n_i^2$.",
+      "A p–n junction has a depletion layer: forward bias narrows it and current flows; reverse bias widens it and blocks current.",
+      "Diodes rectify AC: half-wave keeps one half-cycle, full-wave turns both into pulses at twice the frequency."
+    ],
+    "answer": "At the junction between p-type and n-type silicon, electrons and holes cancel out, leaving a thin depletion layer with a built-in electric field. Connect the battery one way (forward bias) and it pushes against that field, the layer shrinks, and current flows once the voltage passes about 0.7 V. Connect it the other way and the layer widens; only a tiny leakage current gets through."
+  }
+}

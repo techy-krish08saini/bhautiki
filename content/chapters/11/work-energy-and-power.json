@@ -1,0 +1,256 @@
+{
+  "cls": "11",
+  "slug": "work-energy-and-power",
+  "status": "ready",
+  "sim": "track",
+  "hook": {
+    "question": "Why does a roller coaster slow down as it climbs?",
+    "body": "After the first climb, a roller coaster has no engine. It speeds up going down and slows going up, trading speed for height and back again. Without friction it could rise back to its starting height, and never higher."
+  },
+  "concept": {
+    "intro": "A ball on a track with a drop and a hill. Its motion comes from gravity's component along the track; the energies are computed from it.",
+    "steps": [
+      {
+        "id": "work",
+        "title": "Gravity does work on the way down.",
+        "body": "As the ball drops, gravity pulls it along its motion and does work on it. The ball speeds up.",
+        "scene": {
+          "h0": 20,
+          "h1": 0
+        }
+      },
+      {
+        "id": "kinetic",
+        "title": "Kinetic energy: the energy of motion.",
+        "body": "The faster the ball, the more work it could do as it slows down. That stored ability is $\\tfrac12 mv^2$.",
+        "scene": {
+          "h0": 20,
+          "h1": 0
+        }
+      },
+      {
+        "id": "potential",
+        "title": "Height is stored energy.",
+        "body": "Climbing the hill, the ball slows: kinetic energy turns back into potential energy, $mgh$.",
+        "scene": {
+          "h0": 20,
+          "h1": 12
+        }
+      },
+      {
+        "id": "conservation",
+        "title": "Without friction, K + U is constant.",
+        "body": "With a smooth track the ball rises nearly to its starting height on the far side. Energy swaps between kinetic and potential, but the total stays the same.",
+        "scene": {
+          "h0": 20,
+          "h1": 18
+        }
+      },
+      {
+        "id": "too-high",
+        "title": "It cannot climb higher than it started.",
+        "body": "A hill taller than the start is impossible to cross: the ball would need more energy than it ever had. It stops short and rolls back.",
+        "scene": {
+          "h0": 20,
+          "h1": 24
+        }
+      },
+      {
+        "id": "friction",
+        "title": "Friction turns energy into heat.",
+        "body": "Add a little friction and every pass loses some mechanical energy as heat. The ball settles lower each time.",
+        "scene": {
+          "h0": 20,
+          "h1": 12,
+          "mu": 0.06
+        }
+      },
+      {
+        "id": "power",
+        "title": "Power: how fast work is done.",
+        "body": "The same drop takes the ball from rest to full speed in a few seconds. Power is the rate of doing work, $P = W/t$.",
+        "scene": {
+          "h0": 20,
+          "h1": 0
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Shape the track and set the friction. The ball's motion is integrated from $m\\ddot s = -mg\\sin\\theta - \\mu mg\\cos\\theta$, and its energy is shared out as $K$, $U$ and heat.",
+    "tasks": [
+      "With no friction, how fast is the ball at the bottom of a 20 m drop? Check against $\\sqrt{2gh_0}$.",
+      "Make the hill taller than the start. What happens, and why?",
+      "Change the mass. Does the motion change? Do the energies?",
+      "Add friction. Where does the lost energy show up on the bars?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Work",
+      "tex": "W = \\vec F \\cdot \\vec d = Fd\\cos\\theta"
+    },
+    {
+      "name": "Work–energy theorem",
+      "tex": "W_{\\text{net}} = \\Delta K = \\tfrac12 mv^2 - \\tfrac12 mu^2"
+    },
+    {
+      "name": "Potential energy",
+      "tex": "U_{\\text{gravity}} = mgh, \\qquad U_{\\text{spring}} = \\tfrac12 kx^2"
+    },
+    {
+      "name": "Conservation of mechanical energy",
+      "tex": "K + U = \\text{constant}",
+      "note": "Only when no non-conservative force, such as friction, does work."
+    },
+    {
+      "name": "Power",
+      "tex": "P = \\dfrac{dW}{dt} = \\vec F \\cdot \\vec v",
+      "note": "Unit: watt (W) = J/s."
+    },
+    {
+      "name": "Elastic collision in one dimension",
+      "tex": "v_1 = \\dfrac{m_1 - m_2}{m_1 + m_2}\\,u_1, \\qquad v_2 = \\dfrac{2m_1}{m_1 + m_2}\\,u_1",
+      "note": "Body 2 initially at rest. Equal masses exchange velocities."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Force means work",
+      "wrong": "Carrying a heavy bag along a level corridor, gravity does work on it.",
+      "right": "Gravity is vertical and the motion is horizontal, so gravity does no work.",
+      "why": "$W = Fd\\cos 90° = 0$."
+    },
+    {
+      "kind": "trap",
+      "title": "Kinetic energy in collisions",
+      "wrong": "Kinetic energy is conserved in every collision.",
+      "right": "Momentum is always conserved; kinetic energy only in elastic collisions."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A roller coaster car starts from rest at the top of a 20 m drop. Ignoring friction, how fast is it moving at the bottom?",
+      "given": [
+        "$h = 20$ m",
+        "$u = 0$"
+      ],
+      "steps": [
+        {
+          "tex": "mgh = \\tfrac12 mv^2",
+          "why": "Mechanical energy is conserved: the potential energy lost becomes kinetic energy."
+        },
+        {
+          "tex": "v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 20}",
+          "why": "Mass cancels."
+        },
+        {
+          "tex": "v \\approx 19.8\\ \\text{m/s}",
+          "why": "About 71 km/h."
+        }
+      ],
+      "answer": "$v \\approx 19.8$ m/s, whatever the mass of the car."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A 60 kg person climbs 10 m of stairs in 15 s. What is their average power output?",
+      "answer": 392,
+      "unit": "W",
+      "hint": "Work done against gravity is $mgh$.",
+      "solution": [
+        {
+          "tex": "W = mgh = 60 \\times 9.8 \\times 10 = 5880\\ \\text{J}",
+          "why": "Work against gravity."
+        },
+        {
+          "tex": "P = \\dfrac{W}{t} = \\dfrac{5880}{15} \\approx 392\\ \\text{W}",
+          "why": "Power is work per unit time."
+        }
+      ]
+    },
+    {
+      "prompt": "A spring of force constant 200 N/m is compressed by 0.10 m and launches a 0.05 kg ball. How fast does the ball leave?",
+      "answer": 6.32,
+      "unit": "m/s",
+      "hint": "All the spring's stored energy becomes kinetic energy.",
+      "solution": [
+        {
+          "tex": "\\tfrac12 kx^2 = \\tfrac12 \\times 200 \\times 0.01 = 1.0\\ \\text{J}",
+          "why": "Energy stored in the spring."
+        },
+        {
+          "tex": "\\tfrac12 mv^2 = 1.0 \\Rightarrow v = \\sqrt{\\dfrac{2.0}{0.05}} \\approx 6.32\\ \\text{m/s}",
+          "why": "Kinetic energy of the ball."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "How much work does gravity do on a satellite in a circular orbit?",
+      "options": [
+        "Positive work",
+        "Negative work",
+        "Zero",
+        "It depends on the satellite's mass"
+      ],
+      "answer": 2,
+      "explain": "Gravity is always at right angles to the motion in a circular orbit."
+    },
+    {
+      "type": "mcq",
+      "prompt": "If the speed of a body doubles, its kinetic energy becomes:",
+      "options": [
+        "2 times",
+        "4 times",
+        "the same",
+        "half"
+      ],
+      "answer": 1,
+      "explain": "$K \\propto v^2$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In every collision, which quantity is conserved?",
+      "options": [
+        "Kinetic energy",
+        "Momentum",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explain": "Momentum is always conserved; kinetic energy only in elastic collisions."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The SI unit of power is:",
+      "options": [
+        "joule",
+        "watt",
+        "newton",
+        "joule second"
+      ],
+      "answer": 1,
+      "explain": "1 W = 1 J/s."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A 2.0 kg ball moving at 3.0 m/s hits an identical ball at rest, head-on and perfectly elastically. How fast does the second ball move afterwards?",
+      "answer": 3.0,
+      "unit": "m/s",
+      "explain": "Equal masses in an elastic head-on collision exchange velocities: the first stops, the second moves at 3.0 m/s."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Work is done only by the part of a force along the motion: $W = Fd\\cos\\theta$.",
+      "The net work on a body equals its change in kinetic energy.",
+      "With only conservative forces, $K + U$ is constant. Friction turns mechanical energy into heat.",
+      "Power is the rate of doing work. Momentum is conserved in every collision; kinetic energy only in elastic ones."
+    ],
+    "answer": "Climbing, the coaster trades kinetic energy for potential energy, $mgh$. With no engine pushing it, every metre it rises costs speed, and on the way down the height is paid back as speed. Without friction it could rise to its starting height and stop there; with friction it always falls a little short, which is why each hill is lower than the first."
+  }
+}

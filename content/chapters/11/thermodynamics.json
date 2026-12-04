@@ -1,0 +1,245 @@
+{
+  "cls": "11",
+  "slug": "thermodynamics",
+  "status": "ready",
+  "sim": "piston",
+  "hook": {
+    "question": "Can you cool a room by leaving the fridge door open?",
+    "body": "A fridge pumps heat out of its cold inside and releases it into the room through the coils at the back. With the door open, it takes heat from the room and puts it straight back, plus the heat from its own motor. The room gets warmer, not cooler."
+  },
+  "concept": {
+    "intro": "A gas in a cylinder with a piston, and its path on a pressure–volume diagram. The shaded area is the work the gas does.",
+    "steps": [
+      {
+        "id": "zeroth",
+        "title": "Heat flows until temperatures match.",
+        "body": "Heat the gas at fixed volume. Heat flows in from the hotter surroundings and the gas warms; the flow would stop once the temperatures were equal.",
+        "scene": {
+          "process": "isochoric",
+          "ratio": 1.5
+        }
+      },
+      {
+        "id": "first-law",
+        "title": "Energy is conserved.",
+        "body": "Heat the gas at constant pressure. Part of the heat raises its internal energy, and part lets it push the piston out: $\\Delta Q = \\Delta U + \\Delta W$.",
+        "scene": {
+          "process": "isobaric",
+          "ratio": 2
+        }
+      },
+      {
+        "id": "work",
+        "title": "Work is the area under P–V.",
+        "body": "As the gas expands, the shaded area under its path on the $P$–$V$ diagram grows. That area is the work it does, $\\int P\\,dV$.",
+        "scene": {
+          "process": "isothermal",
+          "ratio": 2
+        }
+      },
+      {
+        "id": "processes",
+        "title": "Squeeze it with no heat: it heats up.",
+        "body": "Insulate the cylinder and push the piston in. No heat can enter or leave, so the work done on the gas raises its temperature: an adiabatic process.",
+        "scene": {
+          "process": "adiabatic",
+          "ratio": 0.5
+        }
+      },
+      {
+        "id": "second-law",
+        "title": "A cycle returns to its start.",
+        "body": "Take the gas round a loop of four steps. It ends exactly where it began, so $\\Delta U = 0$, but it has done net work: the area inside the loop.",
+        "scene": {
+          "process": "cycle",
+          "ratio": 2
+        }
+      },
+      {
+        "id": "engines",
+        "title": "Engines need somewhere colder.",
+        "body": "Heat goes in on part of the cycle and must come out on another. No engine can turn all the heat it takes in into work.",
+        "scene": {
+          "process": "cycle",
+          "ratio": 1.6
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Choose a process and how far to take it. The gas's pressure, volume and temperature follow the ideal-gas law, and $\\Delta Q = \\Delta U + \\Delta W$ is checked for every step.",
+    "tasks": [
+      "Expand the gas to twice its volume in each of the four ways. Which does the most work? Which needs the most heat?",
+      "Compress it adiabatically to half its volume. What happens to the temperature?",
+      "In the isochoric process, why is the work zero?",
+      "Run the full cycle. What is its efficiency?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "First law of thermodynamics",
+      "tex": "\\Delta Q = \\Delta U + \\Delta W",
+      "note": "$\\Delta Q$: heat supplied to the system; $\\Delta W$: work done by the system."
+    },
+    {
+      "name": "Work done by a gas",
+      "tex": "W = \\int_{V_1}^{V_2} P\\,dV"
+    },
+    {
+      "name": "Isothermal work (ideal gas)",
+      "tex": "W = nRT \\ln\\dfrac{V_2}{V_1}"
+    },
+    {
+      "name": "Adiabatic process",
+      "tex": "PV^\\gamma = \\text{constant}, \\qquad \\gamma = \\dfrac{C_p}{C_v}"
+    },
+    {
+      "name": "Mayer's relation",
+      "tex": "C_p - C_v = R",
+      "note": "Per mole of an ideal gas."
+    },
+    {
+      "name": "Efficiency of a heat engine",
+      "tex": "\\eta = \\dfrac{W}{Q_1} = 1 - \\dfrac{Q_2}{Q_1}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Heat always raises temperature",
+      "wrong": "Heat given to a gas always raises its temperature.",
+      "right": "In an isothermal expansion, all the heat becomes work and the temperature stays the same.",
+      "why": "$\\Delta U = 0$ at constant temperature for an ideal gas, so $\\Delta Q = \\Delta W$."
+    },
+    {
+      "kind": "trap",
+      "title": "Adiabatic is not isothermal",
+      "wrong": "In an adiabatic process the temperature stays constant.",
+      "right": "In an adiabatic process no heat is exchanged; the temperature changes. A gas compressed adiabatically heats up."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A gas absorbs 500 J of heat and does 200 J of work pushing a piston. Find the change in its internal energy.",
+      "given": [
+        "$\\Delta Q = +500$ J (absorbed)",
+        "$\\Delta W = +200$ J (done by the gas)"
+      ],
+      "steps": [
+        {
+          "tex": "\\Delta Q = \\Delta U + \\Delta W",
+          "why": "First law of thermodynamics."
+        },
+        {
+          "tex": "\\Delta U = 500 - 200",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\Delta U = +300\\ \\text{J}",
+          "why": "Positive: the gas warms up."
+        }
+      ],
+      "answer": "$\\Delta U = 300$ J."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A heat engine takes in 1000 J and rejects 600 J in each cycle. What is its efficiency, in percent?",
+      "answer": 40,
+      "unit": "%",
+      "hint": "$\\eta = W/Q_1$, and $W = Q_1 - Q_2$.",
+      "solution": [
+        {
+          "tex": "W = 1000 - 600 = 400\\ \\text{J}",
+          "why": "Energy conservation over a cycle."
+        },
+        {
+          "tex": "\\eta = \\dfrac{400}{1000} = 0.40 = 40\\%",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "One mole of an ideal gas expands isothermally at 300 K from 10 L to 20 L. How much work does it do? ($R = 8.314$ J/mol K)",
+      "answer": 1729,
+      "unit": "J",
+      "hint": "$W = nRT\\ln(V_2/V_1)$.",
+      "solution": [
+        {
+          "tex": "W = 1 \\times 8.314 \\times 300 \\times \\ln 2",
+          "why": "Isothermal work."
+        },
+        {
+          "tex": "W \\approx 1729\\ \\text{J}",
+          "why": "$\\ln 2 = 0.693$."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "In an isothermal process on an ideal gas, the change in internal energy is:",
+      "options": [
+        "positive",
+        "negative",
+        "zero",
+        "equal to the heat supplied"
+      ],
+      "answer": 2,
+      "explain": "The internal energy of an ideal gas depends only on temperature."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In an adiabatic process:",
+      "options": [
+        "$\\Delta Q = 0$",
+        "$\\Delta W = 0$",
+        "$\\Delta U = 0$",
+        "the temperature is constant"
+      ],
+      "answer": 0,
+      "explain": "No heat is exchanged with the surroundings."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The work done by a gas is given by:",
+      "options": [
+        "the slope of the P–V curve",
+        "the area under the P–V curve",
+        "the intercept of the P–V curve",
+        "the product PV"
+      ],
+      "answer": 1,
+      "explain": "$W = \\int P\\,dV$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "On its own, heat flows:",
+      "options": [
+        "from cold to hot",
+        "from hot to cold",
+        "either way",
+        "never"
+      ],
+      "answer": 1,
+      "explain": "The second law of thermodynamics (Clausius statement)."
+    },
+    {
+      "type": "numerical",
+      "prompt": "200 J of heat is removed from a gas while 50 J of work is done on it. Find the change in its internal energy.",
+      "answer": -150,
+      "unit": "J",
+      "explain": "$\\Delta Q = -200$ J and $\\Delta W = -50$ J (work done on the gas). $\\Delta U = \\Delta Q - \\Delta W = -200 + 50 = -150$ J."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Zeroth law: bodies in thermal equilibrium with a third are in equilibrium with each other.",
+      "First law: $\\Delta Q = \\Delta U + \\Delta W$. Work done by a gas is the area under its $P$–$V$ curve.",
+      "Isothermal: $\\Delta U = 0$. Adiabatic: $\\Delta Q = 0$, $PV^\\gamma$ constant.",
+      "Second law: heat does not flow from cold to hot by itself; no engine turns all its heat into work."
+    ],
+    "answer": "No. A fridge moves heat from its inside to the room, and its motor adds more heat of its own. With the door open, the heat it pulls from the room just goes back out through the coils at the back, plus the motor's heat. Overall the room gains energy and gets warmer. Cooling a room means pumping heat outside it, which is what an air conditioner does."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "cls": "12",
+  "slug": "magnetism-and-matter",
+  "status": "ready",
+  "sim": "magnet",
+  "hook": {
+    "question": "Why does a compass needle point north?",
+    "body": "The Earth behaves like a giant bar magnet, with its magnetic south pole near the geographic North Pole. A compass needle is a small magnet free to turn. Its north end is pulled toward that magnetic south pole, so it points north."
+  },
+  "concept": {
+    "intro": "A bar magnet on a table with compass needles all around it, a single needle swinging in a field, and the Earth as a magnet. The needles follow the field computed at each point.",
+    "steps": [
+      {
+        "id": "dipole",
+        "title": "A bar magnet is a magnetic dipole.",
+        "body": "Each needle points along the field where it sits. The pattern is that of a dipole: field lines leave the north pole and curve round to the south.",
+        "scene": {
+          "mode": "magnet"
+        }
+      },
+      {
+        "id": "closed-lines",
+        "title": "Magnetic field lines are closed loops.",
+        "body": "Outside, the lines run from N to S. Inside the magnet they continue from S back to N, so every line closes on itself. There is no isolated pole for a line to start from.",
+        "scene": {
+          "mode": "magnet",
+          "inside": true
+        }
+      },
+      {
+        "id": "torque",
+        "title": "A magnet in a field turns.",
+        "body": "A needle released at an angle to a uniform field feels a torque $\\tau = -mB\\sin\\theta$. It swings to and fro about the field direction and settles along it.",
+        "scene": {
+          "mode": "needle"
+        }
+      },
+      {
+        "id": "earth",
+        "title": "The Earth is a magnet.",
+        "body": "Scroll to move a dip needle from the equator towards the pole. The field's horizontal part shrinks and its vertical part grows, so the needle tilts more: $\\tan\\delta = 2\\tan\\lambda$.",
+        "scene": {
+          "mode": "earth"
+        }
+      },
+      {
+        "id": "materials",
+        "title": "Three kinds of magnetic material.",
+        "body": "Scroll to place a diamagnetic, then a paramagnetic, then a ferromagnetic sample beside the magnet. The first pushes the field lines out, the second draws them in a little, iron draws them in strongly.",
+        "scene": {
+          "mode": "magnet",
+          "sample": "cycle"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Turn the magnet and watch every needle follow the field. Add the Earth's field to find the neutral points, and place a sample to see how matter changes the field.",
+    "tasks": [
+      "Turn the magnet through 90°. How do the needles on its axis and on its equator respond?",
+      "Add the Earth's field. Find the points where the needles stop pointing anywhere in particular. Why are they there?",
+      "Compare the field inside the three samples with the field just outside. Which one increases it, and by how much?",
+      "Why are the dia- and paramagnetic effects exaggerated here? How large are they really?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Torque and energy of a magnetic dipole",
+      "tex": "\\vec\\tau = \\vec m \\times \\vec B, \\qquad U = -\\vec m \\cdot \\vec B"
+    },
+    {
+      "name": "Field on the axis of a bar magnet",
+      "tex": "B = \\dfrac{\\mu_0}{4\\pi}\\,\\dfrac{2m}{r^3}",
+      "note": "Far from the magnet, $r \\gg$ its length."
+    },
+    {
+      "name": "Gauss's law for magnetism",
+      "tex": "\\oint \\vec B \\cdot d\\vec A = 0",
+      "note": "Every field line that enters a closed surface also leaves it."
+    },
+    {
+      "name": "Magnetisation and susceptibility",
+      "tex": "M = \\dfrac{m_{\\text{net}}}{V}, \\qquad \\vec B = \\mu_0(\\vec H + \\vec M), \\qquad \\chi = \\dfrac{M}{H}, \\quad \\mu_r = 1 + \\chi"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Separating the poles",
+      "wrong": "Cut a bar magnet in half and you get a separate north pole and south pole.",
+      "right": "You get two smaller magnets, each with its own north and south pole.",
+      "why": "Magnetic poles always come in pairs: $\\oint \\vec B \\cdot d\\vec A = 0$."
+    },
+    {
+      "kind": "trap",
+      "title": "Diamagnetic is not non-magnetic",
+      "wrong": "Diamagnetic materials do not respond to magnets.",
+      "right": "They are weakly repelled; their susceptibility is small and negative."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A bar magnet of magnetic moment 2.0 A m² lies at 30° to a uniform field of 0.30 T. Find the torque on it.",
+      "given": [
+        "$m = 2.0$ A m²",
+        "$B = 0.30$ T",
+        "$\\theta = 30°$"
+      ],
+      "steps": [
+        {
+          "tex": "\\tau = mB\\sin\\theta",
+          "why": "Torque on a magnetic dipole."
+        },
+        {
+          "tex": "\\tau = 2.0 \\times 0.30 \\times 0.5",
+          "why": "$\\sin 30° = 0.5$."
+        },
+        {
+          "tex": "\\tau = 0.30\\ \\text{N m}",
+          "why": "It turns the magnet toward the field."
+        }
+      ],
+      "answer": "$\\tau = 0.30$ N m."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "How much work is needed to turn the magnet in the example (2.0 A m², 0.30 T) from along the field to exactly against it?",
+      "answer": 1.2,
+      "unit": "J",
+      "hint": "$U = -mB\\cos\\theta$; find the change from 0° to 180°.",
+      "solution": [
+        {
+          "tex": "W = U_{180°} - U_{0°} = mB - (-mB) = 2mB",
+          "why": "Work it out."
+        },
+        {
+          "tex": "W = 2 \\times 2.0 \\times 0.30 = 1.2\\ \\text{J}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "A ferromagnetic material with susceptibility 400 is placed in a magnetising field of 1000 A/m. Find its magnetisation.",
+      "answer": 400000.0,
+      "unit": "A/m",
+      "hint": "$M = \\chi H$.",
+      "solution": [
+        {
+          "tex": "M = 400 \\times 1000",
+          "why": "Work it out."
+        },
+        {
+          "tex": "M = 4.0\\times10^5\\ \\text{A/m}",
+          "why": "Far larger than the applied $H$."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Magnetic field lines:",
+      "options": [
+        "start on N poles and end on S poles",
+        "form closed loops",
+        "can cross each other",
+        "start on magnetic monopoles"
+      ],
+      "answer": 1,
+      "explain": "They continue through the magnet: $\\oint\\vec B\\cdot d\\vec A = 0$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The susceptibility of a diamagnetic material is:",
+      "options": [
+        "small and negative",
+        "small and positive",
+        "large and positive",
+        "zero"
+      ],
+      "answer": 0,
+      "explain": "Diamagnets are weakly repelled by fields."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The north pole of a compass needle points toward:",
+      "options": [
+        "the Earth's magnetic south pole, near the geographic North Pole",
+        "the Earth's magnetic north pole",
+        "the geographic South Pole",
+        "the east"
+      ],
+      "answer": 0,
+      "explain": "Unlike poles attract."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The net force on a magnetic dipole in a uniform magnetic field is:",
+      "options": [
+        "zero",
+        "$mB$",
+        "$2mB$",
+        "toward the field"
+      ],
+      "answer": 0,
+      "explain": "The forces on the two poles are equal and opposite; there is only a torque."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A magnet of moment 0.50 A m² is at right angles to a field of 0.40 T. Find the torque on it.",
+      "answer": 0.2,
+      "unit": "N m",
+      "explain": "$\\tau = mB\\sin 90° = 0.50 \\times 0.40 = 0.20$ N m."
+    }
+  ],
+  "summary": {
+    "points": [
+      "A bar magnet is a magnetic dipole of moment $\\vec m$; its field lines are closed loops.",
+      "In a uniform field it feels a torque $\\vec m\\times\\vec B$ and has energy $-\\vec m\\cdot\\vec B$, but no net force.",
+      "The Earth behaves like a giant dipole, with its magnetic south pole near the geographic North Pole.",
+      "Diamagnets are weakly repelled ($\\chi < 0$), paramagnets weakly attracted, ferromagnets strongly attracted."
+    ],
+    "answer": "The Earth is a huge magnet, with its magnetic south pole near the geographic North Pole. A compass needle is a small magnet free to turn. A magnet in a field feels a torque, $\\vec\\tau = \\vec m\\times\\vec B$, that lines it up with the field, so the needle's north end swings toward the Earth's magnetic south pole: roughly north."
+  }
+}

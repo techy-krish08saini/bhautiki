@@ -1,0 +1,275 @@
+{
+  "cls": "11",
+  "slug": "system-of-particles-and-rotational-motion",
+  "status": "ready",
+  "sim": "rotation",
+  "hook": {
+    "question": "Why does a spinning skater speed up when they pull their arms in?",
+    "body": "A spinning skater pulls in their arms and suddenly spins much faster. Nobody pushed them, and no torque acted. Something stayed the same, and to keep it the same, the spin had to speed up."
+  },
+  "concept": {
+    "intro": "A beam balanced on a pivot, then a spinning platform carrying two masses. Torques, moments of inertia and angular momentum are computed for what you see.",
+    "steps": [
+      {
+        "id": "centre-of-mass",
+        "title": "The centre of mass.",
+        "body": "Two loads on a beam act as if all their mass were at one point, the centre of mass (blue ring). Here it sits right over the pivot, so the beam balances.",
+        "scene": {
+          "mode": "lever",
+          "m1": 2,
+          "d1": 0.6,
+          "m2": 3,
+          "d2": 0.4,
+          "com": true
+        }
+      },
+      {
+        "id": "torque",
+        "title": "Torque: the turning effect of a force.",
+        "body": "Move the right load closer to the pivot. Its weight has less turning effect, $\\tau = rF$, so the left side wins and the beam tips.",
+        "scene": {
+          "mode": "lever",
+          "m1": 2,
+          "d1": 0.6,
+          "m2": 3,
+          "d2": 0.2,
+          "com": true
+        }
+      },
+      {
+        "id": "second-law",
+        "title": "Torque causes angular acceleration.",
+        "body": "Push the platform's rim steadily. The torque speeds up its spin: $\\tau = I\\alpha$.",
+        "scene": {
+          "mode": "stool",
+          "omega": 0.3,
+          "torque": 3,
+          "r": 0.8
+        }
+      },
+      {
+        "id": "inertia",
+        "title": "Mass far from the axis resists turning.",
+        "body": "Same push, but the masses are pulled in close. The moment of inertia $I = \\sum mr^2$ is much smaller, so the spin builds up much faster.",
+        "scene": {
+          "mode": "stool",
+          "omega": 0.3,
+          "torque": 3,
+          "r": 0.15
+        }
+      },
+      {
+        "id": "angular-momentum",
+        "title": "Angular momentum.",
+        "body": "Stop pushing. With no torque, the platform keeps spinning with angular momentum $L = I\\omega$.",
+        "scene": {
+          "mode": "stool",
+          "omega": 2,
+          "r": 0.8
+        }
+      },
+      {
+        "id": "conservation",
+        "title": "Pull in, and it spins faster.",
+        "body": "Scroll to pull the masses in. $I$ falls, and since no torque acts, $\\omega$ must rise to keep $L$ constant: the skater's trick.",
+        "scene": {
+          "mode": "stool",
+          "omega": 1.2,
+          "pullIn": true
+        }
+      },
+      {
+        "id": "equilibrium",
+        "title": "Balance needs zero net torque.",
+        "body": "A beam is in equilibrium when the turning effects cancel: $m_1 g d_1 = m_2 g d_2$. Then it does not start to rotate.",
+        "scene": {
+          "mode": "lever",
+          "m1": 3,
+          "d1": 0.5,
+          "m2": 2.5,
+          "d2": 0.6,
+          "com": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Two set-ups. On the lever, balance the torques. On the stool, push to add angular momentum, then move the masses and watch $\\omega$ change while $L = I\\omega$ stays the same.",
+    "tasks": [
+      "On the lever, put 2 kg at 0.6 m. Where must 3 kg go to balance it?",
+      "On the stool, set it spinning, then drag the radius slider in and out. What happens to $\\omega$, $L$ and $K$?",
+      "Pulling the masses in increases the kinetic energy. Where does that energy come from?",
+      "Push with the masses far out, then close in. Which spins up faster?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Centre of mass",
+      "tex": "\\vec R = \\dfrac{\\sum m_i \\vec r_i}{M}"
+    },
+    {
+      "name": "Torque",
+      "tex": "\\vec\\tau = \\vec r \\times \\vec F, \\qquad \\tau = rF\\sin\\theta"
+    },
+    {
+      "name": "Moment of inertia",
+      "tex": "I = \\sum m_i r_i^2"
+    },
+    {
+      "name": "Rotational second law",
+      "tex": "\\tau = I\\alpha"
+    },
+    {
+      "name": "Angular momentum",
+      "tex": "L = I\\omega, \\qquad \\tau = \\dfrac{dL}{dt}"
+    },
+    {
+      "name": "Conservation of angular momentum",
+      "tex": "I_1\\omega_1 = I_2\\omega_2",
+      "note": "When the external torque is zero."
+    },
+    {
+      "name": "Rotational kinetic energy",
+      "tex": "K = \\tfrac12 I\\omega^2"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Moment of inertia is just mass",
+      "wrong": "Two bodies of the same mass have the same moment of inertia.",
+      "right": "It depends on how the mass is spread about the axis, and on which axis you choose.",
+      "why": "A ring and a disc of the same mass and radius: the ring's $I$ is twice the disc's."
+    },
+    {
+      "kind": "trap",
+      "title": "Centre of mass inside the body",
+      "wrong": "The centre of mass is always inside the material of the body.",
+      "right": "Not for a ring or a boomerang: their centre of mass is in empty space."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A skater spins at 2.0 rev/s with arms out, moment of inertia 4.0 kg m². Pulling the arms in reduces it to 1.6 kg m². How fast do they spin now?",
+      "given": [
+        "$I_1 = 4.0$ kg m², $\\omega_1 = 2.0$ rev/s",
+        "$I_2 = 1.6$ kg m²"
+      ],
+      "steps": [
+        {
+          "tex": "I_1\\omega_1 = I_2\\omega_2",
+          "why": "No external torque, so angular momentum is conserved."
+        },
+        {
+          "tex": "\\omega_2 = \\dfrac{4.0 \\times 2.0}{1.6}",
+          "why": "Rearrange."
+        },
+        {
+          "tex": "\\omega_2 = 5.0\\ \\text{rev/s}",
+          "why": "Units of rev/s cancel through."
+        }
+      ],
+      "answer": "$\\omega_2 = 5.0$ rev/s: two and a half times faster."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A force of 20 N is applied at right angles to a door, 0.50 m from its hinge. What is the torque?",
+      "answer": 10,
+      "unit": "N m",
+      "hint": "$\\tau = rF\\sin\\theta$ with $\\theta = 90°$.",
+      "solution": [
+        {
+          "tex": "\\tau = rF = 0.50 \\times 20",
+          "why": "Perpendicular force, so $\\sin\\theta = 1$."
+        },
+        {
+          "tex": "\\tau = 10\\ \\text{N m}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Masses of 2.0 kg and 3.0 kg sit at $x = 0$ and $x = 5.0$ m. Where is their centre of mass?",
+      "answer": 3.0,
+      "unit": "m",
+      "hint": "$X = (m_1x_1 + m_2x_2)/(m_1 + m_2)$.",
+      "solution": [
+        {
+          "tex": "X = \\dfrac{2 \\times 0 + 3 \\times 5}{2 + 3}",
+          "why": "Weighted average of positions."
+        },
+        {
+          "tex": "X = 3.0\\ \\text{m}",
+          "why": "Closer to the heavier mass."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The moment of inertia of a body depends on:",
+      "options": [
+        "its mass only",
+        "its mass, how the mass is spread, and the axis",
+        "its angular velocity",
+        "the torque on it"
+      ],
+      "answer": 1,
+      "explain": "$I = \\sum mr^2$ depends on where the mass is relative to the axis."
+    },
+    {
+      "type": "mcq",
+      "prompt": "With no external torque, which quantity stays constant?",
+      "options": [
+        "Angular velocity",
+        "Angular momentum",
+        "Moment of inertia",
+        "Rotational kinetic energy"
+      ],
+      "answer": 1,
+      "explain": "$\\tau = dL/dt$; zero torque means constant $L$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The SI unit of torque is:",
+      "options": [
+        "N",
+        "N m",
+        "J/s",
+        "kg m²"
+      ],
+      "answer": 1,
+      "explain": "Force × distance (not to be confused with the joule)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "When a spinning skater pulls in their arms, their rotational kinetic energy:",
+      "options": [
+        "stays the same",
+        "decreases",
+        "increases",
+        "becomes zero"
+      ],
+      "answer": 2,
+      "explain": "$K = L^2/2I$. $L$ is fixed and $I$ falls, so $K$ rises: the skater's muscles do work pulling the arms in."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A disc with moment of inertia 0.50 kg m² spins at 4.0 rad/s. What is its rotational kinetic energy?",
+      "answer": 4.0,
+      "unit": "J",
+      "explain": "$K = \\tfrac12 I\\omega^2 = \\tfrac12 \\times 0.50 \\times 16 = 4.0$ J."
+    }
+  ],
+  "summary": {
+    "points": [
+      "The centre of mass moves as if all the mass and all the external forces were there.",
+      "Torque $\\vec\\tau = \\vec r \\times \\vec F$ turns bodies; $\\tau = I\\alpha$ is the rotational second law.",
+      "Moment of inertia $I = \\sum mr^2$ depends on the mass and on how far it is from the axis.",
+      "Angular momentum $L = I\\omega$ is conserved when no external torque acts."
+    ],
+    "answer": "No torque acts on the skater, so their angular momentum $L = I\\omega$ cannot change. Pulling the arms in brings mass closer to the axis and reduces $I$, so $\\omega$ has to rise to keep $L$ the same. Arms out again, and the spin slows."
+  }
+}

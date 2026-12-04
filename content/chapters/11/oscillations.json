@@ -1,0 +1,344 @@
+{
+  "cls": "11",
+  "slug": "oscillations",
+  "status": "ready",
+  "sim": "spring",
+  "hook": {
+    "question": "Why does a swing take the same time whether you push it hard or gently?",
+    "body": "Push a swing gently, then hard. The hard push sends it much higher. Now time one full swing in each case: they come out almost the same. A swing, a block on a spring, a guitar string and the atoms in a crystal all move in the same way. This chapter is about that motion."
+  },
+  "concept": {
+    "intro": "A block on a spring, on a frictionless floor. Each step adds one idea.",
+    "steps": [
+      {
+        "id": "rest",
+        "title": "At rest, nothing pulls.",
+        "body": "The spring is at its natural length and the block sits at $x = 0$. This is the **mean position**. No stretch, so no force.",
+        "scene": {
+          "mode": "rest"
+        }
+      },
+      {
+        "id": "restoring",
+        "title": "Stretch it, and it pulls back.",
+        "body": "Pull the block to the right. The spring pulls it left, harder the further you pull: $F = -kx$. The minus sign says the force always points back toward $x = 0$.",
+        "scene": {
+          "mode": "pull"
+        }
+      },
+      {
+        "id": "release",
+        "title": "Let go, and it overshoots.",
+        "body": "The force speeds the block up toward $x = 0$. At $x = 0$ the force is zero, but the block is moving, so it carries on past. Now the spring slows it down. This back-and-forth is **oscillation**.",
+        "scene": {
+          "mode": "release"
+        }
+      },
+      {
+        "id": "speed",
+        "title": "Fastest in the middle, still at the ends.",
+        "body": "Watch the velocity arrow. It is longest at $x = 0$ and shrinks to zero at $x = \\pm A$, where the block turns round. $A$ is the **amplitude**.",
+        "scene": {
+          "mode": "release",
+          "force": false,
+          "velocity": true
+        }
+      },
+      {
+        "id": "acceleration",
+        "title": "The pull always points home.",
+        "body": "Now watch the force. It is largest at the ends and zero in the middle, and it always points toward $x = 0$. Acceleration proportional to displacement, pointing the other way: $a = -\\omega^2 x$. That is **simple harmonic motion**.",
+        "scene": {
+          "mode": "release",
+          "force": true,
+          "velocity": false
+        }
+      },
+      {
+        "id": "heavier",
+        "title": "A heavier block swings slower.",
+        "body": "Same spring, block four times heavier. It takes twice as long per swing. A stiffer spring does the opposite. The period depends on $m$ and $k$, and not on how far you pulled.",
+        "scene": {
+          "mode": "release",
+          "mass": 4
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The lab computes $x = A\\cos\\omega t$ every frame. Change one thing at a time.",
+    "tasks": [
+      "Set $m = 1$ kg and $k = 20$ N/m and read $T$. Now change $A$. Does $T$ change?",
+      "Make the mass four times bigger. By what factor does $T$ change? Check it against $T = 2\\pi\\sqrt{m/k}$.",
+      "Turn on the energy bars. Where is the kinetic energy largest? Where is the potential energy largest? What happens to the total?",
+      "Pause when the block is at the far right. What are $v$ and $F$ there?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Displacement in SHM",
+      "tex": "x(t) = A\\cos(\\omega t + \\phi)",
+      "note": "$A$ is the amplitude in m, $\\omega$ the angular frequency in rad/s, $\\phi$ the phase constant, set by where the motion starts."
+    },
+    {
+      "name": "Period, frequency, angular frequency",
+      "tex": "\\omega = \\dfrac{2\\pi}{T} = 2\\pi\\nu",
+      "note": "$T$ in s, $\\nu$ in Hz (oscillations per second), $\\omega$ in rad/s."
+    },
+    {
+      "name": "Velocity and acceleration",
+      "tex": "v = -\\omega A\\sin(\\omega t + \\phi), \\qquad a = -\\omega^2 x",
+      "note": "$|v|$ is largest, $\\omega A$, at $x = 0$. $|a|$ is largest, $\\omega^2 A$, at $x = \\pm A$.",
+      "derivation": {
+        "title": "from the displacement",
+        "steps": [
+          {
+            "tex": "x = A\\cos(\\omega t + \\phi)",
+            "why": "Start from the displacement."
+          },
+          {
+            "tex": "v = \\dfrac{dx}{dt} = -\\omega A\\sin(\\omega t + \\phi)",
+            "why": "Velocity is the rate of change of displacement."
+          },
+          {
+            "tex": "a = \\dfrac{dv}{dt} = -\\omega^2 A\\cos(\\omega t + \\phi)",
+            "why": "Differentiate once more."
+          },
+          {
+            "tex": "a = -\\omega^2 x",
+            "why": "The cosine term is $x$ itself."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Period of a spring–mass system",
+      "tex": "T = 2\\pi\\sqrt{\\dfrac{m}{k}}",
+      "note": "$m$ in kg, $k$ in N/m. No $A$ anywhere.",
+      "derivation": {
+        "title": "from Hooke's law",
+        "steps": [
+          {
+            "tex": "F = -kx",
+            "why": "Hooke's law: the spring pulls back in proportion to the stretch."
+          },
+          {
+            "tex": "ma = -kx \\;\\Rightarrow\\; a = -\\dfrac{k}{m}\\,x",
+            "why": "Newton's second law, $F = ma$."
+          },
+          {
+            "tex": "\\omega^2 = \\dfrac{k}{m}",
+            "why": "Compare with $a = -\\omega^2 x$, the defining equation of SHM."
+          },
+          {
+            "tex": "T = \\dfrac{2\\pi}{\\omega} = 2\\pi\\sqrt{\\dfrac{m}{k}}",
+            "why": "One full cycle is $2\\pi$ radians of phase."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Energy in SHM",
+      "tex": "E = K + U = \\tfrac12 kA^2",
+      "note": "$K = \\tfrac12 mv^2$ and $U = \\tfrac12 kx^2$ swap back and forth. Their sum stays constant."
+    },
+    {
+      "name": "Simple pendulum (small swings)",
+      "tex": "T = 2\\pi\\sqrt{\\dfrac{L}{g}}",
+      "note": "$L$ in m, $g$ in m/s². The mass of the bob does not appear.",
+      "derivation": {
+        "title": "from the torque on the bob",
+        "steps": [
+          {
+            "tex": "\\tau = -mgL\\sin\\theta",
+            "why": "Only the part of the weight across the string turns the bob. The minus sign: it acts to reduce $\\theta$."
+          },
+          {
+            "tex": "mL^2\\,\\alpha = -mgL\\sin\\theta",
+            "why": "Torque = moment of inertia × angular acceleration, with $I = mL^2$."
+          },
+          {
+            "tex": "\\alpha \\approx -\\dfrac{g}{L}\\,\\theta",
+            "why": "For small angles, $\\sin\\theta \\approx \\theta$ ($\\theta$ in radians)."
+          },
+          {
+            "tex": "\\omega = \\sqrt{\\dfrac{g}{L}}, \\quad T = 2\\pi\\sqrt{\\dfrac{L}{g}}",
+            "why": "Same form as $a = -\\omega^2 x$, with $\\theta$ in place of $x$."
+          }
+        ]
+      }
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Bigger swing, longer period",
+      "wrong": "Pull the block further and it takes longer to come back.",
+      "right": "In SHM the period does not depend on the amplitude. $T = 2\\pi\\sqrt{m/k}$ has no $A$ in it.",
+      "why": "A bigger pull means a bigger force, so the block also moves faster. The two effects cancel exactly."
+    },
+    {
+      "kind": "mistake",
+      "title": "Everything is zero at the ends",
+      "wrong": "At the extreme position, velocity and acceleration are both zero.",
+      "right": "Velocity is zero there, but acceleration is at its maximum, $\\omega^2 A$.",
+      "why": "$a = -\\omega^2 x$, and $|x|$ is largest at the ends."
+    },
+    {
+      "kind": "trap",
+      "title": "$\\omega$ is not the frequency",
+      "wrong": "$\\omega = 10$ rad/s, so the block oscillates 10 times a second.",
+      "right": "$\\nu = \\omega / 2\\pi = 1.59$ Hz. $\\omega$ is in rad/s; $\\nu$ is in Hz.",
+      "why": "One oscillation is $2\\pi$ radians of phase, not 1."
+    },
+    {
+      "kind": "trap",
+      "title": "Mass and the pendulum",
+      "wrong": "A heavier bob makes a pendulum swing slower, just like a heavier block on a spring.",
+      "right": "A pendulum's period does not depend on the bob's mass: $T = 2\\pi\\sqrt{L/g}$. A spring's does: $T = 2\\pi\\sqrt{m/k}$.",
+      "why": "For a pendulum, the restoring force comes from gravity, which itself grows with $m$. The mass cancels."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A 0.5 kg block on a spring of force constant 50 N/m is pulled 10 cm from its mean position and released. Find the period and the maximum speed of the block.",
+      "given": [
+        "$m = 0.5$ kg",
+        "$k = 50$ N/m",
+        "$A = 0.10$ m"
+      ],
+      "steps": [
+        {
+          "tex": "\\omega = \\sqrt{\\dfrac{k}{m}} = \\sqrt{\\dfrac{50}{0.5}} = 10\\ \\text{rad/s}",
+          "why": "Angular frequency of a spring–mass system."
+        },
+        {
+          "tex": "T = \\dfrac{2\\pi}{\\omega} = \\dfrac{2\\pi}{10} = 0.628\\ \\text{s}",
+          "why": "Period from angular frequency."
+        },
+        {
+          "tex": "v_{\\max} = \\omega A = 10 \\times 0.10 = 1.0\\ \\text{m/s}",
+          "why": "Maximum speed, reached at the mean position."
+        }
+      ],
+      "answer": "$T = 0.63$ s and $v_{\\max} = 1.0$ m/s."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A simple pendulum is 1.0 m long. Find its period for small swings.",
+      "given": [
+        "$L = 1.0$ m",
+        "$g = 9.8$ m/s²"
+      ],
+      "answer": 2.007,
+      "unit": "s",
+      "hint": "Use $T = 2\\pi\\sqrt{L/g}$. The mass of the bob is not needed.",
+      "solution": [
+        {
+          "tex": "T = 2\\pi\\sqrt{\\dfrac{L}{g}}",
+          "why": "Small swings, so the pendulum moves in SHM."
+        },
+        {
+          "tex": "T = 2\\pi\\sqrt{\\dfrac{1.0}{9.8}} = 2\\pi \\times 0.319",
+          "why": "Substitute in SI units."
+        },
+        {
+          "tex": "T \\approx 2.01\\ \\text{s}",
+          "why": "Round to three significant figures."
+        }
+      ]
+    },
+    {
+      "prompt": "A particle moves in SHM with amplitude 5.0 cm and period 0.20 s. Find its maximum acceleration.",
+      "given": [
+        "$A = 0.050$ m",
+        "$T = 0.20$ s"
+      ],
+      "answer": 49.3,
+      "unit": "m/s²",
+      "hint": "Maximum acceleration is $\\omega^2 A$. Find $\\omega$ from $T$ first.",
+      "solution": [
+        {
+          "tex": "\\omega = \\dfrac{2\\pi}{T} = \\dfrac{2\\pi}{0.20} = 31.4\\ \\text{rad/s}",
+          "why": "Angular frequency from the period."
+        },
+        {
+          "tex": "a_{\\max} = \\omega^2 A = (31.4)^2 \\times 0.050",
+          "why": "Acceleration is largest at the extremes."
+        },
+        {
+          "tex": "a_{\\max} \\approx 49\\ \\text{m/s}^2",
+          "why": "About five times $g$."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "In SHM, where is the acceleration of the particle largest?",
+      "options": [
+        "At the mean position",
+        "At the extreme positions",
+        "Halfway between",
+        "It is the same everywhere"
+      ],
+      "answer": 1,
+      "explain": "$a = -\\omega^2 x$, so $|a|$ is largest where $|x|$ is largest: at $x = \\pm A$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The mass on a spring is made four times larger. The period becomes:",
+      "options": [
+        "the same",
+        "twice as long",
+        "four times as long",
+        "half as long"
+      ],
+      "answer": 1,
+      "explain": "$T \\propto \\sqrt{m}$, and $\\sqrt{4} = 2$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A pendulum clock is taken to the Moon, where $g$ is one sixth of Earth's. Its period becomes:",
+      "options": [
+        "the same",
+        "$\\sqrt6$ times longer",
+        "6 times longer",
+        "$\\sqrt6$ times shorter"
+      ],
+      "answer": 1,
+      "explain": "$T \\propto 1/\\sqrt{g}$. Dividing $g$ by 6 multiplies $T$ by $\\sqrt6 \\approx 2.45$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The total energy of a particle in SHM is proportional to:",
+      "options": [
+        "$A$",
+        "$A^2$",
+        "$1/A$",
+        "$\\sqrt{A}$"
+      ],
+      "answer": 1,
+      "explain": "$E = \\tfrac12 kA^2$. Double the amplitude and the energy goes up four times."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A 2.0 kg block on a spring of force constant 200 N/m. What is the frequency of oscillation?",
+      "answer": 1.592,
+      "unit": "Hz",
+      "explain": "$\\omega = \\sqrt{k/m} = \\sqrt{100} = 10$ rad/s, so $\\nu = \\omega/2\\pi = 1.59$ Hz."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Simple harmonic motion: acceleration is proportional to displacement and points the other way, $a = -\\omega^2 x$.",
+      "$x = A\\cos(\\omega t + \\phi)$, with $\\omega = 2\\pi/T = 2\\pi\\nu$. The period does not depend on the amplitude.",
+      "Spring: $T = 2\\pi\\sqrt{m/k}$. Pendulum, small swings: $T = 2\\pi\\sqrt{L/g}$, whatever the bob's mass.",
+      "Speed is greatest at the mean position. Acceleration is greatest at the extremes.",
+      "Energy swaps between kinetic and potential. The total, $\\tfrac12 kA^2$, stays constant."
+    ],
+    "answer": "A swing is a pendulum. For small swings, the pull back toward the middle is proportional to how far it has gone, so the motion is simple harmonic, and $T = 2\\pi\\sqrt{L/g}$ has no amplitude in it. A harder push sends the swing further, but it also moves faster, and the two effects cancel. Only for very wide swings, where $\\sin\\theta \\approx \\theta$ stops being accurate, does the period grow a little."
+  }
+}

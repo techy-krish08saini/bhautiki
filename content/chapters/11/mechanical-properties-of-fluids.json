@@ -1,0 +1,246 @@
+{
+  "cls": "11",
+  "slug": "mechanical-properties-of-fluids",
+  "status": "ready",
+  "sim": "fluids",
+  "hook": {
+    "question": "Why is a dam thicker at the bottom than at the top?",
+    "body": "Water pressure grows with depth: every 10 m of water adds about one atmosphere. At the bottom of a dam the water pushes far harder than near the top. So the wall is built thickest where the push is greatest."
+  },
+  "concept": {
+    "intro": "A tank of water with holes in its side, then a pipe that narrows. The pressure, jet speeds and flow speeds come from $\\rho g h$, Torricelli and Bernoulli.",
+    "steps": [
+      {
+        "id": "depth",
+        "title": "Pressure grows with depth.",
+        "body": "The water above has weight. At depth $h$ the pressure is $P_a + \\rho g h$: the arrows on the wall grow longer the deeper they are.",
+        "scene": {
+          "mode": "tank",
+          "jets": false,
+          "arrows": true
+        }
+      },
+      {
+        "id": "jets",
+        "title": "Deeper holes squirt faster.",
+        "body": "Open two holes. Water leaves each at $v = \\sqrt{2gh}$, as fast as if it had fallen from the surface to the hole.",
+        "scene": {
+          "mode": "tank",
+          "jets": true,
+          "arrows": false
+        }
+      },
+      {
+        "id": "best-hole",
+        "title": "The furthest jet comes from halfway down.",
+        "body": "On the ground, holes at depths $h$ and $H - h$ land at the same place, and the one halfway down reaches furthest. A deep jet is fast but starts low.",
+        "scene": {
+          "mode": "tank",
+          "H": 4,
+          "S": 0,
+          "h1": 1,
+          "h2": 3,
+          "jets": true
+        }
+      },
+      {
+        "id": "continuity",
+        "title": "Narrow pipe, faster flow.",
+        "body": "In a pipe that narrows, the same volume must pass every point each second: $A_1 v_1 = A_2 v_2$. The tracers speed up in the narrow part.",
+        "scene": {
+          "mode": "pipe",
+          "ratio": 2
+        }
+      },
+      {
+        "id": "bernoulli",
+        "title": "Faster flow, lower pressure.",
+        "body": "The standing tubes show the pressure. Where the water flows faster, the column is shorter: $P + \\tfrac12\\rho v^2$ stays constant along the pipe.",
+        "scene": {
+          "mode": "pipe",
+          "ratio": 3
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Set the depth of the water and the height of the tank, and place two holes. Each jet leaves at $\\sqrt{2gh}$ and falls as a projectile.",
+    "tasks": [
+      "With the tank on the ground ($S = 0$), find the hole that throws water furthest.",
+      "Place the two holes at depths $h$ and $H - h$. Where do they land?",
+      "Raise the tank on its stand. Where is the best hole now?",
+      "What is the gauge pressure at the lower hole? Check it against $\\rho g h$."
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Pressure at depth",
+      "tex": "P = P_a + \\rho g h"
+    },
+    {
+      "name": "Pascal's law (hydraulic lift)",
+      "tex": "\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2}"
+    },
+    {
+      "name": "Equation of continuity",
+      "tex": "A_1 v_1 = A_2 v_2"
+    },
+    {
+      "name": "Bernoulli's principle",
+      "tex": "P + \\tfrac12 \\rho v^2 + \\rho g h = \\text{constant}"
+    },
+    {
+      "name": "Speed of efflux (Torricelli)",
+      "tex": "v = \\sqrt{2gh}"
+    },
+    {
+      "name": "Terminal velocity (Stokes' law)",
+      "tex": "F = 6\\pi\\eta r v, \\qquad v_t = \\dfrac{2r^2(\\rho - \\sigma)g}{9\\eta}",
+      "note": "$\\rho$: density of the sphere, $\\sigma$: density of the fluid."
+    },
+    {
+      "name": "Excess pressure from surface tension",
+      "tex": "\\Delta P_{\\text{drop}} = \\dfrac{2S}{r}, \\qquad \\Delta P_{\\text{bubble}} = \\dfrac{4S}{r}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Wider tank, more pressure",
+      "wrong": "A wide tank presses harder on its base than a narrow one filled to the same height.",
+      "right": "Pressure depends only on the depth and the liquid, not the shape of the container.",
+      "why": "$P = P_a + \\rho g h$ has no area or volume in it."
+    },
+    {
+      "kind": "trap",
+      "title": "Soap bubble vs drop",
+      "wrong": "The excess pressure inside a soap bubble is $2S/r$.",
+      "right": "It is $4S/r$: a bubble has two surfaces, inside and outside."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Find the pressure 50 m below the surface of a lake. Atmospheric pressure is $1.01\\times10^5$ Pa and the density of water is 1000 kg/m³.",
+      "given": [
+        "$h = 50$ m",
+        "$\\rho = 1000$ kg/m³",
+        "$P_a = 1.01\\times10^5$ Pa"
+      ],
+      "steps": [
+        {
+          "tex": "P = P_a + \\rho g h",
+          "why": "The weight of the water above adds to the air pressure."
+        },
+        {
+          "tex": "P = 1.01\\times10^5 + 1000 \\times 9.8 \\times 50",
+          "why": "Work it out."
+        },
+        {
+          "tex": "P = 5.91\\times10^5\\ \\text{Pa}",
+          "why": "About six atmospheres."
+        }
+      ],
+      "answer": "$P \\approx 5.91\\times10^5$ Pa."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "In a hydraulic lift, the small piston has an area of 0.010 m² and the large one 0.50 m². What force on the small piston lifts a car weighing 10 000 N?",
+      "answer": 200,
+      "unit": "N",
+      "hint": "Pressure is the same on both pistons.",
+      "solution": [
+        {
+          "tex": "\\dfrac{F_1}{A_1} = \\dfrac{F_2}{A_2} \\Rightarrow F_1 = F_2\\,\\dfrac{A_1}{A_2}",
+          "why": "Pascal's law."
+        },
+        {
+          "tex": "F_1 = 10\\,000 \\times \\dfrac{0.010}{0.50} = 200\\ \\text{N}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Water flows at 2.0 m/s through a pipe of cross-section 4.0 cm². The pipe narrows to 1.0 cm². How fast does the water flow there?",
+      "answer": 8,
+      "unit": "m/s",
+      "hint": "The volume flowing per second, $Av$, is the same everywhere.",
+      "solution": [
+        {
+          "tex": "A_1v_1 = A_2v_2 \\Rightarrow v_2 = \\dfrac{4.0 \\times 2.0}{1.0}",
+          "why": "Equation of continuity."
+        },
+        {
+          "tex": "v_2 = 8.0\\ \\text{m/s}",
+          "why": "A quarter of the area, four times the speed."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The pressure at a point in a liquid depends on:",
+      "options": [
+        "the shape of the container",
+        "the depth and the density of the liquid",
+        "the total volume of liquid",
+        "the area of the base"
+      ],
+      "answer": 1,
+      "explain": "$P = P_a + \\rho g h$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Where a fluid flows faster, its pressure is:",
+      "options": [
+        "higher",
+        "lower",
+        "the same",
+        "zero"
+      ],
+      "answer": 1,
+      "explain": "Bernoulli: $P + \\tfrac12\\rho v^2$ is constant along a level streamline."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The excess pressure inside a soap bubble of radius $r$ is:",
+      "options": [
+        "$2S/r$",
+        "$4S/r$",
+        "$S/r$",
+        "$S/2r$"
+      ],
+      "answer": 1,
+      "explain": "A bubble has two surfaces."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The terminal velocity of a small sphere falling through a liquid is proportional to:",
+      "options": [
+        "$r$",
+        "$r^2$",
+        "$1/r$",
+        "$r^3$"
+      ],
+      "answer": 1,
+      "explain": "$v_t = 2r^2(\\rho - \\sigma)g/9\\eta$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Water leaks from a small hole 5.0 m below the surface of a tank. How fast does the jet leave?",
+      "answer": 9.9,
+      "unit": "m/s",
+      "explain": "Torricelli: $v = \\sqrt{2gh} = \\sqrt{2 \\times 9.8 \\times 5.0} \\approx 9.9$ m/s."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Pressure in a liquid rises with depth: $P = P_a + \\rho g h$, whatever the container's shape.",
+      "Pascal's law: pressure applied to a confined fluid spreads everywhere, which is how hydraulic lifts multiply force.",
+      "Continuity $A_1v_1 = A_2v_2$ and Bernoulli $P + \\tfrac12\\rho v^2 + \\rho g h = $ constant describe steady flow.",
+      "Viscosity gives drag and terminal velocity; surface tension gives excess pressure $2S/r$ in drops."
+    ],
+    "answer": "Water pressure grows with depth, $P = P_a + \\rho g h$: every 10 m adds about one atmosphere. Near the top of a dam the water barely pushes; at the bottom it pushes hardest. So the wall is built thickest at the base, where the force on each square metre is greatest, and thinner toward the top."
+  }
+}

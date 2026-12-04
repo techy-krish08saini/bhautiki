@@ -1,0 +1,248 @@
+{
+  "cls": "11",
+  "slug": "motion-in-a-straight-line",
+  "status": "ready",
+  "sim": "kinematics",
+  "hook": {
+    "question": "How far does a car travel before the driver even touches the brake?",
+    "body": "A driver sees a child step onto the road. For about a second nothing happens: that is the driver's reaction time. At 72 km/h (20 m/s) the car covers 20 m in that second, before braking even begins. Then it needs more road to stop. This chapter is about working out both."
+  },
+  "concept": {
+    "intro": "A car on a straight road, then a ball dropped from a tower. The motion is computed from the equations of motion.",
+    "steps": [
+      {
+        "id": "position",
+        "title": "Position changes with time.",
+        "body": "At a steady speed the car covers equal distances in equal times. Plot $x$ against $t$ and you get a straight line; its slope is the velocity.",
+        "scene": {
+          "mode": "cruise",
+          "velocity": false
+        }
+      },
+      {
+        "id": "velocity",
+        "title": "Velocity is speed with a direction.",
+        "body": "The arrow shows the velocity: forward, 20 m/s, and not changing. Moving backwards would mean a negative velocity.",
+        "scene": {
+          "mode": "cruise",
+          "velocity": true
+        }
+      },
+      {
+        "id": "reaction",
+        "title": "First, the driver reacts.",
+        "body": "The driver sees danger. For the reaction time $t_r$ nothing changes: the car keeps its speed and covers $u\\,t_r$.",
+        "scene": {
+          "mode": "brake",
+          "acceleration": false,
+          "distances": true
+        }
+      },
+      {
+        "id": "acceleration",
+        "title": "Braking is acceleration backwards.",
+        "body": "Once the brakes are on, the acceleration (vermilion) points against the motion and the velocity arrow shrinks steadily.",
+        "scene": {
+          "mode": "brake",
+          "distances": false
+        }
+      },
+      {
+        "id": "area",
+        "title": "Area under the v–t graph is displacement.",
+        "body": "While braking, $v$ falls in a straight line to zero. The triangle under that line has area $u^2/2b$: the braking distance.",
+        "scene": {
+          "mode": "brake",
+          "distances": true
+        }
+      },
+      {
+        "id": "equations",
+        "title": "Faster means much further.",
+        "body": "At 30 m/s instead of 20, the reaction distance grows by half, but the braking distance more than doubles: $v^2 = u^2 + 2as$.",
+        "scene": {
+          "mode": "brake",
+          "speed": 30,
+          "distances": true
+        }
+      },
+      {
+        "id": "free-fall",
+        "title": "Free fall: a = g.",
+        "body": "Drop a ball and it speeds up by 9.8 m/s every second, whatever its mass. From 45 m it lands after about 3 s.",
+        "scene": {
+          "mode": "fall"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Choose a speed, a reaction time and how hard the brakes work. The car's motion, its graphs and the stopping distance all follow from $v = u + at$ and its relatives.",
+    "tasks": [
+      "At 20 m/s with a 1 s reaction time, how much of the stopping distance is covered before braking starts?",
+      "Double the speed. By what factor does the braking distance change? And the reaction distance?",
+      "Drop the deceleration to 4 m/s² (a wet road). How much further does the car need?",
+      "Look at the $v$–$t$ graph. Which part of its area is the reaction distance?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "First equation of motion",
+      "tex": "v = u + at"
+    },
+    {
+      "name": "Second equation of motion",
+      "tex": "s = ut + \\tfrac12 a t^2"
+    },
+    {
+      "name": "Third equation of motion",
+      "tex": "v^2 = u^2 + 2as",
+      "note": "Use it when time is not given."
+    },
+    {
+      "name": "Stopping distance",
+      "tex": "d = u\\,t_r + \\dfrac{u^2}{2a}",
+      "note": "$t_r$ is the reaction time; $a$ is the size of the braking deceleration. The second term grows with the square of the speed."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "At rest means no acceleration",
+      "wrong": "A ball thrown up has zero acceleration at the top, because it stops there.",
+      "right": "Its velocity is zero for an instant, but its acceleration is still $g$ downward.",
+      "why": "If the acceleration were zero, the ball would stay at the top."
+    },
+    {
+      "kind": "trap",
+      "title": "Average velocity",
+      "wrong": "Average velocity is always $(u + v)/2$.",
+      "right": "Only when the acceleration is constant. In general it is total displacement divided by total time."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A car moves at 20 m/s. The driver takes 1.0 s to react, then brakes with a deceleration of 5.0 m/s². Find the total stopping distance.",
+      "given": [
+        "$u = 20$ m/s",
+        "$t_r = 1.0$ s",
+        "$a = 5.0$ m/s² (deceleration)"
+      ],
+      "steps": [
+        {
+          "tex": "d_1 = u\\,t_r = 20 \\times 1.0 = 20\\ \\text{m}",
+          "why": "During the reaction time the car keeps its speed."
+        },
+        {
+          "tex": "0 = u^2 - 2a\\,d_2 \\Rightarrow d_2 = \\dfrac{u^2}{2a} = \\dfrac{400}{10} = 40\\ \\text{m}",
+          "why": "Third equation of motion, final speed zero."
+        },
+        {
+          "tex": "d = d_1 + d_2 = 60\\ \\text{m}",
+          "why": "Add the two parts."
+        }
+      ],
+      "answer": "The car stops 60 m after the driver first sees the danger. A third of that is covered before the brakes are touched."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A ball is dropped from a height of 45 m. How long does it take to reach the ground? Take $g = 9.8$ m/s².",
+      "answer": 3.03,
+      "unit": "s",
+      "hint": "Use $h = \\tfrac12 g t^2$ with $u = 0$.",
+      "solution": [
+        {
+          "tex": "t = \\sqrt{\\dfrac{2h}{g}} = \\sqrt{\\dfrac{90}{9.8}}",
+          "why": "Released from rest."
+        },
+        {
+          "tex": "t \\approx 3.03\\ \\text{s}",
+          "why": "Round to three significant figures."
+        }
+      ]
+    },
+    {
+      "prompt": "A train starts from rest and reaches 72 km/h in 20 s with uniform acceleration. How far does it travel in that time?",
+      "answer": 200,
+      "unit": "m",
+      "hint": "Convert 72 km/h to m/s first.",
+      "solution": [
+        {
+          "tex": "v = 72\\ \\text{km/h} = 20\\ \\text{m/s}, \\quad a = \\dfrac{20}{20} = 1\\ \\text{m/s}^2",
+          "why": "$v = u + at$ with $u = 0$."
+        },
+        {
+          "tex": "s = \\tfrac12 a t^2 = \\tfrac12 \\times 1 \\times 400 = 200\\ \\text{m}",
+          "why": "Second equation of motion."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The slope of a velocity–time graph gives:",
+      "options": [
+        "displacement",
+        "velocity",
+        "acceleration",
+        "distance"
+      ],
+      "answer": 2,
+      "explain": "Acceleration is the rate of change of velocity, which is the slope of $v$–$t$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The area under a velocity–time graph gives:",
+      "options": [
+        "displacement",
+        "acceleration",
+        "velocity",
+        "speed"
+      ],
+      "answer": 0,
+      "explain": "Each strip $v\\,\\Delta t$ is a small displacement."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A ball is thrown straight up. At its highest point:",
+      "options": [
+        "$v = 0$ and $a = 0$",
+        "$v = 0$ and $a = g$ downward",
+        "$v$ is largest",
+        "$a = 0$, $v$ downward"
+      ],
+      "answer": 1,
+      "explain": "It stops for an instant, but gravity still acts."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A car doubles its speed. With the same braking deceleration, its braking distance becomes:",
+      "options": [
+        "2 times",
+        "4 times",
+        "the same",
+        "$\\sqrt2$ times"
+      ],
+      "answer": 1,
+      "explain": "$d = u^2/2a$, so $d \\propto u^2$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A car moving at 15 m/s brakes with a deceleration of 3.0 m/s². How far does it travel before stopping?",
+      "answer": 37.5,
+      "unit": "m",
+      "explain": "$d = u^2/2a = 225/6 = 37.5$ m."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Displacement and velocity have direction; distance and speed do not.",
+      "The slope of $x$–$t$ is velocity; the slope of $v$–$t$ is acceleration; the area under $v$–$t$ is displacement.",
+      "For constant acceleration: $v = u + at$, $s = ut + \\tfrac12 at^2$, $v^2 = u^2 + 2as$.",
+      "In free fall every body accelerates downward at $g = 9.8$ m/s², whatever its mass."
+    ],
+    "answer": "Further than most people think. At 20 m/s (72 km/h) a driver who takes 1 s to react covers 20 m before even touching the brake. Braking then adds $u^2/2a$; at a deceleration of 5 m/s² that is another 40 m. Double the speed and the reaction distance doubles while the braking distance quadruples."
+  }
+}

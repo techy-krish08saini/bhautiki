@@ -1,0 +1,238 @@
+{
+  "cls": "12",
+  "slug": "atoms",
+  "status": "ready",
+  "sim": "bohr",
+  "hook": {
+    "question": "Why does each element give out light of only certain colours?",
+    "body": "Heat hydrogen gas and pass its light through a prism. Instead of a rainbow you see a few sharp coloured lines. In Bohr's model the electron can have only certain energies. It gives out light only when it drops from one level to a lower one, and each drop has its own exact colour."
+  },
+  "concept": {
+    "intro": "Alpha particles scattering from a nucleus, an electron that should spiral in, and Bohr's orbits and energy levels with the jumps that make hydrogen's spectrum.",
+    "steps": [
+      {
+        "id": "rutherford",
+        "title": "Alpha particles reveal a tiny nucleus.",
+        "body": "Alpha particles are fired at a gold nucleus. Most pass far away and barely turn; the rare one aimed nearly head on is thrown right back. Only a tiny, massive, positive nucleus can do that.",
+        "scene": {
+          "mode": "rutherford"
+        }
+      },
+      {
+        "id": "problem",
+        "title": "A circling electron should spiral in.",
+        "body": "An electron going round a nucleus is accelerating, so by classical physics it radiates, loses energy and spirals in, in about $10^{-11}$ s. Atoms would not last.",
+        "scene": {
+          "mode": "spiral"
+        }
+      },
+      {
+        "id": "bohr",
+        "title": "Bohr: only certain orbits are allowed.",
+        "body": "Only orbits where $mvr = nh/2\\pi$ are allowed. Seen with de Broglie's waves, a whole number of wavelengths fits round each one. Scroll to climb from $n = 1$ to $n = 4$.",
+        "scene": {
+          "mode": "orbits",
+          "climb": true
+        }
+      },
+      {
+        "id": "levels",
+        "title": "Energy levels of hydrogen.",
+        "body": "Each allowed orbit has an energy $E_n = -13.6/n^2$ eV. The levels crowd together towards $0$, where the electron is free.",
+        "scene": {
+          "mode": "ladder",
+          "nu": 3,
+          "nl": 2
+        }
+      },
+      {
+        "id": "lines",
+        "title": "Jumps between levels give spectral lines.",
+        "body": "When the electron drops from $n = 3$ to $n = 2$ it emits one photon carrying the difference: 1.89 eV, the red 656 nm line of hydrogen.",
+        "scene": {
+          "mode": "both",
+          "nu": 3,
+          "nl": 2
+        }
+      },
+      {
+        "id": "series",
+        "title": "Lyman, Balmer, Paschen.",
+        "body": "Scroll through the series. Jumps ending on $n = 1$ give ultraviolet lines (Lyman), on $n = 2$ the visible Balmer lines, on $n = 3$ infrared (Paschen).",
+        "scene": {
+          "mode": "ladder",
+          "series": "cycle"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Choose two levels of the hydrogen atom. The electron drops between them again and again, emitting one photon each time, with its energy, wavelength and colour computed from $E_n = -13.6/n^2$ eV.",
+    "tasks": [
+      "Find the four visible lines of hydrogen. Which jumps make them?",
+      "Which jump gives the shortest wavelength in the Balmer series? What is the series limit?",
+      "Compare the jump $2 \\to 1$ with $3 \\to 2$. Why is one ultraviolet and the other red?",
+      "How much energy is needed to free an electron from $n = 2$?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Bohr's quantisation condition",
+      "tex": "mvr = \\dfrac{nh}{2\\pi}"
+    },
+    {
+      "name": "Radius of the nth orbit",
+      "tex": "r_n = n^2 a_0, \\qquad a_0 = 0.529\\ \\text{Å}"
+    },
+    {
+      "name": "Energy of the nth level",
+      "tex": "E_n = -\\dfrac{13.6}{n^2}\\ \\text{eV}"
+    },
+    {
+      "name": "Energy of the emitted photon",
+      "tex": "h\\nu = E_i - E_f"
+    },
+    {
+      "name": "Rydberg formula",
+      "tex": "\\dfrac{1}{\\lambda} = R\\left(\\dfrac{1}{n_f^2} - \\dfrac{1}{n_i^2}\\right), \\qquad R = 1.097\\times10^7\\ \\text{m}^{-1}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Electrons glow as they orbit",
+      "wrong": "In Bohr's model the electron emits light continuously as it goes round.",
+      "right": "In a stationary orbit it does not radiate. Light is emitted only in a jump between levels."
+    },
+    {
+      "kind": "trap",
+      "title": "Higher levels have more negative energy",
+      "wrong": "$n = 3$ has a lower energy than $n = 1$ because $-13.6/9$ is smaller.",
+      "right": "$-1.51$ eV is greater than $-13.6$ eV. Higher levels have energies closer to zero, so they are higher in energy."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Find the wavelength of the light emitted when a hydrogen atom's electron drops from $n = 3$ to $n = 2$. ($R = 1.097\\times10^7$ m⁻¹)",
+      "given": [
+        "$n_i = 3$",
+        "$n_f = 2$"
+      ],
+      "steps": [
+        {
+          "tex": "\\dfrac1\\lambda = R\\left(\\dfrac1{2^2} - \\dfrac1{3^2}\\right) = R \\times \\dfrac{5}{36}",
+          "why": "Rydberg formula."
+        },
+        {
+          "tex": "\\lambda = \\dfrac{36}{5 \\times 1.097\\times10^7}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\lambda \\approx 656\\ \\text{nm}",
+          "why": "Red: the first line of the Balmer series."
+        }
+      ],
+      "answer": "$\\lambda \\approx 656$ nm, red light."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "How much energy is needed to ionise a hydrogen atom from its ground state, in eV?",
+      "answer": 13.6,
+      "unit": "eV",
+      "hint": "Ionising means taking the electron from $n = 1$ to $n = \\infty$.",
+      "solution": [
+        {
+          "tex": "E = 0 - (-13.6)",
+          "why": "$E_\\infty = 0$, $E_1 = -13.6$ eV."
+        },
+        {
+          "tex": "E = 13.6\\ \\text{eV}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "What is the radius of the $n = 2$ orbit of hydrogen, in Å?",
+      "answer": 2.12,
+      "unit": "Å",
+      "hint": "$r_n = n^2 a_0$ with $a_0 = 0.529$ Å.",
+      "solution": [
+        {
+          "tex": "r_2 = 2^2 \\times 0.529",
+          "why": "Work it out."
+        },
+        {
+          "tex": "r_2 \\approx 2.12\\ \\text{Å}",
+          "why": "Work it out."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Most alpha particles passed straight through the gold foil. This showed that:",
+      "options": [
+        "an atom is mostly empty space",
+        "the nucleus is negative",
+        "electrons are heavy",
+        "atoms are solid spheres"
+      ],
+      "answer": 0,
+      "explain": "Only a tiny, dense nucleus deflects them."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The lines of the Balmer series come from jumps ending on:",
+      "options": [
+        "$n = 1$",
+        "$n = 2$",
+        "$n = 3$",
+        "$n = \\infty$"
+      ],
+      "answer": 1,
+      "explain": "Lyman ends on 1, Balmer on 2, Paschen on 3."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The energy of the $n = 2$ level of hydrogen is:",
+      "options": [
+        "−13.6 eV",
+        "−3.4 eV",
+        "−1.51 eV",
+        "0"
+      ],
+      "answer": 1,
+      "explain": "$-13.6/4 = -3.4$ eV."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In Bohr's model, what is quantised?",
+      "options": [
+        "Only the energy",
+        "The angular momentum",
+        "The linear momentum",
+        "The mass"
+      ],
+      "answer": 1,
+      "explain": "$mvr = nh/2\\pi$; the energy levels follow from it."
+    },
+    {
+      "type": "numerical",
+      "prompt": "What is the energy of the photon emitted when hydrogen's electron drops from $n = 2$ to $n = 1$, in eV?",
+      "answer": 10.2,
+      "unit": "eV",
+      "explain": "$-3.4 - (-13.6) = 10.2$ eV, an ultraviolet Lyman line."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Rutherford: the positive charge and almost all the mass sit in a tiny nucleus.",
+      "Bohr: the electron has only orbits with $mvr = nh/2\\pi$, and does not radiate in them.",
+      "Hydrogen's levels are $E_n = -13.6/n^2$ eV, with radii $r_n = n^2a_0$.",
+      "A jump between levels emits one photon, $h\\nu = E_i - E_f$: the Lyman, Balmer and Paschen series."
+    ],
+    "answer": "In an atom, the electron can only have certain energies. It gives out light only when it drops from one allowed level to a lower one, and the photon carries away exactly the difference, $h\\nu = E_i - E_f$. Each element has its own set of levels, so its own set of differences, and so its own set of colours: a fingerprint that lets us identify elements even in distant stars."
+  }
+}

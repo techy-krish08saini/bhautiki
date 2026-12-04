@@ -1,0 +1,250 @@
+{
+  "cls": "12",
+  "slug": "wave-optics",
+  "status": "ready",
+  "sim": "young",
+  "hook": {
+    "question": "Why does a soap bubble show colours?",
+    "body": "Light reflects from both the outer and inner surfaces of a soap film. The two reflected waves travel slightly different distances. For some colours they arrive in step and add up; for others they cancel. As the film's thickness changes from place to place, so does the colour that survives."
+  },
+  "concept": {
+    "intro": "Wavefronts and Huygens' wavelets, Young's two slits with the fringes computed on the screen, and light passing through two polaroids.",
+    "steps": [
+      {
+        "id": "wavefront",
+        "title": "Wavefronts and Huygens' principle.",
+        "body": "Each point on a wavefront sends out a small wavelet. A moment later, the new wavefront is the line that touches all the wavelets.",
+        "scene": {
+          "mode": "huygens"
+        }
+      },
+      {
+        "id": "refraction",
+        "title": "Huygens explains refraction.",
+        "body": "In glass the wavelets travel slower, so the wavefronts crowd together and the part that enters first falls behind: the front turns. The angles obey Snell's law, $\\sin i/\\sin r = v_1/v_2 = n$.",
+        "scene": {
+          "mode": "huygens",
+          "glass": true
+        }
+      },
+      {
+        "id": "coherence",
+        "title": "Interference needs coherent sources.",
+        "body": "Two independent sources keep changing their phase difference, so any fringe pattern shifts too fast to see: the screen is just evenly lit. Two slits lit by the same light keep in step.",
+        "scene": {
+          "mode": "slits",
+          "slits": "incoherent"
+        }
+      },
+      {
+        "id": "young",
+        "title": "Young's double slit.",
+        "body": "Waves from the two slits overlap. Where they arrive in step the screen is bright, where they arrive half a wavelength apart it is dark.",
+        "scene": {
+          "mode": "slits"
+        }
+      },
+      {
+        "id": "fringes",
+        "title": "Fringe width.",
+        "body": "Scroll to change the colour from violet to red. Longer wavelengths spread the fringes out: $\\beta = \\lambda D/d$.",
+        "scene": {
+          "mode": "slits",
+          "sweep": true
+        }
+      },
+      {
+        "id": "diffraction",
+        "title": "Diffraction at a single slit.",
+        "body": "With one slit, the light spreads into a broad central band, twice as wide as the others, with fainter bands either side. The first dark band is at $y = \\lambda D/a$.",
+        "scene": {
+          "mode": "slits",
+          "slits": "one",
+          "a": 0.1
+        }
+      },
+      {
+        "id": "polarisation",
+        "title": "Polarisation.",
+        "body": "A polaroid passes only the part of the field along its axis. Scroll to turn the second polaroid: the light through both falls as $I = I_1\\cos^2\\theta$, to nothing when crossed.",
+        "scene": {
+          "mode": "polar"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Young's experiment. Change the wavelength, the slit separation, the slit width and the screen distance; the screen and the graph show $I(y)$ computed from the two waves' phase difference.",
+    "tasks": [
+      "Double the slit separation. What happens to the fringe width?",
+      "Change the wavelength from 450 nm to 650 nm. By what factor does $\\beta$ grow?",
+      "Cover one slit. What is left, and how wide is the central band?",
+      "Make the slits narrower. How many fringes fit inside the central band now? Check against $2d/a$."
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Conditions for interference",
+      "tex": "\\Delta = n\\lambda \\ \\text{(bright)}, \\qquad \\Delta = \\left(n + \\tfrac12\\right)\\lambda \\ \\text{(dark)}"
+    },
+    {
+      "name": "Fringe width",
+      "tex": "\\beta = \\dfrac{\\lambda D}{d}"
+    },
+    {
+      "name": "Intensity of two coherent waves",
+      "tex": "I = 4I_0\\cos^2\\dfrac{\\phi}{2}"
+    },
+    {
+      "name": "Single-slit minima",
+      "tex": "a\\sin\\theta = n\\lambda, \\quad n = \\pm1, \\pm2, \\dots"
+    },
+    {
+      "name": "Malus's law",
+      "tex": "I = I_0\\cos^2\\theta"
+    },
+    {
+      "name": "Brewster's law",
+      "tex": "\\tan i_B = n"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Two lamps make fringes",
+      "wrong": "Two identical bulbs side by side produce interference fringes.",
+      "right": "They are not coherent: their phase difference changes randomly, and the fringes wash out."
+    },
+    {
+      "kind": "trap",
+      "title": "Central maximum width",
+      "wrong": "In single-slit diffraction, all bright bands are the same width.",
+      "right": "The central maximum is twice as wide as the others."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "In Young's experiment, light of wavelength 600 nm passes through slits 0.50 mm apart onto a screen 1.0 m away. Find the fringe width.",
+      "given": [
+        "$\\lambda = 600\\times10^{-9}$ m",
+        "$d = 0.50\\times10^{-3}$ m",
+        "$D = 1.0$ m"
+      ],
+      "steps": [
+        {
+          "tex": "\\beta = \\dfrac{\\lambda D}{d}",
+          "why": "Fringe width for a double slit."
+        },
+        {
+          "tex": "\\beta = \\dfrac{600\\times10^{-9} \\times 1.0}{0.50\\times10^{-3}}",
+          "why": "All lengths in metres."
+        },
+        {
+          "tex": "\\beta = 1.2\\times10^{-3}\\ \\text{m} = 1.2\\ \\text{mm}",
+          "why": "Work it out."
+        }
+      ],
+      "answer": "$\\beta = 1.2$ mm."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the fringe width for light of 500 nm, slits 1.0 mm apart and a screen 2.0 m away, in mm.",
+      "answer": 1.0,
+      "unit": "mm",
+      "hint": "$\\beta = \\lambda D/d$.",
+      "solution": [
+        {
+          "tex": "\\beta = \\dfrac{500\\times10^{-9} \\times 2.0}{1.0\\times10^{-3}}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\beta = 1.0\\times10^{-3}\\ \\text{m} = 1.0\\ \\text{mm}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Unpolarised light passes through two polaroids whose axes are at 60°. What fraction of the original intensity gets through?",
+      "answer": 0.125,
+      "unit": "",
+      "hint": "The first polaroid passes half; then use Malus's law.",
+      "solution": [
+        {
+          "tex": "I_1 = \\tfrac12 I_0",
+          "why": "A polaroid passes half of unpolarised light."
+        },
+        {
+          "tex": "I_2 = I_1\\cos^2 60° = \\tfrac12 \\times \\tfrac14 I_0 = 0.125\\,I_0",
+          "why": "Malus's law."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Two sources are coherent if they have:",
+      "options": [
+        "the same amplitude",
+        "a constant phase difference",
+        "the same colour only",
+        "the same intensity"
+      ],
+      "answer": 1,
+      "explain": "Only then does the fringe pattern stay still."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The slit separation in Young's experiment is increased. The fringe width:",
+      "options": [
+        "increases",
+        "decreases",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": 1,
+      "explain": "$\\beta = \\lambda D/d$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Polarisation shows that light is:",
+      "options": [
+        "a longitudinal wave",
+        "a transverse wave",
+        "a stream of particles",
+        "both longitudinal and transverse"
+      ],
+      "answer": 1,
+      "explain": "Only transverse waves can be polarised."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In single-slit diffraction, the central bright band is:",
+      "options": [
+        "as wide as the others",
+        "twice as wide as the others",
+        "half as wide",
+        "absent"
+      ],
+      "answer": 1,
+      "explain": "It stretches between the first minima on either side."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Find Brewster's angle for glass of refractive index 1.5, in degrees.",
+      "answer": 56.3,
+      "unit": "°",
+      "explain": "$\\tan i_B = n = 1.5$, so $i_B \\approx 56.3°$."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Huygens: every point on a wavefront sends out wavelets; this explains reflection and refraction.",
+      "Coherent waves interfere: bright where the path difference is $n\\lambda$, dark where it is $(n + \\tfrac12)\\lambda$.",
+      "In Young's experiment the fringe width is $\\beta = \\lambda D/d$.",
+      "A single slit gives a wide central maximum with minima at $a\\sin\\theta = n\\lambda$. Polarisation proves light is transverse."
+    ],
+    "answer": "Light reflects from both the outer and the inner surface of the soap film, and the two reflections overlap. The inner one travels a little further, through the film and back. Where that extra path makes the waves of one colour arrive in step, that colour is bright; where it puts them out of step, it cancels. The film's thickness varies from place to place, so different colours survive in different places: the swirling bands you see."
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "cls": "11",
+  "slug": "units-and-measurement",
+  "status": "ready",
+  "sim": "measure",
+  "hook": {
+    "question": "How do you measure the distance to the Moon with a laser and a clock?",
+    "body": "Fire a laser at a mirror left on the Moon by astronauts and time the echo. It comes back in about 2.56 seconds. Light covers $3\\times10^8$ m every second, so the Moon is about $3.84\\times10^8$ m away. A clock and a known speed give you a distance. Every measurement in physics is like this: a number, a unit, and an honest statement of how precise it is."
+  },
+  "concept": {
+    "intro": "A laser pulse sent from the Earth to the Moon and back, drawn to scale and moving at the real speed of light.",
+    "steps": [
+      {
+        "id": "echo",
+        "title": "Measure a distance with a clock.",
+        "body": "Fire a laser pulse at a reflector on the Moon and time its return. Light covers $3\\times10^8$ m every second, so the echo time gives the distance: $d = ct/2$.",
+        "scene": {
+          "target": "moon",
+          "decimals": 2
+        }
+      },
+      {
+        "id": "base-units",
+        "title": "Two base units, one derived.",
+        "body": "This measurement uses two SI base units, the metre and the second. The speed of light, in m/s, is a derived unit built from them.",
+        "scene": {
+          "target": "moon",
+          "decimals": 2
+        }
+      },
+      {
+        "id": "dimensions",
+        "title": "Dimensions: what a quantity is made of.",
+        "body": "Speed has dimensions $[\\text{L T}^{-1}]$ and time $[\\text{T}]$. So $ct$ has dimensions $[\\text{L}]$: a length, as a distance must be.",
+        "scene": {
+          "target": "moon",
+          "decimals": 2
+        }
+      },
+      {
+        "id": "coarse",
+        "title": "A coarse clock, a rough answer.",
+        "body": "Read the clock to one decimal place: 2.6 s. That supports only two significant figures, so the Moon is $3.9\\times10^8$ m away, and no more precise than that.",
+        "scene": {
+          "target": "moon",
+          "decimals": 1
+        }
+      },
+      {
+        "id": "fine",
+        "title": "A better clock, more significant figures.",
+        "body": "Read it to four decimal places and the same measurement gives five significant figures. Precision comes from the instrument, not the arithmetic.",
+        "scene": {
+          "target": "moon",
+          "decimals": 4
+        }
+      },
+      {
+        "id": "satellite",
+        "title": "The same method, a nearer target.",
+        "body": "A geostationary satellite returns the echo in about a quarter of a second. The method, and the units, do not change.",
+        "scene": {
+          "target": "satellite",
+          "decimals": 4
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Time a light echo and turn it into a distance with $d = ct/2$. Choose how precisely the clock can be read and see how many significant figures the answer deserves.",
+    "tasks": [
+      "With the clock reading to 2 decimal places, how far is the Moon? How many significant figures should you quote?",
+      "Make the clock coarser, then finer. How does the uncertainty in the distance change?",
+      "Switch to the satellite. Why is a fine clock even more important for a near target?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Distance from an echo",
+      "tex": "d = \\dfrac{c\\,t}{2}",
+      "note": "$t$ is the time for the round trip, so the one-way distance uses half of it."
+    },
+    {
+      "name": "Dimensions of force",
+      "tex": "[F] = [\\text{M L T}^{-2}]",
+      "note": "From $F = ma$: mass × length ÷ time²."
+    },
+    {
+      "name": "Principle of homogeneity",
+      "tex": "[\\text{LHS}] = [\\text{RHS}]",
+      "note": "Only quantities with the same dimensions can be added, subtracted or equated."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Dimensionally correct means correct",
+      "wrong": "If the dimensions match, the equation must be right.",
+      "right": "Matching dimensions is necessary, not enough. $s = ut + at^2$ has correct dimensions but is wrong: it should be $\\tfrac12 at^2$.",
+      "why": "Pure numbers like $\\tfrac12$ or $2\\pi$ have no dimensions, so dimensional analysis cannot find them."
+    },
+    {
+      "kind": "trap",
+      "title": "Leading zeros",
+      "wrong": "0.00450 has six significant figures.",
+      "right": "It has three: 4, 5 and the final 0.",
+      "why": "Leading zeros only place the decimal point. Trailing zeros after a decimal point are significant."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A laser pulse sent to a reflector on the Moon returns after 2.56 s. How far away is the Moon?",
+      "given": [
+        "$t = 2.56$ s (there and back)",
+        "$c = 3.0\\times10^8$ m/s"
+      ],
+      "steps": [
+        {
+          "tex": "d = \\dfrac{c\\,t}{2}",
+          "why": "The light travels to the Moon and back, so the one-way trip takes half the time."
+        },
+        {
+          "tex": "d = \\dfrac{3.0\\times10^8 \\times 2.56}{2}",
+          "why": "Substitute in SI units."
+        },
+        {
+          "tex": "d = 3.84\\times10^8\\ \\text{m}",
+          "why": "Three significant figures, matching the data."
+        }
+      ],
+      "answer": "$d \\approx 3.84\\times10^8$ m, about 384 000 km."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A radar pulse reflected from an aircraft returns after $4.0\\times10^{-4}$ s. How far away is the aircraft, in km?",
+      "answer": 60,
+      "unit": "km",
+      "hint": "Radio waves travel at the speed of light. Remember the echo goes there and back.",
+      "solution": [
+        {
+          "tex": "d = \\dfrac{c\\,t}{2} = \\dfrac{3\\times10^8 \\times 4.0\\times10^{-4}}{2}",
+          "why": "Half the round-trip time."
+        },
+        {
+          "tex": "d = 6.0\\times10^4\\ \\text{m} = 60\\ \\text{km}",
+          "why": "Convert to kilometres."
+        }
+      ]
+    },
+    {
+      "prompt": "How many significant figures are there in 0.006032?",
+      "answer": 4,
+      "unit": "",
+      "hint": "Leading zeros do not count; zeros between non-zero digits do.",
+      "solution": [
+        {
+          "tex": "0.00\\underline{6032}",
+          "why": "The leading zeros only place the decimal point."
+        },
+        {
+          "tex": "6,\\ 0,\\ 3,\\ 2 \\Rightarrow 4",
+          "why": "The zero between 6 and 3 is significant."
+        }
+      ],
+      "tolerance": 0.01
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "What are the dimensions of energy?",
+      "options": [
+        "$[\\text{M L T}^{-2}]$",
+        "$[\\text{M L}^2\\text{T}^{-2}]$",
+        "$[\\text{M L}^2\\text{T}^{-1}]$",
+        "$[\\text{M L T}^{-1}]$"
+      ],
+      "answer": 1,
+      "explain": "Energy = force × distance: $[\\text{M L T}^{-2}] \\times [\\text{L}] = [\\text{M L}^2\\text{T}^{-2}]$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which of these is an SI base unit?",
+      "options": [
+        "newton",
+        "joule",
+        "kelvin",
+        "watt"
+      ],
+      "answer": 2,
+      "explain": "The kelvin is one of the seven base units; the others listed are derived."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What can dimensional analysis NOT tell you?",
+      "options": [
+        "Whether both sides have the same dimensions",
+        "Pure numbers such as $\\tfrac12$ or $2\\pi$",
+        "How a quantity depends on mass, length and time",
+        "How to convert between unit systems"
+      ],
+      "answer": 1,
+      "explain": "Pure numbers have no dimensions, so dimensional analysis cannot find them."
+    },
+    {
+      "type": "mcq",
+      "prompt": "How many significant figures are in $2.300\\times10^3$?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explain": "Trailing zeros after the decimal point are significant: 2, 3, 0, 0."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Add 4.237 m and 2.51 m and give the result to the correct number of decimal places.",
+      "answer": 6.75,
+      "unit": "m",
+      "explain": "In addition the result keeps as many decimal places as the least precise number: two. $6.747 \\to 6.75$ m.",
+      "tolerance": 0.0001
+    }
+  ],
+  "summary": {
+    "points": [
+      "Every physical quantity is a number times a unit. SI has seven base units; all others are derived from them.",
+      "Dimensions show what a quantity is made of, such as $[F] = [\\text{M L T}^{-2}]$.",
+      "Both sides of a valid equation must have the same dimensions, but matching dimensions do not prove an equation right.",
+      "Significant figures show how precise a measurement is. A result cannot be more precise than the data behind it."
+    ],
+    "answer": "Time the echo. A laser pulse sent to a reflector on the Moon comes back after about 2.56 s. Light travels at a known speed, so the distance there is $d = ct/2 = 3\\times10^8 \\times 1.28 \\approx 3.84\\times10^8$ m. Measuring a time precisely, with a known speed, measures a distance precisely: the same idea runs through all of measurement."
+  }
+}

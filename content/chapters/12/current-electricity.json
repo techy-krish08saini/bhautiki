@@ -1,0 +1,261 @@
+{
+  "cls": "12",
+  "slug": "current-electricity",
+  "status": "ready",
+  "sim": "circuit",
+  "hook": {
+    "question": "Electrons drift slowly, so why does a bulb glow the moment you switch it on?",
+    "body": "Electrons in a copper wire drift along at less than a millimetre per second. Yet a bulb lights the moment you flip the switch. The electrons already in the filament start moving at once, because the electric field that pushes them spreads through the circuit at nearly the speed of light."
+  },
+  "concept": {
+    "intro": "Circuits solved with Kirchhoff's rules, with dots flowing round each branch at a speed set by its current; and the inside of a wire, where electrons drift.",
+    "steps": [
+      {
+        "id": "current",
+        "title": "Current is the rate of flow of charge.",
+        "body": "A cell drives charge round the circuit. One ampere is one coulomb passing any point each second, and the same current flows all the way round a single loop.",
+        "scene": {
+          "mode": "single"
+        }
+      },
+      {
+        "id": "drift",
+        "title": "Electrons drift slowly.",
+        "body": "Inside the wire, free electrons dart about at random among the ions. Scroll to switch on a field: on top of their random motion they gain a slow, steady drift against it.",
+        "scene": {
+          "mode": "wire",
+          "ramp": "field"
+        }
+      },
+      {
+        "id": "ohm",
+        "title": "Ohm's law.",
+        "body": "Scroll to raise the cell's emf. The current rises in proportion: for a metal at fixed temperature $V = IR$, with $R$ constant.",
+        "scene": {
+          "mode": "single",
+          "ramp": "eps",
+          "r": 0
+        }
+      },
+      {
+        "id": "resistivity",
+        "title": "Resistivity belongs to the material.",
+        "body": "Stretch the resistor's wire to twice its length: its resistance doubles and the current falls. $R = \\rho L/A$, and $\\rho$ depends only on the material and its temperature.",
+        "scene": {
+          "mode": "single",
+          "ramp": "stretch",
+          "r": 0
+        }
+      },
+      {
+        "id": "emf",
+        "title": "EMF and internal resistance.",
+        "body": "Scroll to lower the external resistance. More current flows, and more voltage is lost inside the cell: the terminal voltage $V = \\varepsilon - Ir$ falls.",
+        "scene": {
+          "mode": "single",
+          "ramp": "load",
+          "r": 2
+        }
+      },
+      {
+        "id": "kirchhoff",
+        "title": "Kirchhoff's rules.",
+        "body": "At the junction the current splits: $I_1 = I_2 + I_3$, with more through the smaller resistor. Round each loop, the emf equals the sum of the $IR$ drops.",
+        "scene": {
+          "mode": "parallel"
+        }
+      },
+      {
+        "id": "wheatstone",
+        "title": "The Wheatstone bridge.",
+        "body": "Scroll to adjust $S$. When $P/Q = R/S$ the two midpoints sit at the same potential and the galvanometer reads zero.",
+        "scene": {
+          "mode": "bridge",
+          "ramp": "balance"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Three circuits on one board. Every current comes from Kirchhoff's rules: the junction rule at each node and Ohm's law in each branch, solved together.",
+    "tasks": [
+      "In the single loop, check that $\\varepsilon = I(R + r)$. What is the terminal voltage?",
+      "In series and parallel, set $R_2 = R_3$. How does the current split? Now make $R_2$ ten times smaller.",
+      "Balance the bridge. Then double $P$ and $Q$ together. Does it stay balanced?",
+      "Set $r = 0$. Does the terminal voltage still change as you change the circuit?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Current and drift velocity",
+      "tex": "I = \\dfrac{dQ}{dt} = neAv_d"
+    },
+    {
+      "name": "Ohm's law and resistivity",
+      "tex": "V = IR, \\qquad R = \\rho\\,\\dfrac{L}{A}"
+    },
+    {
+      "name": "Temperature dependence",
+      "tex": "\\rho_T = \\rho_0\\,[1 + \\alpha(T - T_0)]"
+    },
+    {
+      "name": "Cell with internal resistance",
+      "tex": "V = \\varepsilon - Ir"
+    },
+    {
+      "name": "Electric power",
+      "tex": "P = VI = I^2 R = \\dfrac{V^2}{R}"
+    },
+    {
+      "name": "Resistors in combination",
+      "tex": "R_{\\text{series}} = \\sum R_i, \\qquad \\dfrac{1}{R_{\\text{parallel}}} = \\sum \\dfrac{1}{R_i}"
+    },
+    {
+      "name": "Kirchhoff's rules",
+      "tex": "\\sum I_{\\text{in}} = \\sum I_{\\text{out}}, \\qquad \\sum \\Delta V = 0 \\text{ round a loop}"
+    },
+    {
+      "name": "Wheatstone bridge balance",
+      "tex": "\\dfrac{P}{Q} = \\dfrac{R}{S}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Current gets used up",
+      "wrong": "A bulb uses up some of the current, so less comes out than goes in.",
+      "right": "The same current flows in and out. The bulb converts electrical energy into heat and light; charge is not used up."
+    },
+    {
+      "kind": "trap",
+      "title": "Terminal voltage",
+      "wrong": "The voltage across a cell's terminals always equals its emf.",
+      "right": "Only when no current flows. With a current $I$, $V = \\varepsilon - Ir$."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A cell of emf 12 V and internal resistance 0.50 Ω is connected to a 5.5 Ω resistor. Find the current and the terminal voltage.",
+      "given": [
+        "$\\varepsilon = 12$ V",
+        "$r = 0.50$ Ω",
+        "$R = 5.5$ Ω"
+      ],
+      "steps": [
+        {
+          "tex": "I = \\dfrac{\\varepsilon}{R + r} = \\dfrac{12}{6.0} = 2.0\\ \\text{A}",
+          "why": "The internal resistance is in series with the load."
+        },
+        {
+          "tex": "V = \\varepsilon - Ir = 12 - 2.0 \\times 0.50 = 11\\ \\text{V}",
+          "why": "Some voltage is lost inside the cell."
+        },
+        {
+          "tex": "V = IR = 2.0 \\times 5.5 = 11\\ \\text{V}",
+          "why": "Check: the same answer across the resistor."
+        }
+      ],
+      "answer": "$I = 2.0$ A and the terminal voltage is 11 V."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the resistance of a copper wire 2.0 m long with a cross-section of 1.0 mm². The resistivity of copper is $1.7\\times10^{-8}$ Ω m.",
+      "answer": 0.034,
+      "unit": "Ω",
+      "hint": "$R = \\rho L/A$, with $A$ in m².",
+      "solution": [
+        {
+          "tex": "R = \\dfrac{1.7\\times10^{-8} \\times 2.0}{1.0\\times10^{-6}}",
+          "why": "Resistivity formula."
+        },
+        {
+          "tex": "R = 0.034\\ \\Omega",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Three 6.0 Ω resistors are connected in parallel. What is the combined resistance?",
+      "answer": 2.0,
+      "unit": "Ω",
+      "hint": "Reciprocals add in parallel.",
+      "solution": [
+        {
+          "tex": "\\dfrac1R = 3 \\times \\dfrac16 = \\dfrac12",
+          "why": "Work it out."
+        },
+        {
+          "tex": "R = 2.0\\ \\Omega",
+          "why": "Less than any single resistor."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Kirchhoff's junction rule follows from the conservation of:",
+      "options": [
+        "energy",
+        "charge",
+        "momentum",
+        "mass"
+      ],
+      "answer": 1,
+      "explain": "Charge cannot pile up at a junction."
+    },
+    {
+      "type": "mcq",
+      "prompt": "When a metal wire gets hotter, its resistance:",
+      "options": [
+        "increases",
+        "decreases",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": 0,
+      "explain": "Ions vibrate more and scatter the electrons more often."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A wire is stretched to twice its length, keeping its volume the same. Its resistance becomes:",
+      "options": [
+        "2 times",
+        "4 times",
+        "the same",
+        "half"
+      ],
+      "answer": 1,
+      "explain": "Length doubles and area halves, so $R = \\rho L/A$ goes up 4 times."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The power dissipated in a resistor is:",
+      "options": [
+        "$VI$",
+        "$V/I$",
+        "$I/V$",
+        "$V^2I$"
+      ],
+      "answer": 0,
+      "explain": "$P = VI = I^2R = V^2/R$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A bulb is rated 60 W at 240 V. What is its resistance when lit?",
+      "answer": 960,
+      "unit": "Ω",
+      "explain": "$R = V^2/P = 240^2/60 = 960$ Ω."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Current $I = neAv_d$: the drift speed is tiny, but the field acts everywhere at once.",
+      "Ohm's law $V = IR$, with $R = \\rho L/A$; for metals $\\rho$ rises with temperature.",
+      "A real cell has internal resistance: $V = \\varepsilon - Ir$. Power is $P = VI$.",
+      "Kirchhoff's rules (charge at junctions, energy round loops) solve any circuit; a balanced Wheatstone bridge has $P/Q = R/S$."
+    ],
+    "answer": "The electrons in the filament don't need to come from the switch. The wire is already full of free electrons. Closing the switch sets up an electric field throughout the circuit almost instantly, at nearly the speed of light, and every electron everywhere, including those in the filament, starts drifting at once. Each one moves slowly, but they all start together."
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "cls": "11",
+  "slug": "laws-of-motion",
+  "status": "ready",
+  "sim": "banking",
+  "hook": {
+    "question": "Why don't you slide off a banked road on a turn?",
+    "body": "On a flat road, only friction stops a turning car from sliding outward. Roads on bends are tilted. The tilt lets the push of the road, the normal force, lean toward the centre of the turn. At the right speed the car turns with no help from friction at all."
+  },
+  "concept": {
+    "intro": "A car going round a curve of radius 50 m. The forces on it are computed from Newton's laws for every speed, bank angle and road surface.",
+    "steps": [
+      {
+        "id": "inertia",
+        "title": "Nothing changes without a force.",
+        "body": "On a perfectly slippery flat road nothing can push the car sideways. It carries straight on, off the curve. That is inertia, Newton's first law.",
+        "scene": {
+          "theta": 0,
+          "mu": 0,
+          "speed": 15,
+          "friction": false,
+          "net": false
+        }
+      },
+      {
+        "id": "momentum",
+        "title": "Force changes momentum.",
+        "body": "Give the road some grip. Friction now pushes the car toward the centre, turning its momentum round the bend: $\\vec F = d\\vec p/dt$.",
+        "scene": {
+          "theta": 0,
+          "mu": 0.8,
+          "speed": 12,
+          "friction": true,
+          "net": true
+        }
+      },
+      {
+        "id": "pairs",
+        "title": "Forces come in pairs.",
+        "body": "The road pushes up on the car ($N$). The car pushes down on the road just as hard (dashed). The two forces act on different bodies, so they never cancel.",
+        "scene": {
+          "theta": 0,
+          "mu": 0.8,
+          "speed": 12,
+          "normal": true,
+          "reaction": true,
+          "friction": false,
+          "net": false
+        }
+      },
+      {
+        "id": "friction",
+        "title": "Friction has a limit.",
+        "body": "Static friction can only reach $\\mu_s N$. Take the curve too fast on a slippery road and the friction needed is more than the road can give: the car slides outward.",
+        "scene": {
+          "theta": 0,
+          "mu": 0.3,
+          "speed": 20
+        }
+      },
+      {
+        "id": "circular",
+        "title": "Turning needs a force toward the centre.",
+        "body": "Any body moving in a circle needs a net force toward the centre of size $mv^2/r$. Something must provide it.",
+        "scene": {
+          "theta": 0,
+          "mu": 0.8,
+          "speed": 15,
+          "friction": false,
+          "net": true
+        }
+      },
+      {
+        "id": "banking",
+        "title": "A tilted road provides it.",
+        "body": "Bank the road at 20°. The normal force now leans toward the centre, and at $v_0 = \\sqrt{rg\\tan\\theta}$ it supplies the whole $mv^2/r$ with no friction at all.",
+        "scene": {
+          "theta": 20,
+          "mu": 0,
+          "speed": "v0",
+          "weight": true,
+          "normal": true,
+          "friction": false,
+          "net": true
+        }
+      },
+      {
+        "id": "too-slow",
+        "title": "Too slow on a steep bank slides down.",
+        "body": "On a steeply banked, icy curve, a slow car has more inward push than it needs. Without friction to hold it, it slides down toward the inside.",
+        "scene": {
+          "theta": 30,
+          "mu": 0,
+          "speed": 4,
+          "weight": true,
+          "normal": true,
+          "friction": false,
+          "net": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Set the speed, radius, bank angle and grip. The forces are computed from $N\\cos\\theta - f\\sin\\theta = mg$ and $N\\sin\\theta + f\\cos\\theta = mv^2/r$; the car slides when the friction needed is more than $\\mu_s N$.",
+    "tasks": [
+      "With no friction ($\\mu_s = 0$) and a 15° bank, find the one speed at which the car holds its line.",
+      "On a flat road with $\\mu_s = 0.7$, what is the fastest the car can take a 50 m curve? Check against $v = \\sqrt{\\mu_s r g}$.",
+      "Turn on the graph. Where does the friction needed cross zero? What does a negative value mean?",
+      "Make the curve twice as wide. How does the safe speed change?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Newton's second law",
+      "tex": "\\vec F = \\dfrac{d\\vec p}{dt} = m\\vec a"
+    },
+    {
+      "name": "Impulse",
+      "tex": "\\vec J = \\vec F\\,\\Delta t = \\Delta \\vec p",
+      "note": "A long, gentle stop needs a smaller force than a short, sharp one."
+    },
+    {
+      "name": "Friction",
+      "tex": "f_s \\le \\mu_s N, \\qquad f_k = \\mu_k N"
+    },
+    {
+      "name": "Centripetal force",
+      "tex": "F = \\dfrac{mv^2}{r}"
+    },
+    {
+      "name": "Banked road, no friction needed",
+      "tex": "v_0 = \\sqrt{r g \\tan\\theta}"
+    },
+    {
+      "name": "Banked road, maximum speed with friction",
+      "tex": "v_{\\max} = \\sqrt{\\dfrac{r g\\,(\\mu_s + \\tan\\theta)}{1 - \\mu_s \\tan\\theta}}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Action and reaction cancel",
+      "wrong": "Action and reaction are equal and opposite, so they cancel and nothing can ever move.",
+      "right": "They act on different bodies. Each body moves according to the forces on it alone."
+    },
+    {
+      "kind": "trap",
+      "title": "Centrifugal force",
+      "wrong": "A turning car is pushed outward by a centrifugal force.",
+      "right": "Seen from the ground, there is no outward force. The car tends to go straight, and the road must push it inward.",
+      "why": "Centrifugal force appears only when you describe motion from inside the turning car, an accelerating frame."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A curve of radius 100 m is banked at 10°. At what speed can a car take it with no friction at all?",
+      "given": [
+        "$r = 100$ m",
+        "$\\theta = 10°$",
+        "$g = 9.8$ m/s²"
+      ],
+      "steps": [
+        {
+          "tex": "N\\cos\\theta = mg, \\qquad N\\sin\\theta = \\dfrac{mv^2}{r}",
+          "why": "Vertically the forces balance; horizontally the normal force supplies the centripetal force."
+        },
+        {
+          "tex": "\\tan\\theta = \\dfrac{v^2}{rg} \\Rightarrow v = \\sqrt{rg\\tan\\theta}",
+          "why": "Divide the two equations."
+        },
+        {
+          "tex": "v = \\sqrt{100 \\times 9.8 \\times 0.176} = 13.1\\ \\text{m/s}",
+          "why": "$\\tan 10° = 0.176$."
+        }
+      ],
+      "answer": "$v \\approx 13.1$ m/s, about 47 km/h. At this speed the road alone turns the car."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A 1000 kg car rounds a flat curve of radius 50 m at 10 m/s. How much friction force must the road provide?",
+      "answer": 2000,
+      "unit": "N",
+      "hint": "Friction is the only horizontal force, so it is the centripetal force.",
+      "solution": [
+        {
+          "tex": "f = \\dfrac{mv^2}{r} = \\dfrac{1000 \\times 100}{50}",
+          "why": "Centripetal force."
+        },
+        {
+          "tex": "f = 2000\\ \\text{N}",
+          "why": "About a fifth of the car's weight."
+        }
+      ]
+    },
+    {
+      "prompt": "A 0.15 kg cricket ball moving at 20 m/s is caught and stopped in 0.05 s. Find the average force on the hands.",
+      "answer": 60,
+      "unit": "N",
+      "hint": "Force = change in momentum ÷ time.",
+      "solution": [
+        {
+          "tex": "\\Delta p = 0.15 \\times 20 = 3.0\\ \\text{kg m/s}",
+          "why": "Momentum goes from $mv$ to zero."
+        },
+        {
+          "tex": "F = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{3.0}{0.05} = 60\\ \\text{N}",
+          "why": "Pulling the hands back makes $\\Delta t$ longer and $F$ smaller."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Passengers lurch forward when a bus brakes suddenly. This is because of:",
+      "options": [
+        "inertia",
+        "friction",
+        "gravity",
+        "the reaction force"
+      ],
+      "answer": 0,
+      "explain": "Their bodies tend to keep moving at the old speed: Newton's first law."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Action and reaction forces:",
+      "options": [
+        "act on the same body",
+        "act on different bodies",
+        "always cancel each other",
+        "are unequal"
+      ],
+      "answer": 1,
+      "explain": "They are equal and opposite but act on different bodies, so they never cancel."
+    },
+    {
+      "type": "mcq",
+      "prompt": "On a frictionless banked curve, the centripetal force comes from:",
+      "options": [
+        "the weight of the car",
+        "the horizontal part of the normal force",
+        "friction",
+        "the engine"
+      ],
+      "answer": 1,
+      "explain": "The tilted road's normal force has a component toward the centre."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Impulse is equal to:",
+      "options": [
+        "the change in momentum",
+        "force × distance",
+        "the change in kinetic energy",
+        "mass × acceleration"
+      ],
+      "answer": 0,
+      "explain": "$\\vec J = \\vec F\\,\\Delta t = \\Delta\\vec p$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A 5.0 kg block rests on a floor with $\\mu_s = 0.40$. What is the smallest horizontal force that will start it moving? Take $g = 9.8$ m/s².",
+      "answer": 19.6,
+      "unit": "N",
+      "explain": "$F = \\mu_s N = \\mu_s mg = 0.40 \\times 5.0 \\times 9.8 = 19.6$ N."
+    }
+  ],
+  "summary": {
+    "points": [
+      "First law: without a net force, velocity does not change.",
+      "Second law: $\\vec F = d\\vec p/dt = m\\vec a$. Impulse $\\vec F\\Delta t$ equals the change in momentum.",
+      "Third law: forces come in equal and opposite pairs acting on different bodies.",
+      "Static friction can reach $\\mu_s N$. Circular motion needs a net inward force $mv^2/r$, which a banked road can supply."
+    ],
+    "answer": "On a bend the car needs a force toward the centre, $mv^2/r$. On a flat road only friction can supply it, and on a wet road friction may not be enough. A banked road tilts the normal force inward, so part of the road's push turns the car. At $v = \\sqrt{rg\\tan\\theta}$ no friction is needed at all; at other speeds friction only has to make up the difference."
+  }
+}

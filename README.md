@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bhautiki
 
-## Getting Started
-
-First, run the development server:
+Physics for CBSE Class 11 and 12. Each NCERT chapter is taught through a 3D
+scene and an interactive lab computed from the real formulas.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # physics models + every chapter file
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind 4 ·
+React Three Fiber + drei · GSAP ScrollTrigger + Lenis · Zustand · KaTeX · Zod.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/                      routes: / (landing), /chapters, /chapters/[cls]/[slug], /kit
+components/ui/            Slider, FormulaCard, Derivation, LiveGraph, QuickCheck, TryIt …
+components/scenes/        SceneCanvas, PinnedScene, VectorArrow, Axes, Label3D
+components/simulations/   one folder per simulation + registry.tsx
+components/chapter/       the chapter template (sections, sidebar)
+content/syllabus.ts       the 28 chapters: number, title, hook question, study time
+content/chapters/         one JSON file per chapter, and its schema
+lib/                      tokens, motion, device tier, sim store, progress store
+```
 
-## Learn More
+The design kit at `/kit` shows every component and token.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a chapter
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+A chapter is one JSON file. No code changes are needed unless it needs a new
+simulation.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create `content/chapters/<class>/<slug>.json`. The slug must match
+   `content/syllabus.ts`, e.g. `content/chapters/11/waves.json`.
+2. Copy the shape of `content/chapters/11/oscillations.json`. The full
+   specification, with comments, is `content/chapters/schema.ts`.
+3. Start with `"status": "outline"`. Empty sections show as "to be written".
+   Switch to `"ready"` when every section is filled. The schema then requires
+   at least 3 concept steps, 1 formula, 2 mistakes, 1 solved example,
+   1 practice problem, 5 quiz questions (one numerical), 3 summary points
+   and an answer to the hook question.
+4. Run `npm test`. It checks the schema, the file name, the simulation id and
+   that every piece of maths renders.
 
-## Deploy on Vercel
+### Writing content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Maths goes inline as `$v = u + at$`, display maths as `$$…$$`, bold as `**…**`.
+- In JSON, double every backslash: `"$\\theta$"`, `"\\dfrac{m}{k}"`.
+- Write like a teacher: short sentences, one idea each. No filler.
+- The page has seven sections in this order. Each JSON key fills one:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| § | Section | JSON key | Notes |
+|---|---|---|---|
+| 1 | The question | `hook` | A real-life question. It is answered again in `summary.answer`. |
+| 2 | Concept | `concept.steps` | Each step is one idea. `scene` sets what the 3D scene shows (see below). |
+| 3 | Lab | `sim`, `lab.tasks` | Tasks guide the student: "Double the mass. What happens to $T$?" |
+| 4 | Formulas | `formulas` | Hidden until the lab is used. Add a `derivation` where it helps. |
+| 5 | Mistakes | `mistakes` | State the wrong idea plainly, then the right one. `kind: "trap"` for exam traps. |
+| 6 | Practice | `solved`, `practice` | Solved examples show every step. Practice answers are checked within 2 % (`tolerance`). |
+| 7 | Quick check | `quiz`, `summary` | Four MCQs and one numerical. `answer` is the index of the right option, from 0. |
+
+### Concept steps and the scene
+
+`"sim": "spring"` picks a simulation from `components/simulations/registry.tsx`.
+Each concept step's `scene` object sets that simulation's state while the step
+is on screen. The keys each simulation accepts are documented at the top of its
+`Concept.tsx`. For example, the spring accepts `mode` (`rest`, `pull`,
+`release`), `mass`, `k`, `amplitude`, `velocity`, `force`.
+
+## Adding a simulation
+
+1. Create `components/simulations/<id>/`:
+   - `model.ts`: the physics as pure functions. Comment each formula with its
+     units. Add `model.test.ts` checking it against known results.
+   - `Scene.tsx`: the 3D view, with a 2D fallback for devices without WebGL.
+   - `Lab.tsx`: sliders, layers, readouts and graphs, using `createSimStore`
+     and `useSimLoop`. Wrap it in `<LabFrame>`.
+   - `Concept.tsx`: the scroll-driven scene; document its `scene` keys at the top.
+2. Add the id to `components/simulations/ids.ts` and register it in `registry.tsx`.
+
+Rules: every simulation computes from the real equations, has at least two
+variables to change, has play/pause, slow motion and reset, and shows the
+live formula with the student's numbers.
+
+## Accessibility and performance
+
+- `prefers-reduced-motion`: scroll sequences show fixed diagrams; smooth scrolling is off.
+- Every slider has a label, unit and spoken value. Labs work from the keyboard:
+  Space pauses, S slows time, R resets. On chapter pages, `[` and `]` move between sections.
+- 3D scenes are code-split per chapter, pause when off screen, and lower
+  their pixel ratio when frames drop. Phones get a lower quality tier.
+- Progress is stored in the browser (localStorage). There are no accounts.

@@ -1,0 +1,381 @@
+{
+  "cls": "12",
+  "slug": "ray-optics-and-optical-instruments",
+  "status": "ready",
+  "sim": "optics",
+  "hook": {
+    "question": "How does a magnifying glass make small print look bigger?",
+    "body": "Hold a magnifying glass close over a page and the letters grow. Lift it a little higher and they grow more. Lift it too far and suddenly the words are upside down. The glass has not changed. What has changed is where the image forms."
+  },
+  "concept": {
+    "intro": "Lenses and mirrors, side on, with light travelling left to right. The rays and images are computed from the lens and mirror formulas.",
+    "steps": [
+      {
+        "id": "focus",
+        "title": "A convex lens brings light to a point.",
+        "body": "Rays arriving parallel to the axis bend at the lens and meet at one point, the **principal focus** $F′$. Its distance from the lens is the **focal length** $f$.",
+        "scene": {
+          "element": "convex-lens",
+          "rays": "parallel",
+          "f": 15
+        }
+      },
+      {
+        "id": "diverge",
+        "title": "A concave lens spreads it out.",
+        "body": "Parallel rays leave a concave lens spreading apart, as if they came from a focus on the near side. The dashed lines trace them back to it.",
+        "scene": {
+          "element": "concave-lens",
+          "rays": "parallel",
+          "f": 15
+        }
+      },
+      {
+        "id": "three-rays",
+        "title": "Three rays find any image.",
+        "body": "From the tip of the object: a ray parallel to the axis passes through $F′$; a ray through the centre goes straight on; a ray through $F$ comes out parallel. Where they meet is the image of the tip.",
+        "scene": {
+          "element": "convex-lens",
+          "u": 40,
+          "f": 15
+        }
+      },
+      {
+        "id": "beyond-2f",
+        "title": "Far away: small, upside down, real.",
+        "body": "With the object beyond $2F$, the image forms between $F′$ and $2F′$: **real**, **inverted** and **diminished**. Real means the light actually meets there; you could catch it on a screen. This is how a camera works.",
+        "scene": {
+          "element": "convex-lens",
+          "u": 45,
+          "f": 15
+        }
+      },
+      {
+        "id": "between",
+        "title": "Closer: the image grows.",
+        "body": "Move the object between $F$ and $2F$. The image moves out beyond $2F′$ and becomes **magnified**, still real and inverted. A projector works this way.",
+        "scene": {
+          "element": "convex-lens",
+          "u": 22,
+          "f": 15
+        }
+      },
+      {
+        "id": "inside-f",
+        "title": "Inside F: a magnifying glass.",
+        "body": "Bring the object closer than $F$. Now the rays leave the lens spreading apart and never meet. Traced back, they seem to come from a larger, **upright** image on the same side as the object. It is **virtual**: your eye sees it, but no screen could catch it.",
+        "scene": {
+          "element": "convex-lens",
+          "u": 9,
+          "f": 15
+        }
+      },
+      {
+        "id": "concave-mirror",
+        "title": "Mirrors follow the same rules.",
+        "body": "A concave mirror reflects parallel rays through its focus, in front of it. With the object beyond $C$, the image is real, inverted and diminished, just like the lens.",
+        "scene": {
+          "element": "concave-mirror",
+          "u": 40,
+          "f": 12
+        }
+      },
+      {
+        "id": "convex-mirror",
+        "title": "A convex mirror shrinks everything.",
+        "body": "A convex mirror always gives a virtual, upright, smaller image. It shows a wide view in a small space, which is why vehicles use it as a rear-view mirror.",
+        "scene": {
+          "element": "convex-mirror",
+          "u": 30,
+          "f": 15
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Every ray and the image are recalculated as you move the object. Press Play to send light along the rays.",
+    "tasks": [
+      "With the convex lens, find the object distance where the image is the same size as the object. Where is it?",
+      "Move the object slowly toward $F$. What happens to the image distance? Look at the graph.",
+      "Move the object inside $F$. Describe the image. This is the magnifying glass.",
+      "Switch to the concave lens. Can you find any position that gives a real image?",
+      "Switch to the concave mirror and repeat the first task. Where is the same-size image now?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Mirror formula",
+      "tex": "\\dfrac1v + \\dfrac1u = \\dfrac1f, \\qquad f = \\dfrac R2, \\qquad m = -\\dfrac vu",
+      "note": "Cartesian sign convention: measure from the pole; distances in the direction of the incident light are positive. For a real object, $u < 0$. Concave mirror $f < 0$, convex $f > 0$."
+    },
+    {
+      "name": "Snell's law of refraction",
+      "tex": "n_1 \\sin i = n_2 \\sin r, \\qquad n_{21} = \\dfrac{n_2}{n_1} = \\dfrac{v_1}{v_2}",
+      "note": "Light bends toward the normal when it enters a denser (higher $n$) medium."
+    },
+    {
+      "name": "Apparent depth",
+      "tex": "\\dfrac{\\text{real depth}}{\\text{apparent depth}} = n",
+      "note": "Why a pool looks shallower, and why a straw in water looks bent upward."
+    },
+    {
+      "name": "Total internal reflection",
+      "tex": "\\sin i_c = \\dfrac{1}{n}",
+      "note": "Going from a denser medium into air, any angle of incidence above $i_c$ reflects completely. Used in optical fibres and prisms."
+    },
+    {
+      "name": "Lens formula and magnification",
+      "tex": "\\dfrac1v - \\dfrac1u = \\dfrac1f, \\qquad m = \\dfrac{h'}{h} = \\dfrac vu",
+      "note": "Convex lens $f > 0$, concave lens $f < 0$. Negative $m$ means inverted.",
+      "derivation": {
+        "title": "from similar triangles (convex lens, real image)",
+        "steps": [
+          {
+            "tex": "\\dfrac{h'}{h} = \\dfrac{v}{-u}",
+            "why": "The ray through the optical centre goes straight: object and image triangles are similar. Sizes as lengths, $h'$ below the axis."
+          },
+          {
+            "tex": "\\dfrac{h'}{h} = \\dfrac{v - f}{f}",
+            "why": "The ray through $F′$: the triangle under the lens and the image triangle beyond $F′$ are similar."
+          },
+          {
+            "tex": "\\dfrac{v}{-u} = \\dfrac{v - f}{f}",
+            "why": "Equate the two ratios."
+          },
+          {
+            "tex": "vf = -uv + uf \\;\\Rightarrow\\; \\dfrac1v - \\dfrac1u = \\dfrac1f",
+            "why": "Cross-multiply and divide by $uvf$."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lens maker's formula",
+      "tex": "\\dfrac1f = (n - 1)\\left(\\dfrac1{R_1} - \\dfrac1{R_2}\\right)",
+      "note": "$n$ is the refractive index of the lens relative to the surrounding medium."
+    },
+    {
+      "name": "Power of a lens",
+      "tex": "P = \\dfrac1f\\ (f \\text{ in metres}), \\qquad P = P_1 + P_2 + \\dots",
+      "note": "Unit: dioptre (D). Convex lenses have positive power, concave negative. Lenses in contact add their powers."
+    },
+    {
+      "name": "Simple microscope (magnifying glass)",
+      "tex": "m = 1 + \\dfrac{D}{f}\\ \\ (\\text{image at } D), \\qquad m = \\dfrac{D}{f}\\ \\ (\\text{image at infinity})",
+      "note": "$D = 25$ cm, the near point. A shorter focal length gives more magnification."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Half a lens, half an image",
+      "wrong": "Covering the lower half of a lens removes the lower half of the image.",
+      "right": "The whole image still forms, only dimmer.",
+      "why": "Every part of the lens receives light from every point of the object. Covering half just lets less light through."
+    },
+    {
+      "kind": "mistake",
+      "title": "Virtual images cannot be seen",
+      "wrong": "A virtual image is not really there, so you cannot see it.",
+      "right": "You see virtual images every day, in a plane mirror or a magnifying glass. You just cannot catch them on a screen.",
+      "why": "Your eye's lens forms a real image on the retina from the diverging rays."
+    },
+    {
+      "kind": "trap",
+      "title": "Lens vs mirror formula",
+      "wrong": "Using $\\frac1v + \\frac1u = \\frac1f$ for a lens.",
+      "right": "Lens: $\\frac1v - \\frac1u = \\frac1f$, $m = v/u$. Mirror: $\\frac1v + \\frac1u = \\frac1f$, $m = -v/u$.",
+      "why": "A mirror sends light back, so the sign convention treats its image distance differently."
+    },
+    {
+      "kind": "trap",
+      "title": "Signs for a concave mirror",
+      "wrong": "A concave mirror of focal length 15 cm: $f = +15$ cm.",
+      "right": "$f = -15$ cm. The focus is in front of the mirror, against the incident light.",
+      "why": "Under the Cartesian convention, distances measured against the incident light are negative."
+    },
+    {
+      "kind": "trap",
+      "title": "Power needs metres",
+      "wrong": "A lens of focal length 25 cm has power $1/25 = 0.04$ D.",
+      "right": "$P = 1/0.25\\ \\text{m} = +4$ D.",
+      "why": "The dioptre is defined as m⁻¹."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A 2 cm tall object is placed 30 cm in front of a convex lens of focal length 20 cm. Find the position, size and nature of the image.",
+      "given": [
+        "$u = -30$ cm",
+        "$f = +20$ cm",
+        "$h = 2$ cm"
+      ],
+      "steps": [
+        {
+          "tex": "\\dfrac1v = \\dfrac1f + \\dfrac1u = \\dfrac1{20} - \\dfrac1{30}",
+          "why": "Lens formula, rearranged."
+        },
+        {
+          "tex": "\\dfrac1v = \\dfrac{3 - 2}{60} = \\dfrac1{60} \\;\\Rightarrow\\; v = +60\\ \\text{cm}",
+          "why": "Positive: behind the lens, so real."
+        },
+        {
+          "tex": "m = \\dfrac vu = \\dfrac{60}{-30} = -2",
+          "why": "Negative: inverted."
+        },
+        {
+          "tex": "h' = m h = -2 \\times 2 = -4\\ \\text{cm}",
+          "why": "Twice as tall, upside down."
+        }
+      ],
+      "answer": "A real, inverted image 4 cm tall, 60 cm behind the lens."
+    },
+    {
+      "prompt": "An object is placed 10 cm in front of a concave mirror of focal length 15 cm. Find the position and nature of the image.",
+      "given": [
+        "$u = -10$ cm",
+        "$f = -15$ cm"
+      ],
+      "steps": [
+        {
+          "tex": "\\dfrac1v = \\dfrac1f - \\dfrac1u = -\\dfrac1{15} + \\dfrac1{10}",
+          "why": "Mirror formula, rearranged."
+        },
+        {
+          "tex": "\\dfrac1v = \\dfrac{-2 + 3}{30} = \\dfrac1{30} \\;\\Rightarrow\\; v = +30\\ \\text{cm}",
+          "why": "Positive: behind the mirror, so virtual."
+        },
+        {
+          "tex": "m = -\\dfrac vu = -\\dfrac{30}{-10} = +3",
+          "why": "Positive: erect, three times larger."
+        }
+      ],
+      "answer": "A virtual, erect image, 3 times magnified, 30 cm behind the mirror. This is how a shaving mirror works."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A convex lens of focal length 10 cm is used as a magnifying glass. The object is 6 cm from the lens. What is the magnification?",
+      "given": [
+        "$f = +10$ cm",
+        "$u = -6$ cm"
+      ],
+      "answer": 2.5,
+      "unit": "",
+      "hint": "Find $v$ with the lens formula first; expect it to be negative.",
+      "solution": [
+        {
+          "tex": "\\dfrac1v = \\dfrac1{10} - \\dfrac16 = \\dfrac{3 - 5}{30} = -\\dfrac{1}{15}",
+          "why": "Lens formula."
+        },
+        {
+          "tex": "v = -15\\ \\text{cm}",
+          "why": "Negative: on the object side, so virtual."
+        },
+        {
+          "tex": "m = \\dfrac vu = \\dfrac{-15}{-6} = 2.5",
+          "why": "Upright and 2.5 times larger."
+        }
+      ]
+    },
+    {
+      "prompt": "What is the power of a concave lens of focal length 25 cm?",
+      "answer": -4,
+      "unit": "D",
+      "hint": "Concave lens: $f$ is negative. Convert to metres.",
+      "solution": [
+        {
+          "tex": "f = -25\\ \\text{cm} = -0.25\\ \\text{m}",
+          "why": "Sign convention and SI units."
+        },
+        {
+          "tex": "P = \\dfrac1f = \\dfrac{1}{-0.25} = -4\\ \\text{D}",
+          "why": "Negative power: a diverging lens."
+        }
+      ]
+    },
+    {
+      "prompt": "Find the critical angle for light going from glass (n = 1.5) into air, in degrees.",
+      "answer": 41.8,
+      "unit": "°",
+      "hint": "$\\sin i_c = 1/n$.",
+      "solution": [
+        {
+          "tex": "\\sin i_c = \\dfrac{1}{1.5} = 0.667",
+          "why": "Critical angle condition."
+        },
+        {
+          "tex": "i_c = \\sin^{-1}(0.667) \\approx 41.8^\\circ",
+          "why": "Use your calculator in degree mode."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The image formed by a convex mirror is always:",
+      "options": [
+        "real and inverted",
+        "virtual, erect and diminished",
+        "virtual and magnified",
+        "real and magnified"
+      ],
+      "answer": 1,
+      "explain": "Whatever the object distance, a convex mirror gives a virtual, upright, smaller image."
+    },
+    {
+      "type": "mcq",
+      "prompt": "An object is placed at 2F of a convex lens. The image is formed:",
+      "options": [
+        "at F′",
+        "between F′ and 2F′",
+        "at 2F′, same size and inverted",
+        "at infinity"
+      ],
+      "answer": 2,
+      "explain": "$u = -2f$ gives $v = +2f$ and $m = -1$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The lower half of a convex lens is covered with black paper. The image:",
+      "options": [
+        "loses its lower half",
+        "is complete but dimmer",
+        "disappears",
+        "moves closer to the lens"
+      ],
+      "answer": 1,
+      "explain": "Every part of the lens forms the whole image; covering half lets in half the light."
+    },
+    {
+      "type": "mcq",
+      "prompt": "To use a convex lens as a magnifying glass, the object must be placed:",
+      "options": [
+        "beyond 2F",
+        "at 2F",
+        "between F and 2F",
+        "between F and the lens"
+      ],
+      "answer": 3,
+      "explain": "Only inside $F$ does a convex lens give an upright, magnified, virtual image."
+    },
+    {
+      "type": "numerical",
+      "prompt": "An object is 20 cm in front of a concave mirror of focal length 10 cm. How far from the mirror is the image, in cm?",
+      "answer": 20,
+      "unit": "cm",
+      "explain": "$\\frac1v = -\\frac1{10} + \\frac1{20} = -\\frac1{20}$, so $v = -20$ cm: 20 cm in front of the mirror, at $C$. Real, inverted, same size."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Use the Cartesian sign convention: measure from the pole or optical centre, with the incident light travelling in the positive direction.",
+      "Mirror: $\\frac1v + \\frac1u = \\frac1f$, $m = -v/u$. Lens: $\\frac1v - \\frac1u = \\frac1f$, $m = v/u$. $P = 1/f$ in dioptres.",
+      "Real images form where light actually meets and can be caught on a screen; virtual images can only be seen.",
+      "A convex lens gives a real, inverted image for objects beyond $F$, and a virtual, upright, magnified image inside $F$.",
+      "Refraction follows $n_1\\sin i = n_2\\sin r$; beyond the critical angle, $\\sin i_c = 1/n$, light is totally internally reflected."
+    ],
+    "answer": "A magnifying glass is a convex lens, and you hold the print closer to it than its focal length. Light from each letter leaves the lens spreading out, as if it came from a point further away and further from the axis. Your eye traces the rays back and sees an upright, virtual image larger than the print: for $f = 10$ cm and the page 6 cm away, 2.5 times larger. Lift the lens beyond its focal length and the image becomes real and upside down, which is the flip you see."
+  }
+}

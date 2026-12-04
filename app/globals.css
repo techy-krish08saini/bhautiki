@@ -1,26 +1,462 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Bhautiki design tokens
+   Four colours only. Every neutral is a mix of ink and paper.
+   Keep the hex values in sync with lib/tokens.ts (used by the 3D scenes).
+   ------------------------------------------------------------------ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The four colours */
+  --ink: #12151c;
+  --paper: #f3eee4;
+  --vermilion: #e2492f;
+  --cobalt: #3e7cb1;
+
+  /* Light theme roles */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-muted: color-mix(in oklab, var(--ink) 72%, var(--paper));
+  --fg-faint: color-mix(in oklab, var(--ink) 60%, var(--paper));
+  --rule: color-mix(in oklab, var(--ink) 14%, var(--paper));
+  --rule-strong: color-mix(in oklab, var(--ink) 38%, var(--paper));
+  --surface: color-mix(in oklab, var(--ink) 4%, var(--paper));
+  --accent: var(--vermilion);
+  --accent-text: color-mix(in oklab, var(--vermilion) 76%, var(--ink));
+  --second: var(--cobalt);
+  --second-text: color-mix(in oklab, var(--cobalt) 78%, var(--ink));
+
+  /* Scene plates are tinted glass over the starfield */
+  --plate: var(--ink);
+  --plate-fg: var(--paper);
+  --plate-muted: color-mix(in oklab, var(--paper) 62%, var(--ink));
+  --plate-rule: color-mix(in oklab, var(--paper) 16%, var(--ink));
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: color-mix(in oklab, var(--ink) 94%, var(--paper));
+  --fg: var(--paper);
+  --fg-muted: color-mix(in oklab, var(--paper) 72%, var(--ink));
+  --fg-faint: color-mix(in oklab, var(--paper) 60%, var(--ink));
+  --rule: color-mix(in oklab, var(--paper) 13%, var(--ink));
+  --rule-strong: color-mix(in oklab, var(--paper) 34%, var(--ink));
+  --surface: color-mix(in oklab, var(--ink) 86%, var(--paper));
+  --accent-text: color-mix(in oklab, var(--vermilion) 82%, var(--paper));
+  --second-text: color-mix(in oklab, var(--cobalt) 66%, var(--paper));
+  /* Plates sit slightly darker than the page in dark mode */
+  --plate: var(--ink);
+  color-scheme: dark;
+}
+
+/* Remove Tailwind's default palette and rounded corners: only our tokens exist. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --radius-xs: 2px;
+
+  /* Type scale (ratio ~1.333, fluid at the top end) */
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-h5: 1.375rem;
+  --text-h5--line-height: 1.3;
+  --text-h4: clamp(1.5rem, 1.25rem + 0.8vw, 1.75rem);
+  --text-h4--line-height: 1.2;
+  --text-h3: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  --text-h3--line-height: 1.12;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h2: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-display: clamp(3.5rem, 1.8rem + 6.8vw, 7rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.03em;
+
+  /* Easing: power3.out and expo.out, matching lib/motion.ts */
+  --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-vermilion: var(--vermilion);
+  --color-cobalt: var(--cobalt);
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-faint: var(--fg-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-second: var(--second);
+  --color-second-text: var(--second-text);
+  --color-plate: var(--plate);
+  --color-plate-fg: var(--plate-fg);
+  --color-plate-muted: var(--plate-muted);
+  --color-plate-rule: var(--plate-rule);
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------------- Base ---------------- */
+
+@layer base {
+  html {
+    /* The starfield (components/layout/Starfield.tsx) sits behind everything. */
+    background: var(--ink);
+    color: var(--fg);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .katex {
+    font-size: 1.12em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Display maths aligns left, like the rest of the editorial layout. Outside any
+   @layer on purpose: KaTeX's stylesheet is unlayered, and unlayered rules always
+   beat layered ones. */
+html .katex-display,
+html .katex-display > .katex {
+  text-align: left;
+}
+
+/* ---------------- Utilities ---------------- */
+
+/* Small-caps style label used across the site */
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Numbers and units */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* 12-column editorial grid with fixed gutters */
+@utility editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  /* Let columns shrink below their content (long maths scrolls inside instead) */
+  & > * {
+    min-width: 0;
+  }
+}
+
+@utility page-x {
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+
+/* ---------------- Grain ---------------- */
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-theme="dark"] .grain {
+  /* The starfield already has texture; keep the grain barely there. */
+  opacity: 0.025;
+}
+
+/* ---------------- Range slider ---------------- */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  --fill: 50%;
+}
+.range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--fg) 0,
+    var(--fg) var(--fill),
+    var(--rule-strong) var(--fill)
+  );
+}
+.range::-moz-range-track {
+  height: 1px;
+  background: var(--rule-strong);
+}
+.range::-moz-range-progress {
+  height: 1px;
+  background: var(--fg);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5.5px;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  transform: rotate(45deg);
+  transition: background 0.2s var(--ease-out-3);
+}
+.range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1.5px solid var(--fg);
+  transform: rotate(45deg);
+}
+.range:hover::-webkit-slider-thumb,
+.range:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.range:hover::-moz-range-thumb,
+.range:focus-visible::-moz-range-thumb {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.range:focus-visible {
+  outline-offset: 4px;
+}
+
+/* On plates (ink background) controls invert */
+.on-plate .range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--plate-fg) 0,
+    var(--plate-fg) var(--fill),
+    var(--plate-rule) var(--fill)
+  );
+}
+
+/* ---------------- Reveal ---------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.7s var(--ease-out-3),
+    transform 0.7s var(--ease-out-3);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------- Landing text reveals ---------------- */
+
+.reveal-lines > * {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.35s var(--ease-out-3),
+    transform 0.35s var(--ease-out-3);
+}
+.reveal-lines[data-active="true"] > * {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.9s;
+}
+.reveal-lines[data-active="true"] > :nth-child(2) { transition-delay: 0.08s; }
+.reveal-lines[data-active="true"] > :nth-child(3) { transition-delay: 0.16s; }
+.reveal-lines[data-active="true"] > :nth-child(4) { transition-delay: 0.24s; }
+
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-cue {
+  animation: cue 2.4s var(--ease-expo) infinite;
+}
+
+/* ---------------- Chapter glyphs ---------------- */
+
+.chapter-glyph * {
+  vector-effect: non-scaling-stroke;
+}
+.chapter-glyph .a {
+  stroke: var(--accent);
+}
+.chapter-glyph .af {
+  fill: var(--accent);
+  stroke: none;
+}
+
+
+/* ---------------- Page transitions (React <ViewTransition name="page">) ---------------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none; /* header, footer and starfield stay put */
+}
+::view-transition-group(page) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: page-out 0.28s var(--ease-out-3) both;
+}
+::view-transition-new(page) {
+  animation: page-in 0.65s var(--ease-expo) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---------------- Scroll-linked parallax (CSS scroll timelines, no JS) ---------------- */
+
+@keyframes parallax-drift {
+  from {
+    transform: translate3d(0, var(--parallax, 32px), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--parallax, 32px) * -1), 0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .parallax-soft {
+      --parallax: 14px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---- Intro ---------------------------------------------------------------- */
+/* Hidden before the first paint when it has already played this visit (see IntroGate). */
+html[data-intro="seen"] #intro {
+  display: none;
+}
+/* Page transitions draw their snapshots above everything: the intro gets its own
+   layer (above the page's), shown live, so the page never flashes through it. */
+#intro {
+  view-transition-name: intro;
+}
+::view-transition-old(intro) {
+  display: none;
+}
+::view-transition-new(intro),
+::view-transition-group(intro) {
+  animation: none;
+}
+@keyframes intro-glint {
+  from { transform: translateX(-4rem); }
+  to { transform: translateX(440px); }
+}
+.intro-glint {
+  animation: intro-glint 1.6s ease-in-out infinite;
+}
+@keyframes intro-eq {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.intro-eq {
+  transform-origin: bottom;
+  animation: intro-eq 0.9s ease-in-out infinite;
+}
+@keyframes intro-disk {
+  to { transform: rotateX(76deg) rotateZ(360deg); }
+}
+.intro-disk {
+  animation: intro-disk 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-glint, .intro-eq, .intro-disk { animation: none; }
 }

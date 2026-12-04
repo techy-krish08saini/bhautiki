@@ -1,0 +1,247 @@
+{
+  "cls": "11",
+  "slug": "kinetic-theory",
+  "status": "ready",
+  "sim": "gas",
+  "hook": {
+    "question": "If you could see the molecules, what would gas pressure look like?",
+    "body": "A gas is mostly empty space, with molecules flying through it at hundreds of metres per second. Each time one hits the wall of its container it bounces back and gives the wall a tiny push. Billions upon billions of these pushes every second add up to a steady pressure."
+  },
+  "concept": {
+    "intro": "Gas molecules flying around a box, with velocities drawn from the Maxwell distribution. Pressure is counted from their bounces.",
+    "steps": [
+      {
+        "id": "ideal-gas",
+        "title": "A gas is mostly empty space.",
+        "body": "A few hundred molecules in a box, each moving in a straight line until it hits a wall. Pressure, volume and temperature turn out to obey $PV = nRT$.",
+        "scene": {
+          "mode": "all",
+          "N": 250,
+          "trace": false
+        }
+      },
+      {
+        "id": "molecules",
+        "title": "Molecules in random motion.",
+        "body": "Follow one molecule (red). It moves at a steady speed between bounces, in a direction that keeps changing. The others do the same at many different speeds.",
+        "scene": {
+          "mode": "all",
+          "N": 250
+        }
+      },
+      {
+        "id": "pressure",
+        "title": "Pressure from collisions.",
+        "body": "Watch a single molecule. Every time it hits a wall it bounces back and gives the wall a push of $2mv$. Billions of these pushes add up to the gas's pressure.",
+        "scene": {
+          "mode": "single"
+        }
+      },
+      {
+        "id": "temperature",
+        "title": "Hotter means faster.",
+        "body": "Raise the temperature to 900 K. The molecules move faster on average: $\\tfrac12 m\\overline{v^2} = \\tfrac32 k_BT$.",
+        "scene": {
+          "mode": "all",
+          "N": 250,
+          "T": 900
+        }
+      },
+      {
+        "id": "equipartition",
+        "title": "Energy shares out equally.",
+        "body": "On average each molecule has the same kinetic energy in each of the three directions, $\\tfrac12 k_BT$ each. No direction is special.",
+        "scene": {
+          "mode": "all",
+          "N": 250,
+          "T": 300
+        }
+      },
+      {
+        "id": "mean-free-path",
+        "title": "How far before a collision?",
+        "body": "These molecules only hit the walls. In real air they collide with each other after travelling only about 0.1 μm, which is why smells spread slowly.",
+        "scene": {
+          "mode": "all",
+          "N": 400,
+          "trace": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The pressure here is measured, not calculated: every bounce off a wall is counted. Compare it with $P = NkT/V$ as you change the temperature, the number of molecules and the box.",
+    "tasks": [
+      "Double the number of molecules. What happens to the measured pressure?",
+      "Double the absolute temperature. By what factor does the pressure change? And $v_{\\text{rms}}$?",
+      "Make the box bigger. Does the measured pressure follow $P \\propto 1/V$?",
+      "Look at the speed graph. Why are there so few very slow and very fast molecules?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Ideal gas equation",
+      "tex": "PV = nRT = N k_B T"
+    },
+    {
+      "name": "Pressure of an ideal gas",
+      "tex": "P = \\tfrac13\\,\\rho\\,\\overline{v^2}"
+    },
+    {
+      "name": "Kinetic energy and temperature",
+      "tex": "\\tfrac12 m\\overline{v^2} = \\tfrac32 k_B T"
+    },
+    {
+      "name": "rms speed",
+      "tex": "v_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}}",
+      "note": "$M$ is the molar mass in kg/mol."
+    },
+    {
+      "name": "Equipartition",
+      "tex": "\\text{energy per degree of freedom} = \\tfrac12 k_B T"
+    },
+    {
+      "name": "Mean free path",
+      "tex": "\\lambda = \\dfrac{1}{\\sqrt2\\,n\\pi d^2}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "All molecules move at the same speed",
+      "wrong": "At a given temperature, every molecule of a gas has the same speed.",
+      "right": "Speeds are spread over a wide range; temperature fixes only the average kinetic energy."
+    },
+    {
+      "kind": "trap",
+      "title": "rms speed and temperature",
+      "wrong": "Doubling the absolute temperature doubles the rms speed.",
+      "right": "$v_{\\text{rms}} \\propto \\sqrt{T}$, so it increases by $\\sqrt2 \\approx 1.41$ times."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Find the rms speed of nitrogen molecules at 300 K. The molar mass of nitrogen is 0.028 kg/mol.",
+      "given": [
+        "$T = 300$ K",
+        "$M = 0.028$ kg/mol",
+        "$R = 8.314$ J/mol K"
+      ],
+      "steps": [
+        {
+          "tex": "v_{\\text{rms}} = \\sqrt{\\dfrac{3RT}{M}}",
+          "why": "From $\\tfrac12 m\\overline{v^2} = \\tfrac32 k_BT$."
+        },
+        {
+          "tex": "v_{\\text{rms}} = \\sqrt{\\dfrac{3 \\times 8.314 \\times 300}{0.028}}",
+          "why": "Molar mass in kg/mol."
+        },
+        {
+          "tex": "v_{\\text{rms}} \\approx 517\\ \\text{m/s}",
+          "why": "Faster than the speed of sound in air."
+        }
+      ],
+      "answer": "$v_{\\text{rms}} \\approx 517$ m/s."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "What is the average translational kinetic energy of a gas molecule at 300 K? ($k_B = 1.38\\times10^{-23}$ J/K)",
+      "answer": 6.2099999999999996e-21,
+      "unit": "J",
+      "hint": "$\\bar K = \\tfrac32 k_BT$, the same for every gas.",
+      "solution": [
+        {
+          "tex": "\\bar K = \\tfrac32 \\times 1.38\\times10^{-23} \\times 300",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\bar K \\approx 6.2\\times10^{-21}\\ \\text{J}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "The absolute temperature of a gas is doubled. By what factor does its rms speed increase?",
+      "answer": 1.414,
+      "unit": "",
+      "hint": "$v_{\\text{rms}} \\propto \\sqrt T$.",
+      "solution": [
+        {
+          "tex": "\\dfrac{v_2}{v_1} = \\sqrt{\\dfrac{T_2}{T_1}} = \\sqrt2",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\approx 1.41",
+          "why": "Not 2."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The pressure of a gas is caused by:",
+      "options": [
+        "molecules colliding with the walls",
+        "attraction between molecules",
+        "the weight of the gas",
+        "chemical reactions"
+      ],
+      "answer": 0,
+      "explain": "Each bounce transfers momentum to the wall."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The average kinetic energy of the molecules of an ideal gas depends only on:",
+      "options": [
+        "pressure",
+        "volume",
+        "absolute temperature",
+        "the mass of a molecule"
+      ],
+      "answer": 2,
+      "explain": "$\\bar K = \\tfrac32 k_BT$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A monatomic gas molecule has how many translational degrees of freedom?",
+      "options": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explain": "Motion along $x$, $y$ and $z$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The rms speed of gas molecules is proportional to:",
+      "options": [
+        "$T$",
+        "$\\sqrt T$",
+        "$T^2$",
+        "$1/T$"
+      ],
+      "answer": 1,
+      "explain": "$v_{\\text{rms}} = \\sqrt{3RT/M}$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "One mole of an ideal gas is at 273 K and $1.013\\times10^5$ Pa. What is its volume, in litres?",
+      "answer": 22.4,
+      "unit": "L",
+      "explain": "$V = nRT/P = 8.314 \\times 273 / 1.013\\times10^5 = 0.0224$ m³ $= 22.4$ L."
+    }
+  ],
+  "summary": {
+    "points": [
+      "An ideal gas obeys $PV = nRT = Nk_BT$.",
+      "Pressure comes from molecules bouncing off the walls: $P = \\tfrac13\\rho\\overline{v^2}$.",
+      "Temperature measures the average kinetic energy: $\\tfrac12 m\\overline{v^2} = \\tfrac32 k_BT$, so $v_{\\text{rms}} = \\sqrt{3RT/M}$.",
+      "Equipartition gives each degree of freedom $\\tfrac12 k_BT$ of energy on average."
+    ],
+    "answer": "A blizzard of tiny impacts. Billions of molecules, moving at hundreds of metres per second, hit each square centimetre of wall every instant and bounce back. Each bounce gives the wall a tiny push of $2mv$. Added up, the pushes are steady enough to feel as a smooth pressure, $P = \\tfrac13\\rho\\overline{v^2}$; heat the gas and the molecules hit faster and harder."
+  }
+}

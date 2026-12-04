@@ -1,0 +1,230 @@
+{
+  "cls": "12",
+  "slug": "dual-nature-of-radiation-and-matter",
+  "status": "ready",
+  "sim": "photo",
+  "hook": {
+    "question": "Why can't red light, however bright, knock electrons out of zinc?",
+    "body": "Light can knock electrons out of a metal surface. But for zinc, red light never does it, however bright the lamp. Ultraviolet light does it at once, even when it is very dim. If light were only a wave, brightness should be what matters. Instead it behaves like a stream of packets, each with energy $h\\nu$."
+  },
+  "concept": {
+    "intro": "A photocell: photons from a lamp land on a metal and free electrons, one each. Then electrons themselves diffract, as waves do.",
+    "steps": [
+      {
+        "id": "photoelectric",
+        "title": "Light knocks electrons out of metals.",
+        "body": "Light of high enough frequency falls on a clean sodium plate. Electrons leave at once and cross to the collector: a current flows.",
+        "scene": {
+          "mode": "cell"
+        }
+      },
+      {
+        "id": "threshold",
+        "title": "Below a threshold frequency, nothing.",
+        "body": "Scroll to raise the frequency from red light upwards. Below $6.6\\times10^{14}$ Hz no electrons come out at all, even though the lamp is at full brightness. Above it, they come out at once.",
+        "scene": {
+          "mode": "cell",
+          "ramp": "f",
+          "intensity": 100
+        }
+      },
+      {
+        "id": "stopping",
+        "title": "Stopping potential measures the fastest electrons.",
+        "body": "Scroll to apply a reverse voltage. Electrons are turned back, the slow ones first. At $V_0 = 1.4$ V even the fastest cannot cross: $eV_0 = K_{\\max}$.",
+        "scene": {
+          "mode": "cell",
+          "ramp": "V"
+        }
+      },
+      {
+        "id": "photon",
+        "title": "Light comes in photons.",
+        "body": "Scroll to brighten the lamp. More photons arrive, so more electrons come out, but none comes out faster: each electron gets the energy of one photon, $h\\nu$, no more.",
+        "scene": {
+          "mode": "cell",
+          "ramp": "intensity",
+          "f": 8
+        }
+      },
+      {
+        "id": "de-broglie",
+        "title": "Matter has a wavelength too.",
+        "body": "Electrons fired through a thin crystal make rings on a screen, as X-rays do. Scroll to raise the accelerating voltage: the electrons' wavelength $h/p$ shrinks, and so do the rings.",
+        "scene": {
+          "mode": "debroglie",
+          "ramp": "kV"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "A photocell. Choose the metal, the colour and brightness of the light, and the collector voltage. Photons free electrons one at a time; the graphs show the current and the stopping potential.",
+    "tasks": [
+      "For sodium, find the lowest frequency that gives a current. Check it against $\\nu_0 = \\phi_0/h$.",
+      "At a fixed frequency, change the brightness. What changes, the current or the stopping potential?",
+      "Measure $V_0$ at two frequencies and find $h$ from the slope.",
+      "Switch to caesium. Which line on the $V_0$–$\\nu$ graph moves, and which stays the same?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Photon energy",
+      "tex": "E = h\\nu = \\dfrac{hc}{\\lambda}"
+    },
+    {
+      "name": "Einstein's photoelectric equation",
+      "tex": "K_{\\max} = h\\nu - \\phi_0 = eV_0"
+    },
+    {
+      "name": "Threshold frequency",
+      "tex": "\\nu_0 = \\dfrac{\\phi_0}{h}"
+    },
+    {
+      "name": "De Broglie wavelength",
+      "tex": "\\lambda = \\dfrac{h}{p} = \\dfrac{h}{mv}"
+    },
+    {
+      "name": "Electron accelerated through V volts",
+      "tex": "\\lambda = \\dfrac{h}{\\sqrt{2meV}} \\approx \\dfrac{1.227}{\\sqrt V}\\ \\text{nm}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Brighter light, faster electrons",
+      "wrong": "Brighter light ejects faster photoelectrons.",
+      "right": "Brighter light ejects more electrons. Their maximum energy depends only on the frequency."
+    },
+    {
+      "kind": "trap",
+      "title": "Waiting below threshold",
+      "wrong": "Very bright light below the threshold frequency will eventually eject electrons, once enough energy builds up.",
+      "right": "It never does. Each electron absorbs one photon, and one photon below threshold is never enough."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Light of wavelength 400 nm falls on a metal with a work function of 2.0 eV. Find the maximum kinetic energy of the photoelectrons and the stopping potential. (Use $hc = 1240$ eV nm.)",
+      "given": [
+        "$\\lambda = 400$ nm",
+        "$\\phi_0 = 2.0$ eV"
+      ],
+      "steps": [
+        {
+          "tex": "E = \\dfrac{hc}{\\lambda} = \\dfrac{1240}{400} = 3.1\\ \\text{eV}",
+          "why": "Energy of one photon."
+        },
+        {
+          "tex": "K_{\\max} = E - \\phi_0 = 3.1 - 2.0 = 1.1\\ \\text{eV}",
+          "why": "Einstein's photoelectric equation."
+        },
+        {
+          "tex": "eV_0 = K_{\\max} \\Rightarrow V_0 = 1.1\\ \\text{V}",
+          "why": "The stopping potential in volts equals $K_{\\max}$ in eV."
+        }
+      ],
+      "answer": "$K_{\\max} = 1.1$ eV and $V_0 = 1.1$ V."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Zinc has a work function of 4.3 eV. What is its threshold wavelength, in nm?",
+      "answer": 288,
+      "unit": "nm",
+      "hint": "At threshold, $hc/\\lambda_0 = \\phi_0$.",
+      "solution": [
+        {
+          "tex": "\\lambda_0 = \\dfrac{hc}{\\phi_0} = \\dfrac{1240}{4.3}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\lambda_0 \\approx 288\\ \\text{nm}",
+          "why": "Ultraviolet: no visible light can do it."
+        }
+      ]
+    },
+    {
+      "prompt": "Find the de Broglie wavelength of an electron accelerated through 100 V, in nm.",
+      "answer": 0.1227,
+      "unit": "nm",
+      "hint": "$\\lambda \\approx 1.227/\\sqrt V$ nm.",
+      "solution": [
+        {
+          "tex": "\\lambda = \\dfrac{1.227}{\\sqrt{100}}\\ \\text{nm}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\lambda \\approx 0.123\\ \\text{nm}",
+          "why": "About the spacing of atoms in a crystal."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Making the light brighter (same frequency) increases:",
+      "options": [
+        "the maximum kinetic energy of photoelectrons",
+        "the number of photoelectrons",
+        "the threshold frequency",
+        "the work function"
+      ],
+      "answer": 1,
+      "explain": "More photons per second eject more electrons, each with the same maximum energy."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The stopping potential depends on:",
+      "options": [
+        "the intensity of the light",
+        "the frequency of the light",
+        "the area of the metal",
+        "how long the light shines"
+      ],
+      "answer": 1,
+      "explain": "$eV_0 = h\\nu - \\phi_0$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The energy of a photon is:",
+      "options": [
+        "$h\\nu$",
+        "$h\\lambda$",
+        "$h/\\nu$",
+        "$\\nu/h$"
+      ],
+      "answer": 0,
+      "explain": "Planck's relation."
+    },
+    {
+      "type": "mcq",
+      "prompt": "If a particle moves faster, its de Broglie wavelength:",
+      "options": [
+        "gets longer",
+        "gets shorter",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": 1,
+      "explain": "$\\lambda = h/mv$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "What is the energy of a photon of wavelength 620 nm, in eV? (Use $hc = 1240$ eV nm.)",
+      "answer": 2.0,
+      "unit": "eV",
+      "explain": "$E = 1240/620 = 2.0$ eV."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Light comes in photons of energy $h\\nu$; one photon frees at most one electron.",
+      "$K_{\\max} = h\\nu - \\phi_0 = eV_0$. Below the threshold frequency $\\nu_0 = \\phi_0/h$, nothing is emitted, however bright the light.",
+      "Intensity sets the number of photoelectrons; frequency sets their maximum energy.",
+      "Matter has a wavelength too, $\\lambda = h/p$; for electrons through $V$ volts, $\\lambda \\approx 1.227/\\sqrt V$ nm."
+    ],
+    "answer": "Light arrives in photons, each with energy $h\\nu$, and one electron absorbs one photon. A photon of red light carries about 1.8 eV, but freeing an electron from zinc takes 4.3 eV. A brighter red lamp sends more photons, but none of them has enough energy, so nothing happens. Ultraviolet photons carry more than 4.3 eV each, so even dim UV ejects electrons at once."
+  }
+}

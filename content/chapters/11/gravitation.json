@@ -1,0 +1,393 @@
+{
+  "cls": "11",
+  "slug": "gravitation",
+  "status": "ready",
+  "sim": "orbit",
+  "hook": {
+    "question": "Why doesn't the Moon fall down to the Earth?",
+    "body": "Drop a stone and it falls. The Moon is pulled by the same Earth, with the same kind of force. So why is it still up there after four billion years? The surprising answer: it is falling, all the time."
+  },
+  "concept": {
+    "intro": "A satellite fired sideways from above the Earth, as in Newton's thought experiment. Each step changes only the launch speed.",
+    "steps": [
+      {
+        "id": "fall",
+        "title": "Let go, and it falls.",
+        "body": "Released at rest, the satellite falls straight to the Earth. Gravity always pulls toward the centre.",
+        "scene": {
+          "speed": 0,
+          "r0": 1.5,
+          "force": true,
+          "velocity": true
+        }
+      },
+      {
+        "id": "curve",
+        "title": "Throw it sideways, and it curves.",
+        "body": "Give it some sideways speed. Gravity still pulls it down, but now the path bends. It lands some way round the Earth.",
+        "scene": {
+          "speed": 0.5,
+          "r0": 1.5,
+          "force": true
+        }
+      },
+      {
+        "id": "further",
+        "title": "Faster, and it lands further away.",
+        "body": "More sideways speed: it travels further round before it lands. The Earth's surface is curving away beneath it as it falls.",
+        "scene": {
+          "speed": 0.8,
+          "r0": 1.5,
+          "force": true
+        }
+      },
+      {
+        "id": "circle",
+        "title": "Fast enough, and it never lands.",
+        "body": "At one speed, the satellite falls exactly as fast as the surface curves away. It keeps falling, and keeps missing. That speed is $v_c = \\sqrt{GM/r}$. This is an **orbit**.",
+        "scene": {
+          "speed": 1,
+          "r0": 2,
+          "force": true
+        }
+      },
+      {
+        "id": "ellipse",
+        "title": "Faster still: an ellipse.",
+        "body": "Above $v_c$, the satellite swings out further and comes back. The path is an ellipse with the Earth's centre at one focus. That is **Kepler's first law**.",
+        "scene": {
+          "speed": 1.2,
+          "r0": 2
+        }
+      },
+      {
+        "id": "areas",
+        "title": "Equal areas in equal times.",
+        "body": "Each slice is swept in the same time. Near the Earth the satellite moves fast and the slice is short and wide; far away it is slow and the slice is long and thin. The areas are equal: **Kepler's second law**.",
+        "scene": {
+          "speed": 1.2,
+          "r0": 2,
+          "sectors": true
+        }
+      },
+      {
+        "id": "escape",
+        "title": "Fast enough to leave for good.",
+        "body": "At $v_e = \\sqrt2\\,v_c$ the path opens up and the satellite never returns. This is the **escape speed**.",
+        "scene": {
+          "speed": 1.42,
+          "r0": 2
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The lab steps Newton's law $\\vec a = -GM\\hat r/r^2$ forward in time with real Earth values. Time is sped up so each orbit takes about eight seconds.",
+    "tasks": [
+      "Set $r_0 = 2$ R⊕ and find the launch speed for a circle. Compare it with the circle mark on the gauge.",
+      "Raise the speed slowly. At what speed does the path stop closing?",
+      "Make an ellipse and turn on the equal-time slices. Where does the satellite move fastest? Check the speed–time graph.",
+      "Try two different ellipses. Does $T^2/a^3$ change?",
+      "Drag the blue ring to aim the launch 30° outward. What happens to the shape of the orbit?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Newton's law of gravitation",
+      "tex": "F = G\\,\\dfrac{m_1 m_2}{r^2}",
+      "note": "$G = 6.67\\times10^{-11}$ N m²/kg². Always attractive, along the line joining the two masses."
+    },
+    {
+      "name": "Acceleration due to gravity",
+      "tex": "g = \\dfrac{GM}{R^2}",
+      "derivation": {
+        "title": "from the weight of a mass m",
+        "steps": [
+          {
+            "tex": "mg = \\dfrac{GMm}{R^2}",
+            "why": "The weight of a body is the Earth's gravitational pull on it."
+          },
+          {
+            "tex": "g = \\dfrac{GM}{R^2}",
+            "why": "Cancel $m$: $g$ does not depend on the falling body."
+          }
+        ]
+      }
+    },
+    {
+      "name": "g above and below the surface",
+      "tex": "g(h) = \\dfrac{g R^2}{(R+h)^2} \\approx g\\left(1 - \\dfrac{2h}{R}\\right), \\qquad g(d) = g\\left(1 - \\dfrac{d}{R}\\right)",
+      "note": "The approximation for height holds when $h \\ll R$. At the centre, $d = R$ and $g = 0$."
+    },
+    {
+      "name": "Gravitational potential energy",
+      "tex": "U = -\\dfrac{GMm}{r}",
+      "note": "Zero at infinity, negative everywhere else. Bringing a body closer lowers $U$."
+    },
+    {
+      "name": "Escape speed",
+      "tex": "v_e = \\sqrt{\\dfrac{2GM}{R}} = \\sqrt{2gR} \\approx 11.2\\ \\text{km/s}",
+      "derivation": {
+        "title": "from energy",
+        "steps": [
+          {
+            "tex": "\\tfrac12 m v_e^2 - \\dfrac{GMm}{R} = 0",
+            "why": "Just enough to reach infinity with nothing left: total energy zero."
+          },
+          {
+            "tex": "v_e^2 = \\dfrac{2GM}{R}",
+            "why": "Cancel $m$ and rearrange."
+          },
+          {
+            "tex": "v_e = \\sqrt{2gR}",
+            "why": "Using $GM = gR^2$."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Orbital speed and period",
+      "tex": "v = \\sqrt{\\dfrac{GM}{r}}, \\qquad T^2 = \\dfrac{4\\pi^2}{GM}\\,r^3",
+      "note": "Neither depends on the satellite's mass. $T^2 \\propto r^3$ is Kepler's third law.",
+      "derivation": {
+        "title": "gravity provides the centripetal force",
+        "steps": [
+          {
+            "tex": "\\dfrac{mv^2}{r} = \\dfrac{GMm}{r^2}",
+            "why": "For a circular orbit, gravity is the centripetal force."
+          },
+          {
+            "tex": "v = \\sqrt{\\dfrac{GM}{r}}",
+            "why": "Cancel $m$ and one $r$."
+          },
+          {
+            "tex": "T = \\dfrac{2\\pi r}{v} = 2\\pi\\sqrt{\\dfrac{r^3}{GM}}",
+            "why": "One orbit is a distance $2\\pi r$."
+          },
+          {
+            "tex": "T^2 = \\dfrac{4\\pi^2}{GM}\\,r^3",
+            "why": "Square both sides."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Energy of an orbiting satellite",
+      "tex": "E = K + U = \\tfrac12 mv^2 - \\dfrac{GMm}{r} = -\\dfrac{GMm}{2r}",
+      "note": "Negative: the satellite is bound. Give it energy $GMm/2r$ more and it escapes."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "No gravity in orbit",
+      "wrong": "Astronauts float because there is no gravity in space.",
+      "right": "At 400 km up, $g$ is still about 89% of its surface value. Astronauts float because they and their station are falling together.",
+      "why": "$g(h) = gR^2/(R+h)^2 = 9.8 \\times (6371/6771)^2 \\approx 8.7$ m/s²."
+    },
+    {
+      "kind": "mistake",
+      "title": "Heavier satellites need more speed",
+      "wrong": "A heavier satellite must move faster to stay in the same orbit.",
+      "right": "$v = \\sqrt{GM/r}$. The satellite's own mass cancels out.",
+      "why": "A heavier satellite feels a bigger pull, but needs a bigger force to curve its path by the same amount."
+    },
+    {
+      "kind": "trap",
+      "title": "Escape speed and direction",
+      "wrong": "Escape speed depends on the mass of the body and the direction it is thrown.",
+      "right": "It depends only on the planet: $v_e = \\sqrt{2GM/R}$. Mass cancels, and (ignoring air) direction does not matter.",
+      "why": "It comes from energy, which has no direction."
+    },
+    {
+      "kind": "trap",
+      "title": "g inside the Earth",
+      "wrong": "$g$ keeps increasing as you go deeper, because you are closer to the centre.",
+      "right": "$g(d) = g(1 - d/R)$. It decreases with depth and is zero at the centre.",
+      "why": "Only the mass inside your radius pulls you; the shell outside pulls equally in all directions."
+    },
+    {
+      "kind": "trap",
+      "title": "The sign of potential energy",
+      "wrong": "$U = GMm/r$, positive.",
+      "right": "$U = -GMm/r$. It is zero at infinity and negative everywhere closer.",
+      "why": "Gravity is attractive: you must do work to pull the masses apart."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Find the escape speed from the surface of the Earth. Take $g = 9.8$ m/s² and $R = 6.4 \\times 10^6$ m.",
+      "given": [
+        "$g = 9.8$ m/s²",
+        "$R = 6.4\\times10^6$ m"
+      ],
+      "steps": [
+        {
+          "tex": "v_e = \\sqrt{2gR}",
+          "why": "Escape speed in terms of $g$ and $R$."
+        },
+        {
+          "tex": "v_e = \\sqrt{2 \\times 9.8 \\times 6.4\\times10^6} = \\sqrt{1.25\\times10^8}",
+          "why": "Substitute in SI units."
+        },
+        {
+          "tex": "v_e \\approx 11200\\ \\text{m/s} = 11.2\\ \\text{km/s}",
+          "why": "Round to three significant figures."
+        }
+      ],
+      "answer": "$v_e \\approx 11.2$ km/s."
+    },
+    {
+      "prompt": "A satellite circles the Earth 600 km above the surface. Find its orbital speed and its period. Take $M = 6.0\\times10^{24}$ kg, $R = 6.4\\times10^6$ m, $G = 6.67\\times10^{-11}$ N m²/kg².",
+      "given": [
+        "$r = R + h = 7.0\\times10^6$ m",
+        "$GM = 4.0\\times10^{14}$ m³/s²"
+      ],
+      "steps": [
+        {
+          "tex": "v = \\sqrt{\\dfrac{GM}{r}} = \\sqrt{\\dfrac{4.0\\times10^{14}}{7.0\\times10^6}} = 7561\\ \\text{m/s}",
+          "why": "Gravity provides the centripetal force."
+        },
+        {
+          "tex": "T = \\dfrac{2\\pi r}{v} = \\dfrac{2\\pi \\times 7.0\\times10^6}{7561} = 5817\\ \\text{s}",
+          "why": "One orbit is $2\\pi r$."
+        },
+        {
+          "tex": "T \\approx 97\\ \\text{min}",
+          "why": "Divide by 60."
+        }
+      ],
+      "answer": "$v \\approx 7.56$ km/s and $T \\approx 97$ minutes."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "At what height above the Earth's surface does $g$ fall to one quarter of its surface value? Take $R = 6400$ km.",
+      "answer": 6400,
+      "unit": "km",
+      "hint": "$g(h) = gR^2/(R+h)^2$. Set this equal to $g/4$. Do not use the small-height approximation.",
+      "solution": [
+        {
+          "tex": "\\dfrac{R^2}{(R+h)^2} = \\dfrac14",
+          "why": "Divide both sides by $g$."
+        },
+        {
+          "tex": "R + h = 2R",
+          "why": "Take square roots."
+        },
+        {
+          "tex": "h = R = 6400\\ \\text{km}",
+          "why": "One Earth radius above the surface."
+        }
+      ]
+    },
+    {
+      "prompt": "Two lead spheres of 50 kg each have their centres 1.0 m apart. Find the gravitational force between them.",
+      "given": [
+        "$m_1 = m_2 = 50$ kg",
+        "$r = 1.0$ m",
+        "$G = 6.67\\times10^{-11}$ N m²/kg²"
+      ],
+      "answer": 1.6675e-07,
+      "unit": "N",
+      "hint": "Use $F = Gm_1m_2/r^2$. Expect a very small number.",
+      "solution": [
+        {
+          "tex": "F = \\dfrac{6.67\\times10^{-11} \\times 50 \\times 50}{1.0^2}",
+          "why": "Newton's law of gravitation."
+        },
+        {
+          "tex": "F \\approx 1.67\\times10^{-7}\\ \\text{N}",
+          "why": "About the weight of a grain of sand."
+        }
+      ]
+    },
+    {
+      "prompt": "A planet has the same density as the Earth but twice its radius. The escape speed from Earth is 11.2 km/s. What is it from this planet?",
+      "answer": 22.4,
+      "unit": "km/s",
+      "hint": "Write $M = \\tfrac43\\pi R^3\\rho$ and put it into $v_e = \\sqrt{2GM/R}$.",
+      "solution": [
+        {
+          "tex": "v_e = \\sqrt{\\dfrac{2G \\cdot \\tfrac43\\pi R^3\\rho}{R}} = R\\sqrt{\\tfrac83\\pi G\\rho}",
+          "why": "Mass in terms of density."
+        },
+        {
+          "tex": "v_e \\propto R",
+          "why": "Same density, so only $R$ changes."
+        },
+        {
+          "tex": "v_e = 2 \\times 11.2 = 22.4\\ \\text{km/s}",
+          "why": "Twice the radius, twice the escape speed."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The distance between two masses is doubled. The gravitational force between them becomes:",
+      "options": [
+        "half",
+        "one quarter",
+        "double",
+        "four times"
+      ],
+      "answer": 1,
+      "explain": "$F \\propto 1/r^2$, so doubling $r$ divides $F$ by 4."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Kepler's second law (equal areas in equal times) follows from the conservation of:",
+      "options": [
+        "energy",
+        "linear momentum",
+        "angular momentum",
+        "mass"
+      ],
+      "answer": 2,
+      "explain": "Gravity points along the line to the Sun, so it exerts no torque about the Sun. Angular momentum, and with it the areal speed, stays constant."
+    },
+    {
+      "type": "mcq",
+      "prompt": "What is the acceleration due to gravity at the centre of the Earth?",
+      "options": [
+        "9.8 m/s²",
+        "Zero",
+        "Infinite",
+        "4.9 m/s²"
+      ],
+      "answer": 1,
+      "explain": "$g(d) = g(1 - d/R)$, which is zero at $d = R$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The total energy of a satellite in a circular orbit is:",
+      "options": [
+        "positive",
+        "zero",
+        "negative",
+        "equal to its kinetic energy"
+      ],
+      "answer": 2,
+      "explain": "$E = -GMm/2r$. It is negative because the satellite is bound to the Earth."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Find the orbital speed of a satellite circling just above the Earth's surface. Take $g = 9.8$ m/s² and $R = 6.4\\times10^6$ m.",
+      "answer": 7.92,
+      "unit": "km/s",
+      "explain": "$v = \\sqrt{GM/R} = \\sqrt{gR} = \\sqrt{9.8 \\times 6.4\\times10^6} \\approx 7.9$ km/s."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Every two masses attract: $F = Gm_1m_2/r^2$.",
+      "$g = GM/R^2$ at the surface. It decreases with height and with depth, and is zero at the centre.",
+      "$U = -GMm/r$. A body escapes if it is launched at $v_e = \\sqrt{2GM/R} \\approx 11.2$ km/s or faster.",
+      "In orbit, gravity provides the centripetal force: $v = \\sqrt{GM/r}$ and $T^2 = 4\\pi^2 r^3/GM$.",
+      "Kepler: orbits are ellipses, equal areas are swept in equal times, and $T^2 \\propto a^3$."
+    ],
+    "answer": "It is falling. Gravity pulls the Moon toward the Earth all the time and bends its path. But the Moon also moves sideways at about 1 km/s. In each second it falls a little toward the Earth, and in that same second it moves far enough sideways that the Earth is no longer straight below it. At the right sideways speed these match, and the Moon keeps falling around the Earth instead of into it. That is an orbit."
+  }
+}

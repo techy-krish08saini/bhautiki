@@ -1,0 +1,232 @@
+{
+  "cls": "12",
+  "slug": "nuclei",
+  "status": "ready",
+  "sim": "nucleus",
+  "hook": {
+    "question": "Where does the Sun's energy come from?",
+    "body": "In the Sun's core, hydrogen nuclei fuse, step by step, into helium. A helium nucleus is slightly lighter than the four protons that made it. The missing mass, about 0.7%, becomes energy through $E = mc^2$. Every second the Sun turns about four million tonnes of mass into energy."
+  },
+  "concept": {
+    "intro": "Nuclei built from protons and neutrons, their sizes, the mass defect weighed on a balance, the binding energy curve, and fission and fusion.",
+    "steps": [
+      {
+        "id": "composition",
+        "title": "Protons and neutrons.",
+        "body": "Carbon-12: 6 protons and 6 neutrons packed together. The atomic number $Z$ counts the protons; the mass number $A$ counts both.",
+        "scene": {
+          "mode": "nucleus",
+          "sel": "C12"
+        }
+      },
+      {
+        "id": "size",
+        "title": "Nuclei are tiny and dense.",
+        "body": "Helium, carbon, iron and uranium side by side. The radius grows only as $A^{1/3}$, so the volume grows as $A$: every nucleus has the same density, about $2\\times10^{17}$ kg/m³.",
+        "scene": {
+          "mode": "size"
+        }
+      },
+      {
+        "id": "mass-defect",
+        "title": "The nucleus weighs less than its parts.",
+        "body": "Weigh two protons and two neutrons against a helium-4 nucleus. The separate parts are heavier by 0.030 u: the mass defect.",
+        "scene": {
+          "mode": "defect",
+          "sel": "He4"
+        }
+      },
+      {
+        "id": "binding",
+        "title": "Binding energy holds it together.",
+        "body": "That missing mass is the energy that would be needed to pull the nucleus apart: $B = \\Delta m\\,c^2$. For helium-4, 28.3 MeV.",
+        "scene": {
+          "mode": "defect",
+          "sel": "He4"
+        }
+      },
+      {
+        "id": "curve",
+        "title": "Binding energy per nucleon.",
+        "body": "Divide by $A$. The curve rises steeply for light nuclei, peaks near iron at 8.8 MeV per nucleon, and falls slowly for the heaviest.",
+        "scene": {
+          "mode": "curve",
+          "sel": "Fe56"
+        }
+      },
+      {
+        "id": "fission-fusion",
+        "title": "Fission and fusion both release energy.",
+        "body": "Scroll: a uranium nucleus splits into two lighter ones (about 175 MeV), then two hydrogen nuclei fuse into helium (17.6 MeV). Both move towards the peak of the curve.",
+        "scene": {
+          "mode": "react",
+          "reaction": "both"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The binding energy curve, from real atomic masses. Pick a nucleus to see its mass defect and binding energy; then watch fission and fusion and the energy they release.",
+    "tasks": [
+      "Which nucleus in the list is most tightly bound per nucleon?",
+      "Find the mass defect of deuterium. Why is it so easy to split?",
+      "Compare the energy per nucleon released in fission and in fusion.",
+      "Why can neither fission nor fusion release energy from iron?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Nuclear radius",
+      "tex": "R = R_0 A^{1/3}, \\qquad R_0 \\approx 1.2\\ \\text{fm}"
+    },
+    {
+      "name": "Mass defect",
+      "tex": "\\Delta M = [Z m_p + (A - Z) m_n] - M"
+    },
+    {
+      "name": "Binding energy",
+      "tex": "E_b = \\Delta M\\,c^2"
+    },
+    {
+      "name": "Mass–energy conversion",
+      "tex": "1\\ \\text{u} \\equiv 931.5\\ \\text{MeV}"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "A nucleus weighs the sum of its parts",
+      "wrong": "The mass of a nucleus equals the total mass of its protons and neutrons.",
+      "right": "It is always less. The difference, times $c^2$, is the binding energy."
+    },
+    {
+      "kind": "trap",
+      "title": "Denser heavy nuclei",
+      "wrong": "Heavier nuclei are denser.",
+      "right": "Nuclear density is nearly the same for all nuclei, because $R \\propto A^{1/3}$ means volume $\\propto A$."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Find the binding energy of helium-4 and its binding energy per nucleon. Masses: $^4$He atom 4.002603 u, $^1$H atom 1.007825 u, neutron 1.008665 u; 1 u = 931.5 MeV.",
+      "given": [
+        "$Z = 2$, $N = 2$"
+      ],
+      "steps": [
+        {
+          "tex": "\\Delta M = 2(1.007825) + 2(1.008665) - 4.002603 = 0.030377\\ \\text{u}",
+          "why": "Using atomic masses: the electron masses cancel."
+        },
+        {
+          "tex": "E_b = 0.030377 \\times 931.5 \\approx 28.3\\ \\text{MeV}",
+          "why": "Mass defect times $c^2$."
+        },
+        {
+          "tex": "\\dfrac{E_b}{A} = \\dfrac{28.3}{4} \\approx 7.07\\ \\text{MeV}",
+          "why": "Per nucleon."
+        }
+      ],
+      "answer": "$E_b \\approx 28.3$ MeV, about 7.07 MeV per nucleon."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the radius of an aluminium-27 nucleus, in fm. Take $R_0 = 1.2$ fm.",
+      "answer": 3.6,
+      "unit": "fm",
+      "hint": "$R = R_0A^{1/3}$.",
+      "solution": [
+        {
+          "tex": "R = 1.2 \\times 27^{1/3} = 1.2 \\times 3",
+          "why": "Work it out."
+        },
+        {
+          "tex": "R = 3.6\\ \\text{fm}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "What energy, in joules, is equivalent to a mass of 1.0 mg?",
+      "answer": 90000000000.0,
+      "unit": "J",
+      "hint": "$E = mc^2$, with $m$ in kg.",
+      "solution": [
+        {
+          "tex": "E = 1.0\\times10^{-6} \\times (3.0\\times10^8)^2",
+          "why": "Work it out."
+        },
+        {
+          "tex": "E = 9.0\\times10^{10}\\ \\text{J}",
+          "why": "About as much energy as burning 2600 litres of petrol."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The binding energy per nucleon is largest for nuclei near:",
+      "options": [
+        "hydrogen",
+        "helium",
+        "iron",
+        "uranium"
+      ],
+      "answer": 2,
+      "explain": "Iron-56 and its neighbours are the most tightly bound."
+    },
+    {
+      "type": "mcq",
+      "prompt": "As the mass number increases, nuclear density:",
+      "options": [
+        "increases",
+        "decreases",
+        "stays nearly the same",
+        "is proportional to A"
+      ],
+      "answer": 2,
+      "explain": "$R \\propto A^{1/3}$, so volume ∝ $A$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "1 atomic mass unit is equivalent to about:",
+      "options": [
+        "931.5 MeV",
+        "1 MeV",
+        "$9\\times10^{16}$ J",
+        "13.6 eV"
+      ],
+      "answer": 0,
+      "explain": "$E = mc^2$ for $1.66\\times10^{-27}$ kg."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The Sun's energy comes mainly from:",
+      "options": [
+        "fission",
+        "fusion",
+        "chemical burning",
+        "gravitational collapse"
+      ],
+      "answer": 1,
+      "explain": "Hydrogen fuses into helium in its core."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A mass defect of 0.10 u corresponds to how much energy, in MeV?",
+      "answer": 93.15,
+      "unit": "MeV",
+      "explain": "$0.10 \\times 931.5 = 93.15$ MeV."
+    }
+  ],
+  "summary": {
+    "points": [
+      "A nucleus has $Z$ protons and $A - Z$ neutrons; $R = R_0A^{1/3}$, so all nuclei have about the same density.",
+      "A nucleus weighs less than its parts. The mass defect times $c^2$ is the binding energy.",
+      "Binding energy per nucleon peaks near iron at about 8.8 MeV.",
+      "Fission of heavy nuclei and fusion of light ones both move toward the peak and release energy."
+    ],
+    "answer": "From fusion. In the Sun's core, hydrogen nuclei fuse, step by step, into helium. A helium-4 nucleus is about 0.7% lighter than the four protons that formed it, and that missing mass is released as energy, $E = mc^2$. To shine as it does, the Sun converts about four million tonnes of mass into energy every second, and it has enough hydrogen to keep going for billions of years."
+  }
+}

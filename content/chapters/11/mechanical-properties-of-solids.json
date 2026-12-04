@@ -1,0 +1,236 @@
+{
+  "cls": "11",
+  "slug": "mechanical-properties-of-solids",
+  "status": "ready",
+  "sim": "wire",
+  "hook": {
+    "question": "Why are steel beams made in the shape of an I?",
+    "body": "A loaded steel beam bends: its top is squeezed and its bottom is stretched, while the middle hardly changes length. So engineers put the metal where the stress is, at the top and bottom, and join them with a thin web. The result is an I."
+  },
+  "concept": {
+    "intro": "A metal wire hangs from a clamp and is loaded. Its stretch is drawn to scale, with a magnified scale for the tiny elastic part, and its stress–strain point traced on the graph.",
+    "steps": [
+      {
+        "id": "stress",
+        "title": "Stress: force per area.",
+        "body": "Hang a load on the wire. The stress is the load divided by the wire's cross-section, $\\sigma = F/A$.",
+        "scene": {
+          "material": "steel",
+          "from": 0,
+          "to": 0.3
+        }
+      },
+      {
+        "id": "strain",
+        "title": "Strain: the fractional stretch.",
+        "body": "The wire lengthens very slightly. The magnified scale shows the extension; strain is that extension divided by the original length.",
+        "scene": {
+          "material": "steel",
+          "from": 0.3,
+          "to": 0.3
+        }
+      },
+      {
+        "id": "hooke",
+        "title": "Small stress, proportional strain.",
+        "body": "Scroll to add load. Up to the elastic limit the point climbs a straight line: stress is proportional to strain, $\\sigma = Y\\varepsilon$.",
+        "scene": {
+          "material": "steel",
+          "from": 0,
+          "to": 0.6
+        }
+      },
+      {
+        "id": "curve",
+        "title": "Past the elastic limit, it yields and breaks.",
+        "body": "Keep loading. Beyond the elastic limit the wire stretches far more for little extra load, stays longer when unloaded, and finally breaks.",
+        "scene": {
+          "material": "steel",
+          "from": 0,
+          "to": 1.02
+        }
+      },
+      {
+        "id": "moduli",
+        "title": "Different materials, different moduli.",
+        "body": "A copper wire of the same size stretches nearly twice as much elastically, because its Young's modulus is about half that of steel.",
+        "scene": {
+          "material": "copper",
+          "from": 0,
+          "to": 0.3
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Load a wire and watch its stress–strain point. Below the elastic limit it follows $\\Delta L = FL/AY$; beyond it the wire yields, and when unloaded it keeps a permanent stretch.",
+    "tasks": [
+      "Load the steel wire to just below its elastic limit, then remove the load. Does it return to its length?",
+      "Now go past the elastic limit and remove the load. What is the permanent set?",
+      "Double the diameter. How much more load does the wire take before breaking?",
+      "Compare copper and steel at the same load. Which stretches more? Why?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Stress and strain",
+      "tex": "\\sigma = \\dfrac{F}{A}, \\qquad \\varepsilon = \\dfrac{\\Delta L}{L}"
+    },
+    {
+      "name": "Young's modulus",
+      "tex": "Y = \\dfrac{F/A}{\\Delta L/L} = \\dfrac{FL}{A\\,\\Delta L}",
+      "note": "A property of the material, in N/m² (Pa)."
+    },
+    {
+      "name": "Bulk modulus",
+      "tex": "B = -\\dfrac{p}{\\Delta V / V}",
+      "note": "The minus sign makes $B$ positive: more pressure, less volume."
+    },
+    {
+      "name": "Shear modulus",
+      "tex": "G = \\dfrac{F/A}{\\theta}",
+      "note": "$\\theta$ is the shear strain, the small angle of tilt."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Thicker wire, bigger modulus",
+      "wrong": "A thicker steel wire has a larger Young's modulus.",
+      "right": "$Y$ depends only on the material. A thicker wire stretches less because the stress is smaller."
+    },
+    {
+      "kind": "trap",
+      "title": "Rubber is more elastic",
+      "wrong": "Rubber is more elastic than steel because it stretches more.",
+      "right": "Steel is more elastic: it has a far larger $Y$ and returns more exactly to its shape.",
+      "why": "In physics, elastic means resisting deformation and recovering from it."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A steel wire 2.0 m long with a cross-section of 1.0 mm² carries a load of 100 N. By how much does it stretch? Young's modulus of steel is $2.0\\times10^{11}$ Pa.",
+      "given": [
+        "$L = 2.0$ m",
+        "$A = 1.0\\times10^{-6}$ m²",
+        "$F = 100$ N",
+        "$Y = 2.0\\times10^{11}$ Pa"
+      ],
+      "steps": [
+        {
+          "tex": "Y = \\dfrac{FL}{A\\,\\Delta L} \\Rightarrow \\Delta L = \\dfrac{FL}{AY}",
+          "why": "Rearrange Young's modulus."
+        },
+        {
+          "tex": "\\Delta L = \\dfrac{100 \\times 2.0}{1.0\\times10^{-6} \\times 2.0\\times10^{11}}",
+          "why": "Area in m²."
+        },
+        {
+          "tex": "\\Delta L = 1.0\\times10^{-3}\\ \\text{m} = 1.0\\ \\text{mm}",
+          "why": "Work it out."
+        }
+      ],
+      "answer": "$\\Delta L = 1.0$ mm."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A wire of cross-section 2.0 mm² carries a load of 400 N. What is the stress in it?",
+      "answer": 200000000.0,
+      "unit": "Pa",
+      "hint": "Convert mm² to m²: 1 mm² = $10^{-6}$ m².",
+      "solution": [
+        {
+          "tex": "\\sigma = \\dfrac{F}{A} = \\dfrac{400}{2.0\\times10^{-6}}",
+          "why": "Stress is force per area."
+        },
+        {
+          "tex": "\\sigma = 2.0\\times10^8\\ \\text{Pa}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "A 1.0 m wire stretches by 0.50 mm. What is the strain?",
+      "answer": 0.0005,
+      "unit": "",
+      "hint": "Strain = extension ÷ original length, both in metres.",
+      "solution": [
+        {
+          "tex": "\\varepsilon = \\dfrac{\\Delta L}{L} = \\dfrac{0.50\\times10^{-3}}{1.0}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\varepsilon = 5.0\\times10^{-4}",
+          "why": "Strain has no unit."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The SI unit of Young's modulus is:",
+      "options": [
+        "N",
+        "N/m²",
+        "m",
+        "it has no unit"
+      ],
+      "answer": 1,
+      "explain": "Stress (N/m²) divided by strain (no unit)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Strain has:",
+      "options": [
+        "the unit m",
+        "the unit N",
+        "no unit",
+        "the unit Pa"
+      ],
+      "answer": 2,
+      "explain": "It is a ratio of two lengths."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Two wires of the same material and thickness carry the same load. One is twice as long. Its extension is:",
+      "options": [
+        "the same",
+        "twice as much",
+        "half as much",
+        "four times as much"
+      ],
+      "answer": 1,
+      "explain": "$\\Delta L = FL/AY \\propto L$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Which is more elastic?",
+      "options": [
+        "Rubber",
+        "Steel",
+        "Clay",
+        "Putty"
+      ],
+      "answer": 1,
+      "explain": "Steel has a far larger Young's modulus and returns more exactly to its shape."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A wire 3.0 m long and 1.5 mm² in cross-section carries 150 N. Its Young's modulus is $1.0\\times10^{11}$ Pa. Find the extension in mm.",
+      "answer": 3.0,
+      "unit": "mm",
+      "explain": "$\\Delta L = FL/AY = 150 \\times 3.0 / (1.5\\times10^{-6} \\times 10^{11}) = 3.0\\times10^{-3}$ m $= 3.0$ mm."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Stress is force per area; strain is the fractional change in size.",
+      "Within the elastic limit, stress ∝ strain (Hooke's law). The constant is a modulus of elasticity.",
+      "Young's modulus (stretching), bulk modulus (volume) and shear modulus (twisting) are properties of the material.",
+      "Beyond the elastic limit a material deforms permanently, then yields and breaks."
+    ],
+    "answer": "When a beam bends under load, its top is squeezed and its bottom stretched; the stress is largest at the top and bottom and nearly zero in the middle. An I-section puts most of the steel where the stress is, in the top and bottom flanges, with a thin web to hold them apart. It is nearly as stiff as a solid block for a fraction of the weight."
+  }
+}

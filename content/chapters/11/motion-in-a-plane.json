@@ -1,0 +1,407 @@
+{
+  "cls": "11",
+  "slug": "motion-in-a-plane",
+  "status": "ready",
+  "sim": "projectile",
+  "hook": {
+    "question": "At what angle should you throw a ball to make it land farthest?",
+    "body": "Throw too flat and the ball hits the ground almost at once. Throw too steep and it goes high but not far. The best angle is somewhere in between. To find it you need one idea: the ball moves across and up-and-down at the same time, and the two motions do not affect each other."
+  },
+  "concept": {
+    "intro": "A ball fired from a cannon, no air resistance. Each step adds one idea.",
+    "steps": [
+      {
+        "id": "two-motions",
+        "title": "Two motions at once.",
+        "body": "The ball moves forward and upward together. Its velocity points along the path, so its direction keeps changing.",
+        "scene": {
+          "mode": "fly",
+          "velocity": true
+        }
+      },
+      {
+        "id": "split",
+        "title": "Split the launch velocity.",
+        "body": "Any velocity can be split into two parts at right angles. Across: $u_x = u\\cos\\theta$. Up: $u_y = u\\sin\\theta$. The dashed arrows are these **components**.",
+        "scene": {
+          "mode": "aim",
+          "velocity": true,
+          "components": true
+        }
+      },
+      {
+        "id": "across",
+        "title": "Across, nothing changes.",
+        "body": "Watch $v_x$. It stays the same length the whole way. No force acts sideways, so there is no sideways acceleration.",
+        "scene": {
+          "mode": "fly",
+          "velocity": false,
+          "components": true
+        }
+      },
+      {
+        "id": "vertical",
+        "title": "Up and down, only gravity.",
+        "body": "$v_y$ shrinks on the way up, is zero at the top, then grows downward. The acceleration is $g$, straight down, from launch to landing.",
+        "scene": {
+          "mode": "fly",
+          "velocity": false,
+          "components": true,
+          "acceleration": true
+        }
+      },
+      {
+        "id": "top",
+        "title": "At the top, it is still moving.",
+        "body": "Only the vertical part of the velocity is zero at the highest point. The ball still moves across at $u\\cos\\theta$.",
+        "scene": {
+          "mode": "top",
+          "velocity": true,
+          "components": true,
+          "acceleration": true
+        }
+      },
+      {
+        "id": "parabola",
+        "title": "Together, a parabola.",
+        "body": "$x$ grows steadily while $y$ rises and falls. Put them together and the path is a **parabola**. Its peak is the maximum height $H$; where it lands is the range $R$.",
+        "scene": {
+          "mode": "fly",
+          "path": true
+        }
+      },
+      {
+        "id": "pairs",
+        "title": "30° and 60° land together.",
+        "body": "Same speed, angles that add up to 90°: same range. In between, at 45°, the ball goes furthest.",
+        "scene": {
+          "mode": "fly",
+          "angle": 30,
+          "path": true,
+          "compare": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The lab computes the exact position every frame from $x = (u\\cos\\theta)t$ and $y = h + (u\\sin\\theta)t - \\tfrac12 gt^2$.",
+    "tasks": [
+      "Keep $u = 20$ m/s and $h = 0$. Find the angle that gives the largest range.",
+      "Turn on the 90° − θ path and set $\\theta = 30°$. Where does the 60° ball land?",
+      "Set $\\theta = 0°$ and $h = 20$ m. Note the flight time. Now change $u$. Does the time change? Why not?",
+      "Look at the velocity–time graph. Which line is flat? What is the slope of the other one?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Resolving a vector",
+      "tex": "A_x = A\\cos\\theta,\\quad A_y = A\\sin\\theta,\\quad A = \\sqrt{A_x^2 + A_y^2}",
+      "note": "$\\theta$ is measured from the $x$-axis. The components are independent of each other."
+    },
+    {
+      "name": "Position of a projectile",
+      "tex": "x = (u\\cos\\theta)\\,t, \\qquad y = (u\\sin\\theta)\\,t - \\tfrac12 g t^2",
+      "note": "Launched from the origin. Across: constant velocity. Vertically: constant acceleration $-g$."
+    },
+    {
+      "name": "Equation of the path",
+      "tex": "y = x\\tan\\theta - \\dfrac{g\\,x^2}{2u^2\\cos^2\\theta}",
+      "note": "Of the form $y = ax - bx^2$: a parabola.",
+      "derivation": {
+        "title": "eliminate t",
+        "steps": [
+          {
+            "tex": "t = \\dfrac{x}{u\\cos\\theta}",
+            "why": "From the horizontal motion, $x = (u\\cos\\theta)t$."
+          },
+          {
+            "tex": "y = (u\\sin\\theta)\\dfrac{x}{u\\cos\\theta} - \\tfrac12 g\\left(\\dfrac{x}{u\\cos\\theta}\\right)^2",
+            "why": "Substitute $t$ into the vertical equation."
+          },
+          {
+            "tex": "y = x\\tan\\theta - \\dfrac{g x^2}{2u^2\\cos^2\\theta}",
+            "why": "Simplify: $\\sin\\theta / \\cos\\theta = \\tan\\theta$."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Time of flight",
+      "tex": "T_F = \\dfrac{2u\\sin\\theta}{g}",
+      "derivation": {
+        "title": "from y = 0",
+        "steps": [
+          {
+            "tex": "0 = (u\\sin\\theta)\\,T_F - \\tfrac12 g T_F^2",
+            "why": "The ball lands when its height is back to zero."
+          },
+          {
+            "tex": "T_F\\left(u\\sin\\theta - \\tfrac12 g T_F\\right) = 0",
+            "why": "Take out the common factor $T_F$."
+          },
+          {
+            "tex": "T_F = \\dfrac{2u\\sin\\theta}{g}",
+            "why": "$T_F = 0$ is the launch; the other root is the landing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Maximum height",
+      "tex": "H = \\dfrac{u^2\\sin^2\\theta}{2g}",
+      "derivation": {
+        "title": "from the vertical motion",
+        "steps": [
+          {
+            "tex": "v_y^2 = (u\\sin\\theta)^2 - 2gy",
+            "why": "Third equation of motion, vertically, with acceleration $-g$."
+          },
+          {
+            "tex": "0 = u^2\\sin^2\\theta - 2gH",
+            "why": "At the top, $v_y = 0$ and $y = H$."
+          },
+          {
+            "tex": "H = \\dfrac{u^2\\sin^2\\theta}{2g}",
+            "why": "Rearrange."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Horizontal range",
+      "tex": "R = \\dfrac{u^2\\sin 2\\theta}{g}",
+      "note": "Largest at $\\theta = 45°$: $R_{\\max} = u^2/g$. Angles $\\theta$ and $90° - \\theta$ give the same range.",
+      "derivation": {
+        "title": "range = horizontal speed × flight time",
+        "steps": [
+          {
+            "tex": "R = (u\\cos\\theta)\\,T_F",
+            "why": "Horizontal velocity is constant."
+          },
+          {
+            "tex": "R = u\\cos\\theta \\cdot \\dfrac{2u\\sin\\theta}{g} = \\dfrac{2u^2\\sin\\theta\\cos\\theta}{g}",
+            "why": "Use the time of flight."
+          },
+          {
+            "tex": "R = \\dfrac{u^2\\sin 2\\theta}{g}",
+            "why": "$2\\sin\\theta\\cos\\theta = \\sin 2\\theta$."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Uniform circular motion",
+      "tex": "a_c = \\dfrac{v^2}{R} = \\omega^2 R",
+      "note": "Constant speed in a circle still means acceleration: the direction changes. $a_c$ points to the centre."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Velocity at the top",
+      "wrong": "At the highest point, the velocity of a projectile is zero.",
+      "right": "Only the vertical component is zero. The velocity there is $u\\cos\\theta$, horizontal.",
+      "why": "Nothing acts sideways, so $v_x$ never changes."
+    },
+    {
+      "kind": "mistake",
+      "title": "Acceleration at the top",
+      "wrong": "At the top, the acceleration is zero because the ball stops rising.",
+      "right": "The acceleration is $g$, downward, at every point, the top included.",
+      "why": "Gravity does not switch off. Zero velocity (vertically) does not mean zero acceleration."
+    },
+    {
+      "kind": "mistake",
+      "title": "Heavier balls fall short",
+      "wrong": "A heavier ball thrown the same way lands closer.",
+      "right": "Without air resistance, mass does not appear in $R$, $H$ or $T_F$.",
+      "why": "Every body falls with the same $g$."
+    },
+    {
+      "kind": "trap",
+      "title": "Dropped vs thrown sideways",
+      "wrong": "A ball thrown horizontally from a table stays in the air longer than one dropped from the same height.",
+      "right": "They land together. Both have $u_y = 0$ and the same $g$.",
+      "why": "Vertical motion does not care about horizontal speed."
+    },
+    {
+      "kind": "trap",
+      "title": "45° is not always best",
+      "wrong": "Maximum range is always at 45°.",
+      "right": "Only on level ground. From a height, the best angle is less than 45°.",
+      "why": "$R = u^2\\sin 2\\theta / g$ assumes launch and landing at the same level."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A ball is thrown at 20 m/s at 30° above the horizontal from level ground. Find the time of flight, the maximum height and the range.",
+      "given": [
+        "$u = 20$ m/s",
+        "$\\theta = 30°$",
+        "$g = 9.8$ m/s²"
+      ],
+      "steps": [
+        {
+          "tex": "T_F = \\dfrac{2u\\sin\\theta}{g} = \\dfrac{2 \\times 20 \\times 0.5}{9.8} = 2.04\\ \\text{s}",
+          "why": "Time of flight."
+        },
+        {
+          "tex": "H = \\dfrac{u^2\\sin^2\\theta}{2g} = \\dfrac{400 \\times 0.25}{19.6} = 5.10\\ \\text{m}",
+          "why": "$\\sin^2 30° = 0.25$."
+        },
+        {
+          "tex": "R = \\dfrac{u^2\\sin 2\\theta}{g} = \\dfrac{400 \\times 0.866}{9.8} = 35.3\\ \\text{m}",
+          "why": "$\\sin 60° = 0.866$."
+        }
+      ],
+      "answer": "$T_F = 2.04$ s, $H = 5.10$ m, $R = 35.3$ m."
+    },
+    {
+      "prompt": "A stone is thrown horizontally at 15 m/s from the top of a cliff 45 m high. How long does it take to reach the ground, and how far from the foot of the cliff does it land?",
+      "given": [
+        "$u = 15$ m/s, horizontal",
+        "$h = 45$ m"
+      ],
+      "steps": [
+        {
+          "tex": "h = \\tfrac12 g t^2 \\;\\Rightarrow\\; t = \\sqrt{\\dfrac{2h}{g}} = \\sqrt{\\dfrac{90}{9.8}} = 3.03\\ \\text{s}",
+          "why": "Vertically it starts from rest, like a dropped stone."
+        },
+        {
+          "tex": "x = u\\,t = 15 \\times 3.03 = 45.5\\ \\text{m}",
+          "why": "Horizontally the speed stays 15 m/s."
+        }
+      ],
+      "answer": "$t = 3.03$ s and it lands $45.5$ m from the cliff."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A football is kicked at 25 m/s at 45° to the ground. How far away does it land?",
+      "given": [
+        "$u = 25$ m/s",
+        "$\\theta = 45°$"
+      ],
+      "answer": 63.8,
+      "unit": "m",
+      "hint": "At 45°, $\\sin 2\\theta = 1$.",
+      "solution": [
+        {
+          "tex": "R = \\dfrac{u^2\\sin 2\\theta}{g} = \\dfrac{625 \\times 1}{9.8}",
+          "why": "Level ground, so the range formula applies."
+        },
+        {
+          "tex": "R \\approx 63.8\\ \\text{m}",
+          "why": "This is the largest range possible at 25 m/s."
+        }
+      ]
+    },
+    {
+      "prompt": "A ball is thrown at 15 m/s at 60° above the horizontal. How high does it rise?",
+      "given": [
+        "$u = 15$ m/s",
+        "$\\theta = 60°$"
+      ],
+      "answer": 8.61,
+      "unit": "m",
+      "hint": "$H = u^2\\sin^2\\theta / 2g$, and $\\sin 60° = 0.866$.",
+      "solution": [
+        {
+          "tex": "H = \\dfrac{u^2\\sin^2\\theta}{2g} = \\dfrac{225 \\times 0.75}{19.6}",
+          "why": "$\\sin^2 60° = 0.75$."
+        },
+        {
+          "tex": "H \\approx 8.61\\ \\text{m}",
+          "why": "Round to three significant figures."
+        }
+      ]
+    },
+    {
+      "prompt": "An aircraft flying horizontally at 80 m/s, 490 m above the ground, releases a food packet. How far ahead of the release point does the packet land?",
+      "given": [
+        "$u = 80$ m/s, horizontal",
+        "$h = 490$ m"
+      ],
+      "answer": 800,
+      "unit": "m",
+      "hint": "The packet keeps the aircraft's horizontal speed. Find the fall time first.",
+      "solution": [
+        {
+          "tex": "t = \\sqrt{\\dfrac{2h}{g}} = \\sqrt{\\dfrac{980}{9.8}} = 10\\ \\text{s}",
+          "why": "Vertical motion starts from rest."
+        },
+        {
+          "tex": "x = 80 \\times 10 = 800\\ \\text{m}",
+          "why": "Horizontal speed stays 80 m/s."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "What is the acceleration of a projectile at its highest point?",
+      "options": [
+        "Zero",
+        "$g$, downward",
+        "$g$, upward",
+        "It depends on the launch angle"
+      ],
+      "answer": 1,
+      "explain": "Gravity acts the whole time. Only $v_y$ is zero at the top; the acceleration is still $g$ downward."
+    },
+    {
+      "type": "mcq",
+      "prompt": "For the same launch speed, which pair of angles gives the same range?",
+      "options": [
+        "15° and 75°",
+        "30° and 45°",
+        "20° and 80°",
+        "40° and 60°"
+      ],
+      "answer": 0,
+      "explain": "Angles that add up to 90° have the same $\\sin 2\\theta$: $\\sin 30° = \\sin 150°$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The launch speed is doubled at the same angle. The range becomes:",
+      "options": [
+        "the same",
+        "2 times",
+        "4 times",
+        "$\\sqrt2$ times"
+      ],
+      "answer": 2,
+      "explain": "$R \\propto u^2$, so doubling $u$ multiplies $R$ by 4."
+    },
+    {
+      "type": "mcq",
+      "prompt": "One ball is dropped and another thrown horizontally from the same height at the same moment. Which lands first?",
+      "options": [
+        "The dropped ball",
+        "The thrown ball",
+        "Both together",
+        "It depends on the throwing speed"
+      ],
+      "answer": 2,
+      "explain": "Both start with zero vertical velocity and fall with the same $g$. Horizontal speed does not change the fall time."
+    },
+    {
+      "type": "numerical",
+      "prompt": "What is the largest range possible for a ball thrown at 30 m/s on level ground?",
+      "answer": 91.8,
+      "unit": "m",
+      "explain": "At 45°, $R_{\\max} = u^2/g = 900/9.8 = 91.8$ m."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Motion in a plane splits into two independent straight-line motions, one along each axis.",
+      "A projectile has constant horizontal velocity $u\\cos\\theta$ and constant vertical acceleration $g$ downward.",
+      "Its path is a parabola: $y = x\\tan\\theta - g x^2 / (2u^2\\cos^2\\theta)$.",
+      "$T_F = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin 2\\theta/g$ (level ground).",
+      "At the top only $v_y$ is zero; the acceleration is still $g$."
+    ],
+    "answer": "On level ground, at 45°. The range $R = u^2\\sin 2\\theta/g$ is largest when $\\sin 2\\theta = 1$, that is at $\\theta = 45°$. A flatter throw gives the ball too little time in the air; a steeper one moves it too slowly across. In real throws, air resistance and the height of your hand both make the best angle a little less than 45°."
+  }
+}

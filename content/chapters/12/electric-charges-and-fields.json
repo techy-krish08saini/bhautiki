@@ -1,0 +1,394 @@
+{
+  "cls": "12",
+  "slug": "electric-charges-and-fields",
+  "status": "ready",
+  "sim": "efield",
+  "hook": {
+    "question": "Why does a comb, rubbed in your hair, pick up bits of paper?",
+    "body": "Run a plastic comb through dry hair and hold it over tiny bits of paper. They jump up and stick. The comb has become charged. But the paper has no charge at all. So what is pulling it?"
+  },
+  "concept": {
+    "intro": "Charges on a plane, seen from above. The lines are computed from the real field, every time the charges change.",
+    "steps": [
+      {
+        "id": "single-positive",
+        "title": "A charge changes the space around it.",
+        "body": "Put a small positive test charge anywhere near this charge and it is pushed away. The lines show which way: they start on a **positive** charge and point outward.",
+        "scene": {
+          "preset": "single+"
+        }
+      },
+      {
+        "id": "single-negative",
+        "title": "Lines end on negative charges.",
+        "body": "Around a negative charge the push becomes a pull. The lines point inward and end on the charge.",
+        "scene": {
+          "preset": "single-"
+        }
+      },
+      {
+        "id": "three-d",
+        "title": "It happens in every direction.",
+        "body": "The plane is only a slice. Around a point charge the field spreads out equally in all three dimensions.",
+        "scene": {
+          "preset": "single+",
+          "lines3d": true
+        }
+      },
+      {
+        "id": "dipole",
+        "title": "Lines run from + to −.",
+        "body": "With a positive and a negative charge, the lines leave one and end on the other. They never cross: at each point the field has only one direction. This pair is an **electric dipole**.",
+        "scene": {
+          "preset": "dipole"
+        }
+      },
+      {
+        "id": "like",
+        "title": "Like charges push their lines apart.",
+        "body": "Two positive charges: the lines bend away from each other. Exactly halfway between, the two fields cancel and $E = 0$.",
+        "scene": {
+          "preset": "like"
+        }
+      },
+      {
+        "id": "vectors",
+        "title": "Strength and direction, everywhere.",
+        "body": "Each blue arrow shows the field at that point. Long arrows near the charges, short far away: the field of each charge falls as $1/r^2$, and the total is their vector sum.",
+        "scene": {
+          "preset": "dipole",
+          "vectors": true
+        }
+      },
+      {
+        "id": "gauss",
+        "title": "Wrap a surface around the charge.",
+        "body": "Add up $\\vec E \\cdot d\\vec A$ over a closed surface. That total is the **flux**, $\\Phi$. For a charge inside, $\\Phi = q/\\varepsilon_0$.",
+        "scene": {
+          "preset": "single+",
+          "gauss": true,
+          "gaussR": 3
+        }
+      },
+      {
+        "id": "gauss-bigger",
+        "title": "A bigger surface gives the same flux.",
+        "body": "Make the sphere twice as big. The field on it is four times weaker, but its area is four times larger. The flux is unchanged. This is **Gauss's law**.",
+        "scene": {
+          "preset": "single+",
+          "gauss": true,
+          "gaussR": 6
+        }
+      },
+      {
+        "id": "gauss-outside",
+        "title": "No charge inside, no flux.",
+        "body": "Move the surface so the charge is outside. Every line that enters also leaves. The flux is zero, even though the field on the surface is not.",
+        "scene": {
+          "preset": "single+",
+          "gauss": true,
+          "gaussX": 6,
+          "gaussR": 3
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The field, its lines and the flux are computed from Coulomb's law for whatever arrangement you make.",
+    "tasks": [
+      "Drag the two charges close together, then far apart. Where are the lines most crowded?",
+      "Make both charges +2 nC. Find the point between them where the test charge feels no force.",
+      "Put the Gaussian surface around one charge. Change its radius. Does $\\Phi$ change?",
+      "Move a second charge just inside the surface, then just outside. Watch $\\Phi$ jump.",
+      "Place the test charge near the + charge and press Play. Where does it end up?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Coulomb's law",
+      "tex": "F = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{q_1 q_2}{r^2}",
+      "note": "$\\dfrac{1}{4\\pi\\varepsilon_0} = 9\\times10^9$ N m²/C², $\\varepsilon_0 = 8.854\\times10^{-12}$ C²/N m². Like charges repel, unlike attract."
+    },
+    {
+      "name": "Quantisation of charge",
+      "tex": "q = ne, \\qquad e = 1.6\\times10^{-19}\\ \\text{C}",
+      "note": "$n$ is an integer. Charge is also conserved: it is moved around, never made or destroyed."
+    },
+    {
+      "name": "Electric field of a point charge",
+      "tex": "\\vec E = \\dfrac{\\vec F}{q_0} = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{q}{r^2}\\,\\hat r",
+      "note": "Force per unit positive test charge, in N/C. For several charges, add the fields as vectors (superposition)."
+    },
+    {
+      "name": "Field of a dipole",
+      "tex": "E_{\\text{axis}} = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{2p}{r^3}, \\qquad E_{\\text{equator}} = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{p}{r^3}",
+      "note": "Dipole moment $p = q \\times 2a$, pointing from − to +. Valid far away, $r \\gg a$. It falls as $1/r^3$, faster than a single charge."
+    },
+    {
+      "name": "Torque on a dipole in a uniform field",
+      "tex": "\\vec\\tau = \\vec p \\times \\vec E, \\qquad \\tau = pE\\sin\\theta",
+      "note": "No net force in a uniform field, only a turning effect that lines $\\vec p$ up with $\\vec E$."
+    },
+    {
+      "name": "Gauss's law",
+      "tex": "\\Phi = \\oint \\vec E \\cdot d\\vec A = \\dfrac{q_{\\text{in}}}{\\varepsilon_0}",
+      "note": "Only the charge inside counts. Charges outside change $\\vec E$ on the surface, but not the total flux.",
+      "derivation": {
+        "title": "for a point charge at the centre of a sphere",
+        "steps": [
+          {
+            "tex": "E = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{q}{r^2}",
+            "why": "Field on the sphere: same size everywhere, pointing straight out."
+          },
+          {
+            "tex": "\\vec E \\cdot d\\vec A = E\\,dA",
+            "why": "$\\vec E$ is parallel to the outward normal at every point."
+          },
+          {
+            "tex": "\\Phi = E \\oint dA = E \\cdot 4\\pi r^2",
+            "why": "The total area of the sphere is $4\\pi r^2$."
+          },
+          {
+            "tex": "\\Phi = \\dfrac{q}{4\\pi\\varepsilon_0 r^2} \\cdot 4\\pi r^2 = \\dfrac{q}{\\varepsilon_0}",
+            "why": "$r$ cancels: the size of the sphere does not matter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Infinite line of charge",
+      "tex": "E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}",
+      "derivation": {
+        "title": "with a cylindrical Gaussian surface",
+        "steps": [
+          {
+            "tex": "\\text{Take a cylinder of radius } r,\\ \\text{length } l,\\ \\text{around the line}",
+            "why": "By symmetry $\\vec E$ points radially out, the same size at the same $r$."
+          },
+          {
+            "tex": "\\Phi = E \\cdot 2\\pi r l",
+            "why": "Only the curved surface has flux; on the flat ends $\\vec E$ is along the surface."
+          },
+          {
+            "tex": "E \\cdot 2\\pi r l = \\dfrac{\\lambda l}{\\varepsilon_0}",
+            "why": "Gauss's law: the charge inside is $\\lambda l$."
+          },
+          {
+            "tex": "E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}",
+            "why": "Cancel $l$."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Infinite plane sheet and thin spherical shell",
+      "tex": "E_{\\text{sheet}} = \\dfrac{\\sigma}{2\\varepsilon_0}, \\qquad E_{\\text{shell}} = \\begin{cases} \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2} & r > R \\\\ 0 & r < R \\end{cases}",
+      "note": "The sheet's field does not depend on distance. Outside a shell, it acts like a point charge at the centre; inside, there is no field at all."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Field lines are paths",
+      "wrong": "A charge released in a field moves along the field line through it.",
+      "right": "The line gives the direction of the force, not the path. A charge with mass follows a curved line only if something keeps slowing it (the lab's test charge is drawn this way); otherwise it overshoots.",
+      "why": "Force sets the acceleration, not the velocity."
+    },
+    {
+      "kind": "mistake",
+      "title": "Lines can cross",
+      "wrong": "Where two fields meet, their field lines cross.",
+      "right": "Field lines never cross. At each point the total field has one direction, so only one line passes through it.",
+      "why": "Lines show the total field, after superposition."
+    },
+    {
+      "kind": "mistake",
+      "title": "Outside charges change the flux",
+      "wrong": "A charge just outside a closed surface changes the flux through it.",
+      "right": "It changes $\\vec E$ on the surface, but its lines enter and leave, so the total flux is unchanged. Only $q_{\\text{in}}$ counts.",
+      "why": "$\\oint \\vec E \\cdot d\\vec A = q_{\\text{in}}/\\varepsilon_0$."
+    },
+    {
+      "kind": "trap",
+      "title": "Dipole field falls as 1/r³",
+      "wrong": "The field of a dipole falls as $1/r^2$, like a point charge.",
+      "right": "Far away it falls as $1/r^3$: $E_{\\text{axis}} = 2p/(4\\pi\\varepsilon_0 r^3)$.",
+      "why": "The fields of $+q$ and $-q$ nearly cancel at large distances."
+    },
+    {
+      "kind": "trap",
+      "title": "Sheet: σ/2ε₀, not σ/ε₀",
+      "wrong": "The field of a large charged sheet is $\\sigma/\\varepsilon_0$.",
+      "right": "For a thin sheet of charge it is $\\sigma/2\\varepsilon_0$, on both sides.",
+      "why": "The flux leaves through both faces of the Gaussian cylinder: $2EA = \\sigma A/\\varepsilon_0$."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "Two point charges, +2 μC and −3 μC, are 10 cm apart in air. Find the force between them.",
+      "given": [
+        "$q_1 = 2\\times10^{-6}$ C",
+        "$q_2 = -3\\times10^{-6}$ C",
+        "$r = 0.10$ m"
+      ],
+      "steps": [
+        {
+          "tex": "F = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{|q_1 q_2|}{r^2}",
+          "why": "Coulomb's law, for the size of the force."
+        },
+        {
+          "tex": "F = \\dfrac{9\\times10^9 \\times 2\\times10^{-6} \\times 3\\times10^{-6}}{(0.10)^2}",
+          "why": "Substitute in SI units."
+        },
+        {
+          "tex": "F = 5.4\\ \\text{N}",
+          "why": "Opposite signs, so the force is attractive."
+        }
+      ],
+      "answer": "$F = 5.4$ N, attractive."
+    },
+    {
+      "prompt": "Charges of +4 nC and −4 nC are 6 cm apart. Find the electric field at the midpoint.",
+      "given": [
+        "$q = 4\\times10^{-9}$ C",
+        "distance from each charge $r = 0.03$ m"
+      ],
+      "steps": [
+        {
+          "tex": "E_1 = \\dfrac{9\\times10^9 \\times 4\\times10^{-9}}{(0.03)^2} = 4.0\\times10^4\\ \\text{N/C}",
+          "why": "Field of the +4 nC charge, pointing away from it, toward the −4 nC."
+        },
+        {
+          "tex": "E_2 = 4.0\\times10^4\\ \\text{N/C}",
+          "why": "Field of the −4 nC charge, pointing toward it: the same direction."
+        },
+        {
+          "tex": "E = E_1 + E_2 = 8.0\\times10^4\\ \\text{N/C}",
+          "why": "Same direction, so they add."
+        }
+      ],
+      "answer": "$E = 8.0\\times10^4$ N/C, pointing toward the negative charge."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A closed surface encloses a charge of +2 nC. A charge of +5 nC sits just outside it. Find the electric flux through the surface.",
+      "answer": 225.9,
+      "unit": "N m²/C",
+      "hint": "Only the charge inside counts.",
+      "solution": [
+        {
+          "tex": "\\Phi = \\dfrac{q_{\\text{in}}}{\\varepsilon_0} = \\dfrac{2\\times10^{-9}}{8.854\\times10^{-12}}",
+          "why": "Gauss's law; the 5 nC charge is outside."
+        },
+        {
+          "tex": "\\Phi \\approx 226\\ \\text{N m}^2/\\text{C}",
+          "why": "Round to three significant figures."
+        }
+      ]
+    },
+    {
+      "prompt": "A long straight wire has a uniform charge of 2 μC per metre. Find the field 5 cm from it.",
+      "given": [
+        "$\\lambda = 2\\times10^{-6}$ C/m",
+        "$r = 0.05$ m"
+      ],
+      "answer": 720000.0,
+      "unit": "N/C",
+      "hint": "$E = \\lambda / 2\\pi\\varepsilon_0 r = 2\\lambda \\times \\dfrac{1}{4\\pi\\varepsilon_0} \\div r$.",
+      "solution": [
+        {
+          "tex": "E = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{2\\lambda}{r}",
+          "why": "Rewrite $\\lambda/2\\pi\\varepsilon_0 r$ using $9\\times10^9$."
+        },
+        {
+          "tex": "E = \\dfrac{9\\times10^9 \\times 2 \\times 2\\times10^{-6}}{0.05} = 7.2\\times10^5\\ \\text{N/C}",
+          "why": "Substitute."
+        }
+      ]
+    },
+    {
+      "prompt": "How many electrons must be removed from a neutral metal sphere to give it a charge of +1 μC?",
+      "answer": 6250000000000.0,
+      "unit": "electrons",
+      "hint": "$q = ne$ with $e = 1.6\\times10^{-19}$ C.",
+      "solution": [
+        {
+          "tex": "n = \\dfrac{q}{e} = \\dfrac{1\\times10^{-6}}{1.6\\times10^{-19}}",
+          "why": "Quantisation of charge."
+        },
+        {
+          "tex": "n = 6.25\\times10^{12}",
+          "why": "A tiny fraction of the electrons in the sphere."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The distance between two point charges is halved. The force between them becomes:",
+      "options": [
+        "half",
+        "double",
+        "four times",
+        "one quarter"
+      ],
+      "answer": 2,
+      "explain": "$F \\propto 1/r^2$; halving $r$ multiplies $F$ by 4."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The electric flux through a closed surface depends on:",
+      "options": [
+        "its shape",
+        "its size",
+        "the charge enclosed",
+        "the charges outside it"
+      ],
+      "answer": 2,
+      "explain": "Gauss's law: $\\Phi = q_{\\text{in}}/\\varepsilon_0$. Shape, size and outside charges do not change the total."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Electric field lines start on:",
+      "options": [
+        "negative charges",
+        "positive charges",
+        "either sign",
+        "uncharged conductors"
+      ],
+      "answer": 1,
+      "explain": "They start on positive charges and end on negative ones (or go to infinity)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The electric field inside a uniformly charged thin spherical shell is:",
+      "options": [
+        "zero",
+        "$q/4\\pi\\varepsilon_0 R^2$",
+        "infinite",
+        "largest at the centre"
+      ],
+      "answer": 0,
+      "explain": "A Gaussian sphere inside the shell encloses no charge, and by symmetry $E$ is the same all over it, so $E = 0$."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Find the electric field 3 cm from a point charge of 1 nC. Use $1/4\\pi\\varepsilon_0 = 9\\times10^9$.",
+      "answer": 10000.0,
+      "unit": "N/C",
+      "explain": "$E = 9\\times10^9 \\times 1\\times10^{-9} / (0.03)^2 = 1.0\\times10^4$ N/C."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Charge is quantised ($q = ne$) and conserved. Like charges repel, unlike attract: $F = q_1q_2/4\\pi\\varepsilon_0 r^2$.",
+      "The field $\\vec E = \\vec F/q_0$ is the force per unit positive charge. Fields of several charges add as vectors.",
+      "Field lines start on + and end on −, never cross, and crowd together where the field is strong.",
+      "A dipole's field falls as $1/r^3$; in a uniform field it feels a torque $\\vec\\tau = \\vec p \\times \\vec E$ but no net force.",
+      "Gauss's law: $\\oint \\vec E \\cdot d\\vec A = q_{\\text{in}}/\\varepsilon_0$. With symmetry it gives the field of a line, a sheet and a shell."
+    ],
+    "answer": "Rubbing moves electrons between your hair and the comb, so the comb becomes charged. The paper stays neutral, but the comb's field pushes its electrons slightly to one side. Charge opposite to the comb's ends up a little closer to the comb than the like charge. The force falls off as $1/r^2$, so the nearer, attractive charge wins, and the light paper is pulled up."
+  }
+}

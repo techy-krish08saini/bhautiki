@@ -1,0 +1,245 @@
+{
+  "cls": "11",
+  "slug": "thermal-properties-of-matter",
+  "status": "ready",
+  "sim": "heating",
+  "hook": {
+    "question": "Why do railway tracks have small gaps between the rails?",
+    "body": "Steel rails get longer in summer heat. A 12 m rail warming by 40 °C grows by about 6 mm. Laid end to end with no gaps, the rails would push on each other and buckle. The gaps give them room to expand."
+  },
+  "concept": {
+    "intro": "Ice heated at a steady rate, a pair of steel rails in the sun, and a cup of hot water cooling. Each is computed from the formulas of this chapter.",
+    "steps": [
+      {
+        "id": "temperature",
+        "title": "Temperature tells which way heat flows.",
+        "body": "Heat flows from the hot heater into the colder ice, and the thermometer rises. Celsius, Fahrenheit and kelvin are different scales for the same hotness.",
+        "scene": {
+          "mode": "heat",
+          "start": "ice"
+        }
+      },
+      {
+        "id": "expansion",
+        "title": "Heated solids expand.",
+        "body": "Scroll to warm two steel rails by 60 °C. Each 12 m rail grows by about 9 mm, closing the gap and then pushing on its neighbour.",
+        "scene": {
+          "mode": "rail",
+          "dT": 60
+        }
+      },
+      {
+        "id": "specific-heat",
+        "title": "Specific heat capacity.",
+        "body": "Heating the water steadily raises its temperature steadily: $Q = mc\\Delta T$. Water's large $c$ makes it slow to warm.",
+        "scene": {
+          "mode": "heat",
+          "start": "water"
+        }
+      },
+      {
+        "id": "latent-heat",
+        "title": "Latent heat: heat with no change in temperature.",
+        "body": "While the ice melts, the thermometer sits at 0 °C even though the heater is on. The heat goes into changing the state: $Q = mL$.",
+        "scene": {
+          "mode": "heat",
+          "start": "ice"
+        }
+      },
+      {
+        "id": "transfer",
+        "title": "Conduction, convection, radiation.",
+        "body": "Heat passes through the beaker's base by conduction, then warm water rises and carries it around by convection. The heater also glows: radiation.",
+        "scene": {
+          "mode": "heat",
+          "start": "water"
+        }
+      },
+      {
+        "id": "cooling",
+        "title": "Newton's law of cooling.",
+        "body": "A cup of hot water cools fast at first and then more and more slowly, approaching room temperature: the rate depends on how much hotter it is.",
+        "scene": {
+          "mode": "cool",
+          "T0": 90
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Heat a block of ice at a steady power. The heat $Q = Pt$ is spent warming, melting, warming and boiling in turn; the temperature–time graph shows each stage.",
+    "tasks": [
+      "Where on the graph is the temperature flat? What is the heat doing there?",
+      "Double the heater's power. Which parts of the graph change, and how?",
+      "Compare the time to melt the ice with the time to boil the water away.",
+      "Start the ice at −30 °C instead of −20 °C. How much longer is the first stage?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Temperature scales",
+      "tex": "\\dfrac{T_F - 32}{180} = \\dfrac{T_C}{100}, \\qquad T_K = T_C + 273.15"
+    },
+    {
+      "name": "Thermal expansion",
+      "tex": "\\Delta L = \\alpha L\\,\\Delta T, \\qquad \\Delta V = \\gamma V\\,\\Delta T, \\qquad \\gamma = 3\\alpha"
+    },
+    {
+      "name": "Heat for a temperature change",
+      "tex": "Q = mc\\,\\Delta T"
+    },
+    {
+      "name": "Heat for a change of state",
+      "tex": "Q = mL"
+    },
+    {
+      "name": "Conduction",
+      "tex": "H = KA\\,\\dfrac{T_1 - T_2}{L}"
+    },
+    {
+      "name": "Newton's law of cooling",
+      "tex": "\\dfrac{dT}{dt} = -k\\,(T - T_s)"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Heat and temperature",
+      "wrong": "Heat and temperature are the same thing.",
+      "right": "Temperature is a measure of hotness; heat is energy that flows because of a temperature difference.",
+      "why": "A bathtub of warm water holds more heat than a cup of boiling water."
+    },
+    {
+      "kind": "trap",
+      "title": "A hole in a heated plate",
+      "wrong": "When a metal plate with a hole is heated, the hole gets smaller.",
+      "right": "The hole gets bigger, exactly as if it were filled with the same metal."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A steel rail is 12 m long at 10 °C. How much longer is it at 50 °C? For steel, $\\alpha = 1.2\\times10^{-5}$ K⁻¹.",
+      "given": [
+        "$L = 12$ m",
+        "$\\Delta T = 40$ K",
+        "$\\alpha = 1.2\\times10^{-5}$ K⁻¹"
+      ],
+      "steps": [
+        {
+          "tex": "\\Delta L = \\alpha L\\,\\Delta T",
+          "why": "Linear expansion."
+        },
+        {
+          "tex": "\\Delta L = 1.2\\times10^{-5} \\times 12 \\times 40",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\Delta L = 5.76\\times10^{-3}\\ \\text{m}",
+          "why": "About 6 mm."
+        }
+      ],
+      "answer": "$\\Delta L \\approx 5.8$ mm. The gap between rails must be at least this wide."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "How much heat is needed to warm 2.0 kg of water by 10 °C? The specific heat of water is 4200 J/kg K.",
+      "answer": 84000,
+      "unit": "J",
+      "hint": "$Q = mc\\Delta T$.",
+      "solution": [
+        {
+          "tex": "Q = 2.0 \\times 4200 \\times 10",
+          "why": "Work it out."
+        },
+        {
+          "tex": "Q = 8.4\\times10^4\\ \\text{J}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "How much heat is needed to melt 0.50 kg of ice at 0 °C? The latent heat of fusion of ice is $3.34\\times10^5$ J/kg.",
+      "answer": 167000.0,
+      "unit": "J",
+      "hint": "$Q = mL$; the temperature does not change.",
+      "solution": [
+        {
+          "tex": "Q = 0.50 \\times 3.34\\times10^5",
+          "why": "Work it out."
+        },
+        {
+          "tex": "Q = 1.67\\times10^5\\ \\text{J}",
+          "why": "Twice the heat that warms 2 kg of water by 10 °C."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "While ice is melting, its temperature:",
+      "options": [
+        "rises",
+        "stays constant",
+        "falls",
+        "rises and falls"
+      ],
+      "answer": 1,
+      "explain": "The heat goes into changing the state (latent heat)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The coefficient of volume expansion $\\gamma$ is related to $\\alpha$ by:",
+      "options": [
+        "$\\gamma = \\alpha$",
+        "$\\gamma = 2\\alpha$",
+        "$\\gamma = 3\\alpha$",
+        "$\\gamma = \\alpha/3$"
+      ],
+      "answer": 2,
+      "explain": "Volume grows in three dimensions."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Heat reaches the Earth from the Sun by:",
+      "options": [
+        "conduction",
+        "convection",
+        "radiation",
+        "all three"
+      ],
+      "answer": 2,
+      "explain": "Only radiation can cross empty space."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A metal plate with a hole in it is heated. The hole:",
+      "options": [
+        "gets smaller",
+        "gets larger",
+        "stays the same",
+        "closes up"
+      ],
+      "answer": 1,
+      "explain": "The hole expands as if it were made of the same metal."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Convert 98.6 °F to degrees Celsius.",
+      "answer": 37,
+      "unit": "°C",
+      "explain": "$T_C = \\tfrac59(T_F - 32) = \\tfrac59 \\times 66.6 = 37$ °C.",
+      "tolerance": 0.005
+    }
+  ],
+  "summary": {
+    "points": [
+      "Solids expand when heated: $\\Delta L = \\alpha L\\Delta T$, with $\\gamma = 3\\alpha$ for volume.",
+      "$Q = mc\\Delta T$ warms a body; $Q = mL$ changes its state at constant temperature.",
+      "Heat moves by conduction, convection and radiation; only radiation crosses a vacuum.",
+      "A hot body cools at a rate roughly proportional to its temperature excess over the surroundings."
+    ],
+    "answer": "Steel expands when it warms, $\\Delta L = \\alpha L\\Delta T$. A 12 m rail warming by 40 °C grows by about 6 mm. Laid without gaps, the rails would push against each other with huge forces and buckle sideways. The small gaps leave room for each rail to expand in summer."
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "cls": "12",
+  "slug": "moving-charges-and-magnetism",
+  "status": "ready",
+  "sim": "lorentz",
+  "hook": {
+    "question": "How does a wire carrying current get pushed by a magnet?",
+    "body": "Pass a current through a wire held between the poles of a magnet and the wire jumps sideways. The magnetic field pushes on the moving charges inside it, at right angles to both the current and the field. Every electric motor works on this push."
+  },
+  "concept": {
+    "intro": "A charged particle bending in a magnetic field, the force on a wire, the field round a current, and a loop that turns. Every force is computed from $q\\vec v \\times \\vec B$ or $I\\vec L \\times \\vec B$.",
+    "steps": [
+      {
+        "id": "lorentz",
+        "title": "A magnetic field pushes moving charges.",
+        "body": "Scroll to set the charge moving. At rest it feels nothing; once it moves, the force appears, at right angles to both $\\vec v$ and $\\vec B$: $\\vec F = q\\vec v \\times \\vec B$.",
+        "scene": {
+          "mode": "particle",
+          "fromRest": true
+        }
+      },
+      {
+        "id": "circle",
+        "title": "In a uniform field, charges go in circles.",
+        "body": "The force is always sideways to the motion, so it bends the path into a circle without changing the speed. The radius is $r = mv/qB$.",
+        "scene": {
+          "mode": "particle"
+        }
+      },
+      {
+        "id": "wire",
+        "title": "The push on a current-carrying wire.",
+        "body": "Scroll to switch on the current. The wire, full of moving charges, is pushed sideways: $F = ILB$.",
+        "scene": {
+          "mode": "wire",
+          "ramp": true
+        }
+      },
+      {
+        "id": "biot-savart",
+        "title": "Currents make magnetic fields.",
+        "body": "Round a long straight wire the field lines are circles. The field falls off with distance: $B = \\mu_0 I / 2\\pi r$.",
+        "scene": {
+          "mode": "field",
+          "I": 10
+        }
+      },
+      {
+        "id": "ampere",
+        "title": "Ampère's circuital law.",
+        "body": "Scroll to walk round a circle about the wire, adding up $B\\,dl$. Whatever the radius, the total is $\\mu_0 I$.",
+        "scene": {
+          "mode": "field",
+          "I": 10,
+          "ampere": true
+        }
+      },
+      {
+        "id": "parallel",
+        "title": "Parallel currents attract.",
+        "body": "Each wire sits in the other's field. With the currents in the same direction they pull together; scroll to bring them closer and the force grows as $1/d$.",
+        "scene": {
+          "mode": "parallel",
+          "closer": true
+        }
+      },
+      {
+        "id": "motor",
+        "title": "A current loop turns.",
+        "body": "In a field, the two sides of a loop are pushed opposite ways: a torque $\\tau = NIAB\\sin\\theta$ turns it to face the field, the principle of the motor and the galvanometer.",
+        "scene": {
+          "mode": "loop"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "A positive or negative ion in uniform $\\vec E$ and $\\vec B$ fields. Its motion is integrated from $\\vec F = q(\\vec E + \\vec v \\times \\vec B)$, slowed down about 2.5 million times.",
+    "tasks": [
+      "Double the speed. What happens to the radius? To the period?",
+      "Set the angle to $60°$. Measure the pitch of the helix and check it against $v\\cos\\theta \\times T$.",
+      "With $\\theta = 90°$, add an electric field so that the particle goes straight. Check that $v = E/B$.",
+      "Switch to a negative ion. Which way does it go round now?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Lorentz force",
+      "tex": "\\vec F = q\\,(\\vec E + \\vec v \\times \\vec B)"
+    },
+    {
+      "name": "Circular motion in a magnetic field",
+      "tex": "r = \\dfrac{mv}{qB}, \\qquad T = \\dfrac{2\\pi m}{qB}",
+      "note": "The period does not depend on the speed: the basis of the cyclotron."
+    },
+    {
+      "name": "Force on a current",
+      "tex": "\\vec F = I\\,\\vec L \\times \\vec B"
+    },
+    {
+      "name": "Biot–Savart law",
+      "tex": "d\\vec B = \\dfrac{\\mu_0}{4\\pi}\\,\\dfrac{I\\,d\\vec l \\times \\hat r}{r^2}"
+    },
+    {
+      "name": "Fields of simple currents",
+      "tex": "B_{\\text{wire}} = \\dfrac{\\mu_0 I}{2\\pi r}, \\qquad B_{\\text{loop centre}} = \\dfrac{\\mu_0 I}{2R}, \\qquad B_{\\text{solenoid}} = \\mu_0 n I"
+    },
+    {
+      "name": "Ampère's circuital law",
+      "tex": "\\oint \\vec B \\cdot d\\vec l = \\mu_0 I_{\\text{enclosed}}"
+    },
+    {
+      "name": "Force between parallel wires",
+      "tex": "\\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi d}"
+    },
+    {
+      "name": "Torque on a current loop",
+      "tex": "\\vec\\tau = \\vec m \\times \\vec B, \\qquad m = NIA"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Magnetic fields speed charges up",
+      "wrong": "A magnetic field does work on a moving charge and changes its speed.",
+      "right": "The magnetic force is always at right angles to the velocity, so it does no work. It changes only the direction."
+    },
+    {
+      "kind": "trap",
+      "title": "Parallel currents",
+      "wrong": "Two parallel wires with currents in the same direction repel.",
+      "right": "They attract. Opposite currents repel."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A proton moves at $3.0\\times10^6$ m/s at right angles to a uniform magnetic field of 0.50 T. Find the radius of its path. ($m_p = 1.67\\times10^{-27}$ kg, $e = 1.6\\times10^{-19}$ C)",
+      "given": [
+        "$v = 3.0\\times10^6$ m/s",
+        "$B = 0.50$ T"
+      ],
+      "steps": [
+        {
+          "tex": "qvB = \\dfrac{mv^2}{r}",
+          "why": "The magnetic force provides the centripetal force."
+        },
+        {
+          "tex": "r = \\dfrac{mv}{qB} = \\dfrac{1.67\\times10^{-27} \\times 3.0\\times10^6}{1.6\\times10^{-19} \\times 0.50}",
+          "why": "Rearrange."
+        },
+        {
+          "tex": "r \\approx 6.3\\ \\text{cm}",
+          "why": "Work it out."
+        }
+      ],
+      "answer": "$r \\approx 6.3$ cm."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A long straight wire carries 10 A. Find the magnetic field 5.0 cm from it.",
+      "answer": 4e-05,
+      "unit": "T",
+      "hint": "$B = \\mu_0 I/2\\pi r$.",
+      "solution": [
+        {
+          "tex": "B = \\dfrac{4\\pi\\times10^{-7} \\times 10}{2\\pi \\times 0.050}",
+          "why": "Field of a long straight wire."
+        },
+        {
+          "tex": "B = 4.0\\times10^{-5}\\ \\text{T}",
+          "why": "Comparable to the Earth's field."
+        }
+      ]
+    },
+    {
+      "prompt": "A long solenoid has 1000 turns per metre and carries 2.0 A. Find the field inside.",
+      "answer": 0.002513,
+      "unit": "T",
+      "hint": "$B = \\mu_0 n I$.",
+      "solution": [
+        {
+          "tex": "B = 4\\pi\\times10^{-7} \\times 1000 \\times 2.0",
+          "why": "Field inside a long solenoid."
+        },
+        {
+          "tex": "B \\approx 2.5\\times10^{-3}\\ \\text{T}",
+          "why": "Work it out."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The work done by a magnetic field on a moving charge is:",
+      "options": [
+        "positive",
+        "negative",
+        "zero",
+        "it depends on the speed"
+      ],
+      "answer": 2,
+      "explain": "The force is always at right angles to the velocity."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Two parallel wires carry currents in the same direction. They:",
+      "options": [
+        "attract",
+        "repel",
+        "feel no force",
+        "twist"
+      ],
+      "answer": 0,
+      "explain": "Like currents attract."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A charge moves parallel to a magnetic field. The force on it is:",
+      "options": [
+        "maximum",
+        "zero",
+        "toward the centre of a circle",
+        "along the field"
+      ],
+      "answer": 1,
+      "explain": "$F = qvB\\sin\\theta$ with $\\theta = 0$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "For a charge circling in a uniform magnetic field, the period:",
+      "options": [
+        "increases with speed",
+        "does not depend on speed",
+        "decreases with speed",
+        "is proportional to $v^2$"
+      ],
+      "answer": 1,
+      "explain": "$T = 2\\pi m/qB$: faster particles go round bigger circles in the same time."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A wire 0.50 m long carries 4.0 A at right angles to a field of 0.20 T. Find the force on it.",
+      "answer": 0.4,
+      "unit": "N",
+      "explain": "$F = BIL = 0.20 \\times 4.0 \\times 0.50 = 0.40$ N."
+    }
+  ],
+  "summary": {
+    "points": [
+      "A moving charge feels $\\vec F = q\\vec v\\times\\vec B$, at right angles to both, so the field does no work.",
+      "In a uniform field a charge circles with $r = mv/qB$ and period $T = 2\\pi m/qB$.",
+      "A current feels $\\vec F = I\\vec L\\times\\vec B$; parallel currents attract.",
+      "Currents make fields: $\\mu_0 I/2\\pi r$ near a wire, $\\mu_0 nI$ inside a solenoid. A loop in a field feels a torque $\\vec m\\times\\vec B$."
+    ],
+    "answer": "The wire is full of moving electrons, and a magnetic field pushes on moving charges, sideways to both their motion and the field: $\\vec F = q\\vec v\\times\\vec B$. All those small pushes add up to a force on the wire, $F = BIL$. Reverse the current or the magnet and the wire jumps the other way. A motor uses this force to keep a coil turning."
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "cls": "12",
+  "slug": "electromagnetic-induction",
+  "status": "ready",
+  "sim": "induction",
+  "hook": {
+    "question": "How does a bicycle dynamo light a lamp?",
+    "body": "Inside a bicycle dynamo, a magnet spins next to a coil of wire. As it turns, the magnetic flux through the coil keeps changing, and a changing flux drives a current round the coil. That current lights the lamp. Pedal faster and the flux changes faster, so the lamp glows brighter."
+  },
+  "concept": {
+    "intro": "A bar magnet and a coil connected to a centre-zero meter. The EMF is computed from the exact flux of the magnet through the coil.",
+    "steps": [
+      {
+        "id": "flux",
+        "title": "Magnetic flux.",
+        "body": "Some of the magnet's field passes through the coil: that is the flux. With the magnet still, the flux is steady and the meter reads zero.",
+        "scene": {
+          "motion": "still"
+        }
+      },
+      {
+        "id": "faraday",
+        "title": "A changing flux makes an EMF.",
+        "body": "Push the magnet in. While the flux through the coil is changing, the meter swings; when the magnet stops, it falls back to zero.",
+        "scene": {
+          "motion": "push",
+          "speed": 0.4
+        }
+      },
+      {
+        "id": "faster",
+        "title": "Faster change, bigger EMF.",
+        "body": "Push three times as fast: the flux changes three times as fast, and the meter swings three times as far. $\\varepsilon = -N\\,d\\Phi/dt$.",
+        "scene": {
+          "motion": "push",
+          "speed": 1.2
+        }
+      },
+      {
+        "id": "lenz",
+        "title": "The induced current opposes the change.",
+        "body": "As the magnet approaches, the near face of the coil becomes the same pole and pushes it back. This is Lenz's law.",
+        "scene": {
+          "motion": "push",
+          "speed": 0.5
+        }
+      },
+      {
+        "id": "pull",
+        "title": "Pull it out, and the current reverses.",
+        "body": "Now the coil face becomes the opposite pole and pulls the magnet back. The meter swings the other way.",
+        "scene": {
+          "motion": "pull",
+          "speed": 0.5
+        }
+      },
+      {
+        "id": "turns",
+        "title": "More turns, more EMF.",
+        "body": "Each turn links the same changing flux, so twice the turns gives twice the EMF.",
+        "scene": {
+          "motion": "oscillate",
+          "speed": 0.5,
+          "turns": 400
+        }
+      },
+      {
+        "id": "generator",
+        "title": "Spin it: alternating current.",
+        "body": "Spin the magnet inside the coil and the flux reverses again and again. The EMF follows a sine curve: a generator, or a bicycle dynamo.",
+        "scene": {
+          "motion": "spin",
+          "speed": 1
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "Move the magnet through the coil or spin it inside. The flux is $\\Phi = \\mu_0 m a^2 / 2(a^2 + z^2)^{3/2}$ per turn, and the EMF is $-N\\,d\\Phi/dt$.",
+    "tasks": [
+      "Where is the magnet when the EMF is largest? Where is it when the EMF is zero, even though the flux is largest?",
+      "Compare the two graphs. Why is the EMF graph the (negative) slope of the flux graph?",
+      "Double the number of turns, then double the speed instead. Which changes the peak EMF more?",
+      "Switch to spinning. How does the EMF change when you double the spin rate?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Magnetic flux",
+      "tex": "\\Phi_B = \\vec B \\cdot \\vec A = BA\\cos\\theta"
+    },
+    {
+      "name": "Faraday's law (with Lenz's sign)",
+      "tex": "\\varepsilon = -N\\,\\dfrac{d\\Phi_B}{dt}"
+    },
+    {
+      "name": "Motional EMF",
+      "tex": "\\varepsilon = Blv"
+    },
+    {
+      "name": "Self-inductance",
+      "tex": "\\varepsilon = -L\\,\\dfrac{dI}{dt}, \\qquad L_{\\text{solenoid}} = \\mu_0 n^2 A l"
+    },
+    {
+      "name": "Energy in an inductor",
+      "tex": "U = \\tfrac12 L I^2"
+    },
+    {
+      "name": "Mutual inductance",
+      "tex": "\\varepsilon_2 = -M\\,\\dfrac{dI_1}{dt}"
+    },
+    {
+      "name": "AC generator",
+      "tex": "\\varepsilon = NBA\\omega\\sin\\omega t"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "A strong field induces a current",
+      "wrong": "A strong steady magnet next to a coil induces a large EMF.",
+      "right": "A steady field induces nothing. Only a changing flux induces an EMF."
+    },
+    {
+      "kind": "trap",
+      "title": "Direction from Lenz's law",
+      "wrong": "The induced current flows so as to help the change in flux.",
+      "right": "It always opposes the change. If it helped, energy would appear from nowhere."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A coil of 100 turns and area 0.010 m² sits at right angles to a field of 0.50 T. The field falls to zero in 0.10 s. Find the average induced EMF.",
+      "given": [
+        "$N = 100$",
+        "$A = 0.010$ m²",
+        "$\\Delta B = -0.50$ T in $\\Delta t = 0.10$ s"
+      ],
+      "steps": [
+        {
+          "tex": "\\Delta\\Phi = A\\,\\Delta B = 0.010 \\times (-0.50) = -5.0\\times10^{-3}\\ \\text{Wb}",
+          "why": "Change in flux through one turn."
+        },
+        {
+          "tex": "\\varepsilon = -N\\,\\dfrac{\\Delta\\Phi}{\\Delta t} = -100 \\times \\dfrac{-5.0\\times10^{-3}}{0.10}",
+          "why": "Faraday's law."
+        },
+        {
+          "tex": "\\varepsilon = 5.0\\ \\text{V}",
+          "why": "Work it out."
+        }
+      ],
+      "answer": "$\\varepsilon = 5.0$ V."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A rod 0.50 m long moves at 4.0 m/s at right angles to a field of 0.20 T. Find the EMF across its ends.",
+      "answer": 0.4,
+      "unit": "V",
+      "hint": "$\\varepsilon = Blv$.",
+      "solution": [
+        {
+          "tex": "\\varepsilon = 0.20 \\times 0.50 \\times 4.0",
+          "why": "Motional EMF."
+        },
+        {
+          "tex": "\\varepsilon = 0.40\\ \\text{V}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "An inductor of 2.0 H carries a current of 3.0 A. How much energy does it store?",
+      "answer": 9,
+      "unit": "J",
+      "hint": "$U = \\tfrac12 LI^2$.",
+      "solution": [
+        {
+          "tex": "U = \\tfrac12 \\times 2.0 \\times 3.0^2",
+          "why": "Work it out."
+        },
+        {
+          "tex": "U = 9.0\\ \\text{J}",
+          "why": "Stored in the magnetic field."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "An EMF is induced in a coil when:",
+      "options": [
+        "the field near it is strong",
+        "the flux through it changes",
+        "the coil is large",
+        "a steady current flows"
+      ],
+      "answer": 1,
+      "explain": "Faraday's law: $\\varepsilon = -d\\Phi/dt$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Lenz's law is a consequence of the conservation of:",
+      "options": [
+        "charge",
+        "energy",
+        "momentum",
+        "mass"
+      ],
+      "answer": 1,
+      "explain": "If the induced current helped the change, energy would appear from nothing."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The SI unit of inductance is the:",
+      "options": [
+        "weber",
+        "henry",
+        "tesla",
+        "farad"
+      ],
+      "answer": 1,
+      "explain": "1 H = 1 V s/A."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A magnet is dropped down a vertical copper tube. It falls:",
+      "options": [
+        "faster than in air",
+        "more slowly than in air",
+        "at the same rate",
+        "and stops"
+      ],
+      "answer": 1,
+      "explain": "Eddy currents in the tube oppose its motion (Lenz's law)."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A generator coil has 50 turns, area 0.020 m², and turns at 100 rad/s in a field of 0.50 T. Find the peak EMF.",
+      "answer": 50,
+      "unit": "V",
+      "explain": "$\\varepsilon_0 = NBA\\omega = 50 \\times 0.50 \\times 0.020 \\times 100 = 50$ V."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Flux $\\Phi = BA\\cos\\theta$. A changing flux induces $\\varepsilon = -N\\,d\\Phi/dt$ (Faraday).",
+      "The induced current always opposes the change that caused it (Lenz), a form of energy conservation.",
+      "A rod moving through a field has $\\varepsilon = Blv$; a coil resists changes in its own current, $\\varepsilon = -L\\,dI/dt$.",
+      "A coil turning in a field gives an alternating EMF $NBA\\omega\\sin\\omega t$: the AC generator."
+    ],
+    "answer": "As the dynamo's magnet spins, the magnetic flux through its coil keeps reversing. By Faraday's law a changing flux induces an EMF, $\\varepsilon = -N\\,d\\Phi/dt$, which drives a current through the lamp. Pedal faster and the flux changes faster, so the EMF and the brightness go up."
+  }
+}

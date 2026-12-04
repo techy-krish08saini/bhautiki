@@ -1,0 +1,253 @@
+{
+  "cls": "11",
+  "slug": "waves",
+  "status": "ready",
+  "sim": "string",
+  "hook": {
+    "question": "Why does a guitar string play one particular note?",
+    "body": "Pluck a guitar string and it vibrates in many ways at once, but only some patterns survive: those that fit a whole number of half-wavelengths between the two fixed ends. The longest of these sets the note you hear. Press the string against a fret and it gets shorter, the wavelength gets shorter, and the note goes up."
+  },
+  "concept": {
+    "intro": "A wave on a string and in a row of particles. Each step shows one idea; the patterns are drawn from $y = A\\sin(kx - \\omega t)$ and its sums.",
+    "steps": [
+      {
+        "id": "travelling",
+        "title": "A wave carries energy, not matter.",
+        "body": "The shape moves to the right, but each point of the string only moves up and down about its own place.",
+        "scene": {
+          "mode": "travel"
+        }
+      },
+      {
+        "id": "types",
+        "title": "Transverse and longitudinal.",
+        "body": "In sound, the particles move back and forth along the direction of travel. Watch the crowded regions (compressions) and spread-out regions (rarefactions) move along.",
+        "scene": {
+          "mode": "longitudinal"
+        }
+      },
+      {
+        "id": "equation",
+        "title": "One equation describes a travelling wave.",
+        "body": "$y = A\\sin(kx - \\omega t)$ gives the displacement at every point and every moment. Two whole wavelengths fit across this view.",
+        "scene": {
+          "mode": "travel"
+        }
+      },
+      {
+        "id": "speed",
+        "title": "Speed depends on the medium.",
+        "body": "Tighten the string and the same wave moves faster: $v = \\sqrt{T/\\mu}$.",
+        "scene": {
+          "mode": "travel",
+          "speed": 2.2
+        }
+      },
+      {
+        "id": "superposition",
+        "title": "Waves add.",
+        "body": "Two identical waves travelling in opposite directions (blue and red) add point by point. Their sum (white) no longer travels.",
+        "scene": {
+          "mode": "superpose"
+        }
+      },
+      {
+        "id": "standing",
+        "title": "Standing waves on a string.",
+        "body": "Reflections from the fixed ends set up exactly this: a standing wave. Some points never move (nodes, half a wavelength apart); others swing the most (antinodes).",
+        "scene": {
+          "mode": "standing",
+          "harmonic": 3
+        }
+      },
+      {
+        "id": "beats",
+        "title": "Beats.",
+        "body": "Two notes of slightly different frequency drift in and out of step, so the combined sound swells and fades. The number of swells per second is the difference of the frequencies.",
+        "scene": {
+          "mode": "beats"
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "The string is shaken at one end at the frequency you choose. Each of its modes responds strongly only near its own natural frequency $f_n = nv/2L$.",
+    "tasks": [
+      "Find the lowest frequency that gives a standing wave. Compare it with $f_1 = v/2L$.",
+      "Find the next two. How are they related to the first?",
+      "Make the tension four times larger. What happens to $f_1$?",
+      "Halve the length. Which harmonic used to be at the new $f_1$?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Travelling wave",
+      "tex": "y(x,t) = A\\sin(kx - \\omega t), \\qquad k = \\dfrac{2\\pi}{\\lambda}, \\quad \\omega = 2\\pi\\nu"
+    },
+    {
+      "name": "Wave speed",
+      "tex": "v = \\nu\\lambda = \\dfrac{\\omega}{k}"
+    },
+    {
+      "name": "Speed on a stretched string",
+      "tex": "v = \\sqrt{\\dfrac{T}{\\mu}}",
+      "note": "$T$: tension, $\\mu$: mass per unit length."
+    },
+    {
+      "name": "Speed of sound in a gas (Laplace)",
+      "tex": "v = \\sqrt{\\dfrac{\\gamma P}{\\rho}}"
+    },
+    {
+      "name": "Harmonics of a string fixed at both ends",
+      "tex": "\\nu_n = \\dfrac{n v}{2L}, \\qquad n = 1, 2, 3, \\dots"
+    },
+    {
+      "name": "Pipe closed at one end",
+      "tex": "\\nu = \\dfrac{(2n - 1)\\,v}{4L}",
+      "note": "Only odd harmonics."
+    },
+    {
+      "name": "Beats",
+      "tex": "\\nu_{\\text{beat}} = |\\nu_1 - \\nu_2|"
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Waves carry the medium",
+      "wrong": "A sound wave carries air from the speaker to your ear.",
+      "right": "The air only oscillates back and forth; energy travels, the air stays."
+    },
+    {
+      "kind": "trap",
+      "title": "Closed pipes",
+      "wrong": "A pipe closed at one end has all the harmonics.",
+      "right": "It has only the odd ones: $\\nu$, $3\\nu$, $5\\nu$ … The closed end must be a node and the open end an antinode."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A guitar string 0.60 m long has a mass per unit length of 0.0050 kg/m and is under a tension of 80 N. Find the wave speed on it and its fundamental frequency.",
+      "given": [
+        "$L = 0.60$ m",
+        "$\\mu = 0.0050$ kg/m",
+        "$T = 80$ N"
+      ],
+      "steps": [
+        {
+          "tex": "v = \\sqrt{\\dfrac{T}{\\mu}} = \\sqrt{\\dfrac{80}{0.0050}} \\approx 126\\ \\text{m/s}",
+          "why": "Speed of a transverse wave on a string."
+        },
+        {
+          "tex": "\\lambda_1 = 2L = 1.20\\ \\text{m}",
+          "why": "The fundamental fits half a wavelength between the fixed ends."
+        },
+        {
+          "tex": "\\nu_1 = \\dfrac{v}{2L} = \\dfrac{126}{1.20} \\approx 105\\ \\text{Hz}",
+          "why": "Work it out."
+        }
+      ],
+      "answer": "$v \\approx 126$ m/s and $\\nu_1 \\approx 105$ Hz."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Sound travels at 340 m/s. What is the wavelength of a 170 Hz note?",
+      "answer": 2.0,
+      "unit": "m",
+      "hint": "$v = \\nu\\lambda$.",
+      "solution": [
+        {
+          "tex": "\\lambda = \\dfrac{v}{\\nu} = \\dfrac{340}{170}",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\lambda = 2.0\\ \\text{m}",
+          "why": "Work it out."
+        }
+      ]
+    },
+    {
+      "prompt": "Two tuning forks of 256 Hz and 260 Hz are sounded together. How many beats are heard each second?",
+      "answer": 4,
+      "unit": "",
+      "hint": "The beat frequency is the difference of the two frequencies.",
+      "solution": [
+        {
+          "tex": "\\nu_{\\text{beat}} = 260 - 256",
+          "why": "Work it out."
+        },
+        {
+          "tex": "\\nu_{\\text{beat}} = 4\\ \\text{Hz}",
+          "why": "The loudness rises and falls four times a second."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "Sound waves in air are:",
+      "options": [
+        "transverse",
+        "longitudinal",
+        "both",
+        "neither"
+      ],
+      "answer": 1,
+      "explain": "The air moves back and forth along the direction of travel."
+    },
+    {
+      "type": "mcq",
+      "prompt": "The tension in a string is made four times larger. The wave speed becomes:",
+      "options": [
+        "2 times",
+        "4 times",
+        "the same",
+        "16 times"
+      ],
+      "answer": 0,
+      "explain": "$v = \\sqrt{T/\\mu}$, and $\\sqrt4 = 2$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A pipe closed at one end produces:",
+      "options": [
+        "all harmonics",
+        "only odd harmonics",
+        "only even harmonics",
+        "no harmonics"
+      ],
+      "answer": 1,
+      "explain": "The closed end must be a node and the open end an antinode."
+    },
+    {
+      "type": "mcq",
+      "prompt": "In a standing wave, the distance between two neighbouring nodes is:",
+      "options": [
+        "$\\lambda$",
+        "$\\lambda/2$",
+        "$\\lambda/4$",
+        "$2\\lambda$"
+      ],
+      "answer": 1,
+      "explain": "Nodes are half a wavelength apart."
+    },
+    {
+      "type": "numerical",
+      "prompt": "A pipe 0.50 m long is closed at one end. Find its fundamental frequency. Take the speed of sound as 340 m/s.",
+      "answer": 170,
+      "unit": "Hz",
+      "explain": "$\\nu = v/4L = 340/2.0 = 170$ Hz."
+    }
+  ],
+  "summary": {
+    "points": [
+      "A wave carries energy, not matter. $y = A\\sin(kx - \\omega t)$ with $v = \\nu\\lambda = \\omega/k$.",
+      "Speed depends on the medium: $\\sqrt{T/\\mu}$ on a string, $\\sqrt{\\gamma P/\\rho}$ for sound in a gas.",
+      "Waves superpose. Reflected waves form standing waves with nodes and antinodes.",
+      "A string fixed at both ends has harmonics $\\nu_n = nv/2L$; a pipe closed at one end has only odd harmonics."
+    ],
+    "answer": "Both ends of the string are held still, so any wave that lasts must have nodes there: a whole number of half-wavelengths has to fit along it. The longest such wave has $\\lambda = 2L$ and frequency $\\nu = \\tfrac{1}{2L}\\sqrt{T/\\mu}$, which is the note you hear. Pressing on a fret shortens $L$ and raises the note; tightening the peg raises $T$ and does the same."
+  }
+}

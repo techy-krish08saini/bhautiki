@@ -1,0 +1,256 @@
+{
+  "cls": "12",
+  "slug": "electrostatic-potential-and-capacitance",
+  "status": "ready",
+  "sim": "capacitor",
+  "hook": {
+    "question": "How does a camera flash store enough energy for one bright burst?",
+    "body": "A camera flash runs on a small battery that could never push out a bright burst by itself. Instead, a capacitor charges up for a few seconds, storing energy in the electric field between its plates. Then it releases all of it into the flash tube in about a thousandth of a second."
+  },
+  "concept": {
+    "intro": "A point charge with its equipotentials, a charged conductor, and a parallel-plate capacitor. Potentials, fields and energies are computed from the formulas of this chapter.",
+    "steps": [
+      {
+        "id": "potential",
+        "title": "Potential: energy per unit charge.",
+        "body": "Scroll to bring a small test charge in towards a +1 nC charge. You must push against the repulsion, and the work grows as it gets closer. The potential $V = kq/r$ is that work per unit charge.",
+        "scene": {
+          "mode": "charge",
+          "bring": true
+        }
+      },
+      {
+        "id": "equipotentials",
+        "title": "Equipotential surfaces.",
+        "body": "The circles join points at the same potential. Carry the test charge round one of them and no work is done. Field lines cross every circle at right angles.",
+        "scene": {
+          "mode": "charge",
+          "around": true
+        }
+      },
+      {
+        "id": "gradient",
+        "title": "The field points downhill in potential.",
+        "body": "The circles are 90 V apart, so they crowd together near the charge, where $V$ changes fastest. There the field is strongest: $E = -dV/dr$.",
+        "scene": {
+          "mode": "charge",
+          "gradient": true
+        }
+      },
+      {
+        "id": "conductors",
+        "title": "Inside a conductor, E = 0.",
+        "body": "On a charged metal sphere the free charges spread over the surface until the field inside vanishes. The whole sphere, inside and out, is at one potential.",
+        "scene": {
+          "mode": "conductor"
+        }
+      },
+      {
+        "id": "capacitor",
+        "title": "A capacitor stores charge.",
+        "body": "Scroll to raise the battery from 0 to 12 V. Charge flows on: $+Q$ on one plate, $-Q$ on the other, in proportion to the voltage. $C = Q/V$ is the charge held per volt.",
+        "scene": {
+          "mode": "plates",
+          "charge": true
+        }
+      },
+      {
+        "id": "dielectric",
+        "title": "A dielectric increases capacitance.",
+        "body": "Slide in a slab with $K = 4$. Its molecules polarise, and the bound charges on its faces cancel part of the field inside. With the battery still connected, more charge flows on at the same voltage.",
+        "scene": {
+          "mode": "plates",
+          "slab": true,
+          "K": 4
+        }
+      },
+      {
+        "id": "energy",
+        "title": "The energy is stored in the field.",
+        "body": "Remove the battery, then pull the plates apart. The charge cannot change, so $V$ rises, and so does the energy $U = Q^2/2C$, supplied by your pull. It is stored in the field between the plates.",
+        "scene": {
+          "mode": "plates",
+          "pull": true,
+          "energy": true
+        }
+      }
+    ]
+  },
+  "lab": {
+    "intro": "A parallel-plate capacitor. Change its area, gap and dielectric, and see $C$, the charge, the field and the stored energy. Then remove the battery and do it again: the charge is trapped.",
+    "tasks": [
+      "Double the plate area, then halve the gap. What happens to $C$ each time?",
+      "With the battery connected, slide the slab all the way in. By what factor do $C$ and $Q$ change?",
+      "Remove the battery, then double the gap. What happens to $V$ and to $U$? Where did the extra energy come from?",
+      "With the battery connected, double the gap. Does $U$ rise or fall? Why is this different?"
+    ]
+  },
+  "formulas": [
+    {
+      "name": "Potential of a point charge",
+      "tex": "V = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{q}{r}"
+    },
+    {
+      "name": "Potential energy of two charges",
+      "tex": "U = \\dfrac{1}{4\\pi\\varepsilon_0}\\,\\dfrac{q_1 q_2}{r}"
+    },
+    {
+      "name": "Field and potential",
+      "tex": "E = -\\dfrac{dV}{dr}"
+    },
+    {
+      "name": "Capacitance",
+      "tex": "C = \\dfrac{Q}{V}, \\qquad C_{\\text{parallel plate}} = \\dfrac{K\\varepsilon_0 A}{d}",
+      "note": "$K$ is the dielectric constant; $K = 1$ for vacuum."
+    },
+    {
+      "name": "Combinations",
+      "tex": "\\dfrac{1}{C_{\\text{series}}} = \\sum \\dfrac{1}{C_i}, \\qquad C_{\\text{parallel}} = \\sum C_i"
+    },
+    {
+      "name": "Energy stored",
+      "tex": "U = \\tfrac12 CV^2 = \\dfrac{Q^2}{2C} = \\tfrac12 QV, \\qquad u = \\tfrac12\\varepsilon_0 E^2",
+      "note": "$u$ is the energy per unit volume of the field."
+    }
+  ],
+  "mistakes": [
+    {
+      "kind": "mistake",
+      "title": "Zero field means zero potential",
+      "wrong": "Where $E = 0$, the potential must be zero too.",
+      "right": "$E = 0$ means $V$ is constant, not zero. Inside a charged conductor $V$ is the same as on its surface.",
+      "why": "$E = -dV/dr$ is about how $V$ changes, not its value."
+    },
+    {
+      "kind": "trap",
+      "title": "Series capacitors",
+      "wrong": "Capacitors in series add up, like resistors in series.",
+      "right": "In series, reciprocals add: the total is less than the smallest one."
+    }
+  ],
+  "solved": [
+    {
+      "prompt": "A parallel-plate capacitor has plates of area 0.010 m², 1.0 mm apart, in air. Find its capacitance, and the charge and energy it holds at 100 V.",
+      "given": [
+        "$A = 0.010$ m²",
+        "$d = 1.0\\times10^{-3}$ m",
+        "$V = 100$ V"
+      ],
+      "steps": [
+        {
+          "tex": "C = \\dfrac{\\varepsilon_0 A}{d} = \\dfrac{8.854\\times10^{-12} \\times 0.010}{1.0\\times10^{-3}} = 88.5\\ \\text{pF}",
+          "why": "Parallel-plate capacitor in air."
+        },
+        {
+          "tex": "Q = CV = 8.85\\times10^{-9}\\ \\text{C}",
+          "why": "Charge on each plate."
+        },
+        {
+          "tex": "U = \\tfrac12 CV^2 = 4.43\\times10^{-7}\\ \\text{J}",
+          "why": "Energy stored in the field."
+        }
+      ],
+      "answer": "$C \\approx 88.5$ pF, $Q \\approx 8.85$ nC, $U \\approx 4.4\\times10^{-7}$ J."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Capacitors of 2.0 μF and 3.0 μF are connected in series. What is their combined capacitance, in μF?",
+      "answer": 1.2,
+      "unit": "μF",
+      "hint": "In series, the reciprocals add.",
+      "solution": [
+        {
+          "tex": "\\dfrac1C = \\dfrac12 + \\dfrac13 = \\dfrac56",
+          "why": "Series combination."
+        },
+        {
+          "tex": "C = 1.2\\ \\mu\\text{F}",
+          "why": "Less than either one."
+        }
+      ]
+    },
+    {
+      "prompt": "A camera flash capacitor of 100 μF is charged to 300 V. How much energy does it store?",
+      "answer": 4.5,
+      "unit": "J",
+      "hint": "$U = \\tfrac12 CV^2$.",
+      "solution": [
+        {
+          "tex": "U = \\tfrac12 \\times 100\\times10^{-6} \\times 300^2",
+          "why": "Energy in a capacitor."
+        },
+        {
+          "tex": "U = 4.5\\ \\text{J}",
+          "why": "Released in about a millisecond: a few kilowatts of power."
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "mcq",
+      "prompt": "The electric field inside a charged conductor is:",
+      "options": [
+        "zero",
+        "at its maximum",
+        "infinite",
+        "equal to the field at the surface"
+      ],
+      "answer": 0,
+      "explain": "Free charges move until the field inside is zero."
+    },
+    {
+      "type": "mcq",
+      "prompt": "A dielectric slab is slid between the plates of a capacitor connected to a battery. The capacitance:",
+      "options": [
+        "decreases",
+        "increases",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": 1,
+      "explain": "$C = K\\varepsilon_0 A/d$ and $K > 1$."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Field lines meet equipotential surfaces at:",
+      "options": [
+        "0°",
+        "45°",
+        "90°",
+        "any angle"
+      ],
+      "answer": 2,
+      "explain": "No work is done moving along an equipotential, so the field has no component along it."
+    },
+    {
+      "type": "mcq",
+      "prompt": "For capacitors connected in parallel:",
+      "options": [
+        "capacitances add",
+        "reciprocals add",
+        "capacitances multiply",
+        "the total is the smallest one"
+      ],
+      "answer": 0,
+      "explain": "Each adds its own plate area."
+    },
+    {
+      "type": "numerical",
+      "prompt": "Find the electric potential 0.10 m from a point charge of 2.0 nC. Use $1/4\\pi\\varepsilon_0 = 9\\times10^9$.",
+      "answer": 180,
+      "unit": "V",
+      "explain": "$V = kq/r = 9\\times10^9 \\times 2\\times10^{-9}/0.10 = 180$ V."
+    }
+  ],
+  "summary": {
+    "points": [
+      "Potential is work per unit charge: $V = q/4\\pi\\varepsilon_0 r$. The field points down the potential: $E = -dV/dr$.",
+      "Inside a conductor $E = 0$ and $V$ is constant; excess charge sits on the surface.",
+      "$C = Q/V$; for parallel plates $C = K\\varepsilon_0A/d$. Series reciprocals add; parallel capacitances add.",
+      "Stored energy $U = \\tfrac12 CV^2$ lives in the field, with density $\\tfrac12\\varepsilon_0E^2$."
+    ],
+    "answer": "A battery can only push charge out slowly. The flash circuit uses it for a few seconds to charge a capacitor, storing energy $\\tfrac12 CV^2$ (about 4.5 J for 100 μF at 300 V) in the electric field between its plates. The capacitor can release all of that through the flash tube in about a millisecond, a burst of power the battery could never deliver directly."
+  }
+}
