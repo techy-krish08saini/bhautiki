@@ -3,6 +3,27 @@
 Physics for CBSE Class 11 and 12. Each NCERT chapter is taught through a 3D
 scene and an interactive lab computed from the real formulas.
 
+**Live:** https://bhautiki.vercel.app
+
+## What's inside
+
+- **28 chapters**, all of the NCERT Class 11 and 12 physics syllabus. Each one has a
+  real-life question, a scroll-driven 3D concept sequence, an interactive lab,
+  formulas with derivations, common mistakes, solved and practice problems,
+  and a quiz.
+- **28 simulations**, computed from the real equations: projectiles, orbits,
+  springs, banked roads, fluids, gas pistons, electric fields, circuits, LCR,
+  EM waves, Young's double slit, the photoelectric effect, Bohr's atom,
+  nuclear decay, diodes and more.
+- **A cinematic intro.** A ray-marched black hole with real gravitational lensing
+  leads into a particle journey through seven topics, then the class choice.
+  It is skippable, plays once per browser session, and falls back for
+  reduced motion and browsers without WebGL. Replay it at `/?intro`.
+- **Progress tracking** in the browser. There are no accounts and no data
+  leaves the device.
+- **Accessible and fast:** keyboard-driven labs, reduced-motion support,
+  adaptive 3D quality on phones.
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000
@@ -17,6 +38,8 @@ React Three Fiber + drei · GSAP ScrollTrigger + Lenis · Zustand · KaTeX · Zo
 
 ```
 app/                      routes: / (landing), /chapters, /chapters/[cls]/[slug], /kit
+components/intro/         the loading intro: black hole shader, topic montage, class cards
+lib/intro/                intro timeline state, readiness tasks, geodesic maths (tested)
 components/ui/            Slider, FormulaCard, Derivation, LiveGraph, QuickCheck, TryIt …
 components/scenes/        SceneCanvas, PinnedScene, VectorArrow, Axes, Label3D
 components/simulations/   one folder per simulation + registry.tsx
@@ -93,3 +116,38 @@ live formula with the student's numbers.
 - 3D scenes are code-split per chapter, pause when off screen, and lower
   their pixel ratio when frames drop. Phones get a lower quality tier.
 - Progress is stored in the browser (localStorage). There are no accounts.
+
+## Security
+
+The site is static and has no server-side input, accounts or database.
+
+- `next.config.ts` sends security headers on every response: a Content
+  Security Policy that only allows the site's own scripts, styles and fonts;
+  HSTS; `X-Frame-Options: DENY`; `nosniff`; a strict referrer policy; and a
+  Permissions-Policy that turns off camera, microphone and location.
+- `proxy.ts` returns a real 404 for unknown chapter URLs. Chapter files are
+  only read for chapters listed in `content/syllabus.ts`.
+- Everything read back from localStorage is validated (`lib/store/sanitize.ts`).
+  Tampered or corrupt data is dropped instead of crashing a page.
+- Error boundaries contain crashes: a failing 3D scene is replaced on its
+  own, and a failing intro gets out of the way. `app/error.tsx` and
+  `app/global-error.tsx` never show error details.
+- KaTeX runs with `trust: false`.
+
+## Checks
+
+GitHub Actions (`.github/workflows/ci.yml`) runs type checking, lint, tests and
+a production build on every push and pull request.
+
+```bash
+npm run typecheck && npm run lint && npm test && npm run build
+```
+
+## Deploying
+
+Hosted on Vercel (project `bhautiki`). Pushes to `main` deploy to production;
+other branches get preview URLs.
+
+## License
+
+Private project. All rights reserved.
