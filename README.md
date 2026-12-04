@@ -145,9 +145,10 @@ npm run typecheck && npm run lint && npm test && npm run build
 
 ## Deploying
 
-Hosted on Vercel (project `bhautiki`). Pushes to `main` deploy to production;
-other branches get preview URLs.
+Hosted on Vercel at https://bhautiki.vercel.app. Pushes to `main` deploy to
+production; pull requests get preview URLs.
 
 ## License
 
-Private project. All rights reserved.
+Copyright © 2026 Krish Saini. All rights reserved. The source is public to
+read; it is not licensed for reuse or redistribution without permission.
